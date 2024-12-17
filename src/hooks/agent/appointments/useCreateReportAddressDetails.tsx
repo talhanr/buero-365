@@ -25,7 +25,6 @@ import {
 import { ReportPromiseActionType } from "@/types/customer";
 import { CustomerPromiseActionType } from "@/types/company";
 import { staticEnums } from "@/utils/static";
-import { convertUTCToLocalDate } from "@/utils/utility";
 
 export interface ReportAddressHookProps {
   onNextHandler: (currentComponent: AppointmentReportsFormStages) => void;
@@ -231,11 +230,13 @@ export const useCreateReportAddressDetails = ({
   const handleChangeLabel = (value: string, index: number) => {
     setValue(`address.${index}.label`, value);
   };
+
   const onDeleteAddress = (index: number) => {
     remove(index);
     const data = getValues();
     reset({ ...data });
   };
+
   const onEditTitle = (idx: number | null) => {
     setAddressType(idx);
   };

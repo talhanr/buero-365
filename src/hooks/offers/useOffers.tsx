@@ -33,6 +33,20 @@ import { UploadFile } from "@/base-components/ui/modals1/uploadFile";
 import { ConfirmDeleteNote } from "@/base-components/ui/modals1/ConfirmDeleteNote";
 import { UpdateNote } from "@/base-components/ui/modals1/UpdateNote";
 
+const initialNotes = {
+  id: "",
+  refID: "",
+  name: "",
+  heading: "",
+};
+const initialImages = {
+  id: "",
+  refID: "",
+  name: "",
+  heading: "",
+  tab: "",
+};
+
 const useOffers = () => {
   const { offer, loading, isLoading, totalCount, offerDetails } =
     useAppSelector((state) => state.offer);
@@ -44,6 +58,9 @@ const useOffers = () => {
   const [currentPageRows, setCurrentPageRows] = useState<OffersTableRowTypes[]>(
     []
   );
+
+  const [noteInfo, setNoteInfo] = useState(initialNotes);
+  const [imagesInfo, setImagesInfo] = useState(initialImages);
 
   useEffect(() => {
     const parsedPage = parseInt(query.page as string, 10);
@@ -128,6 +145,13 @@ const useOffers = () => {
     }
   }, [query]);
 
+  useEffect(() => {
+    localStoreUtil.remove_data("offer");
+    dispatch(setOfferDetails(DEFAULT_OFFER));
+    dispatch(setCustomerDetails(DEFAULT_CUSTOMER));
+    dispatch(setLeadDetails(DEFAULT_LEAD));
+  }, []);
+
   const [filter, setFilter] = useState<FilterType>({
     text: FiltersDefaultValues.None,
     sort: FiltersDefaultValues.None,
@@ -151,15 +175,26 @@ const useOffers = () => {
     setCurrentPage(1);
   };
 
-  useEffect(() => {
-    localStoreUtil.remove_data("offer");
-    dispatch(setOfferDetails(DEFAULT_OFFER));
-    dispatch(setCustomerDetails(DEFAULT_CUSTOMER));
-    dispatch(setLeadDetails(DEFAULT_LEAD));
-  }, []);
-
   const onClose = () => {
     dispatch(updateModalType(ModalType.NONE));
+
+    if (noteInfo.id) {
+      setNoteInfo(initialNotes);
+    }
+    if (imagesInfo.id) {
+      setImagesInfo(initialImages);
+    }
+  };
+
+  const handleBackToNotes = () => {
+    if (noteInfo.id)
+      handleNotes(
+        noteInfo.id,
+        noteInfo.refID,
+        noteInfo.name,
+        noteInfo.heading,
+        undefined
+      );
   };
 
   const handleNotes = (
@@ -169,39 +204,40 @@ const useOffers = () => {
     heading?: string,
     e?: React.MouseEvent<HTMLSpanElement>
   ) => {
-    e?.stopPropagation();
+    console.log("id:", id);
+    if (e) {
+      e?.stopPropagation();
+    }
 
-    const filteredLead = offer?.filter((item_) => item_.id === id);
-    if (filteredLead?.length === 1) {
-      dispatch(setOfferDetails(filteredLead[0]));
-      dispatch(
-        readNotes({ params: { type: "offer", id: filteredLead[0]?.id } })
-      ).then((res: any) => {
-        if (res.payload.Note?.length > 0) {
-          setCurrentPageRows((prev) => {
-            const updatedOffers = prev.map((item) => {
-              if (item.id === filteredLead[0]?.id) {
-                const offer: OffersTableRowTypes = {
-                  ...item,
-                  isNoteCreated: true,
-                };
-                return offer;
-              }
-              return item;
-            });
-            return updatedOffers;
-          });
-        }
-      });
-      dispatch(
-        updateModalType({
-          type: ModalType.EXISTING_NOTES,
-          data: {
-            refID: refID,
-            name: name,
-            heading: heading,
-          },
-        })
+    setNoteInfo({
+      id: id,
+      refID: refID || "",
+      name: name || "",
+      heading: heading || "",
+    });
+
+    dispatch(readNotes({ params: { type: "offer", id: id } }));
+    dispatch(
+      updateModalType({
+        type: ModalType.EXISTING_NOTES,
+        data: {
+          id: id,
+          refID: refID,
+          name: name,
+          heading: heading,
+        },
+      })
+    );
+  };
+
+  const handleNotesAdded = () => {
+    dispatch(updateModalType({ type: ModalType.NOTE_UPDATED_SUCCESS }));
+    let found = currentPageRows.find((i) => i.id === noteInfo.id);
+    if (!found?.isNoteCreated) {
+      setCurrentPageRows((prev) =>
+        prev.map((item) =>
+          item.id === noteInfo.id ? { ...item, isNoteCreated: true } : item
+        )
       );
     }
   };
@@ -229,8 +265,24 @@ const useOffers = () => {
   const handleDeleteNote = async (id: string) => {
     if (!id) return;
     const response = await dispatch(deleteNotes({ data: { id: id } }));
-    if (response?.payload)
-      dispatch(updateModalType({ type: ModalType.CREATION }));
+
+    if (response?.payload) {
+      dispatch(updateModalType({ type: ModalType.NOTE_UPDATED_SUCCESS }));
+
+      dispatch(readNotes({ params: { type: "offer", id: noteInfo.id } })).then(
+        (res: any) => {
+          if (!res?.payload?.Note?.length) {
+            setCurrentPageRows((prev) =>
+              prev.map((item) =>
+                item.id === noteInfo.id
+                  ? { ...item, isNoteCreated: false }
+                  : item
+              )
+            );
+          }
+        }
+      );
+    }
   };
 
   const handleEditNote = (
@@ -255,10 +307,6 @@ const useOffers = () => {
     );
   };
 
-  const handleImageSlider = () => {
-    dispatch(updateModalType({ type: ModalType.CREATION }));
-  };
-
   const handleImageUpload = (
     id: string,
     refID?: string,
@@ -266,44 +314,42 @@ const useOffers = () => {
     heading?: string,
     e?: React.MouseEvent<HTMLSpanElement>
   ) => {
-    e?.stopPropagation();
-    dispatch(setImages([]));
-    const filteredLead = offer?.find((item_) => item_.id === id);
-    if (filteredLead) {
-      dispatch(setOfferDetails(filteredLead));
-      dispatch(
-        readImage({ params: { type: "offerID", id: filteredLead?.id } })
-      );
-
-      // .then((res: any) => {
-      //   if (
-      //     res.payload?.images.length > 0 ||
-      //     res.payload?.attachments.length > 0 ||
-      //     res.payload?.videos.length > 0 ||
-      //     res.payload?.links.length > 0
-      //   ) {
-      //     setCurrentPageRows((prev) =>
-      //       prev.map((offer) => {
-      //         return offer.id === filteredLead?.id
-      //           ? { ...offer, isImageAdded: true }
-      //           : offer;
-      //       })
-      //     );
-      //   }
-      // });
-
-      dispatch(
-        updateModalType({
-          type: ModalType.UPLOAD_OFFER_IMAGE,
-          data: {
-            id: id,
-            refID: refID,
-            name: name,
-            heading: heading,
-          },
-        })
-      );
+    console.log("id:", id);
+    if (e) {
+      e?.stopPropagation();
     }
+    if (imagesInfo.tab) {
+      setImagesInfo((prev) => ({
+        ...prev,
+        id: id,
+        refID: refID || "",
+        name: name || "",
+        heading: heading || "",
+      }));
+    } else {
+      setImagesInfo({
+        id: id,
+        refID: refID || "",
+        name: name || "",
+        heading: heading || "",
+        tab: "",
+      });
+    }
+    dispatch(setImages([]));
+
+    dispatch(readImage({ params: { type: "offerID", id: id } }));
+
+    dispatch(
+      updateModalType({
+        type: ModalType.UPLOAD_OFFER_IMAGE,
+        data: {
+          id: id,
+          refID: refID,
+          name: name,
+          heading: heading,
+        },
+      })
+    );
   };
 
   const offerCreatedHandler = (offerStatus: any, id: string) => {
@@ -327,7 +373,7 @@ const useOffers = () => {
     handleFilterChange(filter);
   };
 
-  const defaultOfferCreatedHandler = () => {
+  const defaultSuccessModal = () => {
     dispatch(updateModalType({ type: ModalType.CREATION }));
   };
 
@@ -338,6 +384,9 @@ const useOffers = () => {
         data: id,
       })
     );
+  };
+  const handleNotesUpdated = () => {
+    dispatch(updateModalType({ type: ModalType.NOTE_UPDATED_SUCCESS }));
   };
 
   const handleConfirmDeleteNote = (id: string) => {
@@ -350,95 +399,23 @@ const useOffers = () => {
     dispatch(updateModalType({ type: ModalType.EXISTING_NOTES }));
   };
 
-  const handleUpdateRow = (id?: string) => {
-    setCurrentPageRows((prev) =>
-      prev?.map((offer) => {
-        return offer.id === id ? { ...offer, isImageAdded: true } : offer;
-      })
-    );
+  const handleBackToImages = () => {
+    console.log("imagesInfo:", imagesInfo);
+    if (imagesInfo.id)
+      handleImageUpload(
+        imagesInfo.id,
+        imagesInfo.refID,
+        imagesInfo.name,
+        imagesInfo.heading,
+        undefined
+      );
   };
 
-  const MODAL_CONFIG: ModalConfigType = {
-    [ModalType.EXISTING_NOTES]: (
-      <ExistingNotes
-        handleAddNote={handleAddNote}
-        onClose={onClose}
-        leadDetails={offerDetails}
-        onEditNote={handleEditNote}
-        onConfrimDeleteNote={handleConfirmDeleteNote}
-      />
-    ),
-    [ModalType.EDIT_NOTE]: (
-      <UpdateNote
-        onClose={onClose}
-        handleNotes={handleNotes}
-        handleFilterChange={handleFilterChange}
-        filter={filter}
-        mainHeading={translate("common.update_note")}
-      />
-    ),
-    [ModalType.CONFIRM_DELETE_NOTE]: (
-      <ConfirmDeleteNote
-        onClose={onClose}
-        modelHeading={translate("common.modals.delete_note")}
-        onDeleteNote={handleDeleteNote}
-        loading={loading}
-        onCancel={handleCancelNote}
-      />
-    ),
-    [ModalType.ADD_NOTE]: (
-      <AddNewNote
-        onClose={onClose}
-        handleNotes={handleNotes}
-        handleFilterChange={handleFilterChange}
-        filter={filter}
-        mainHeading={translate("common.add_note")}
-      />
-    ),
-    [ModalType.UPLOAD_OFFER_IMAGE]: (
-      <ImagesUploadOffer
-        onClose={onClose}
-        handleImageSlider={handleImageSlider}
-        type={"Offer"}
-        onUpdateDetails={handleUpdateRow}
-      />
-    ),
-    [ModalType.CREATION]: (
-      <CreationCreated
-        onClose={onClose}
-        heading={translate("common.modals.offer_created")}
-        subHeading={translate("common.modals.offer_created_des")}
-        route={onClose}
-      />
-    ),
-    [ModalType.OFFER_REJECTED]: (
-      <CreationCreated
-        onClose={onClose}
-        heading={translate("common.modals.offer_created")}
-        subHeading={translate("common.modals.offer_rejected_des")}
-        route={onClose}
-      />
-    ),
-    [ModalType.OFFER_ACCEPTED]: (
-      <OfferAccepted
-        onClose={onClose}
-        heading={translate("common.modals.offer_created")}
-        subHeading={translate("common.modals.offer_created_des")}
-        route={onClose}
-        onFileUpload={handleUploadFile}
-      />
-    ),
-    [ModalType.UPLOAD_FILE]: (
-      <UploadFile
-        onClose={onClose}
-        heading={translate("common.modals.offer_created")}
-        onFileUploadSuccess={defaultOfferCreatedHandler}
-      />
-    ),
-  };
-
-  const renderModal = () => {
-    return MODAL_CONFIG[modal.type] || null;
+  const updateSuccessModal = (tab?: string) => {
+    dispatch(updateModalType({ type: ModalType.UPLOAD_SUCCESS }));
+    if (tab) {
+      setImagesInfo((prev) => ({ ...prev, tab }));
+    }
   };
 
   const handlePageChange = (page: number) => {
@@ -501,11 +478,111 @@ const useOffers = () => {
             let prevPageRows = [...currentPageRows];
             prevPageRows.splice(index, 1, res.payload);
             setCurrentPageRows(prevPageRows);
-            defaultOfferCreatedHandler();
+            defaultSuccessModal();
           }
         }
       }
     }
+  };
+
+  const MODAL_CONFIG: ModalConfigType = {
+    [ModalType.EXISTING_NOTES]: (
+      <ExistingNotes
+        handleAddNote={handleAddNote}
+        onClose={onClose}
+        leadDetails={offerDetails}
+        onEditNote={handleEditNote}
+        onConfrimDeleteNote={handleConfirmDeleteNote}
+      />
+    ),
+    [ModalType.NOTE_UPDATED_SUCCESS]: (
+      <CreationCreated
+        onClose={onClose}
+        heading={translate("common.modals.offer_created")}
+        subHeading={translate("common.modals.update_success")}
+        route={handleBackToNotes}
+      />
+    ),
+    [ModalType.EDIT_NOTE]: (
+      <UpdateNote
+        onClose={handleBackToNotes}
+        handleNotes={handleNotesUpdated}
+        handleFilterChange={handleFilterChange}
+        filter={filter}
+        mainHeading={translate("common.update_note")}
+      />
+    ),
+    [ModalType.CONFIRM_DELETE_NOTE]: (
+      <ConfirmDeleteNote
+        onClose={handleBackToNotes}
+        modelHeading={translate("common.modals.delete_note")}
+        onDeleteNote={handleDeleteNote}
+        loading={loading}
+        onCancel={handleCancelNote}
+      />
+    ),
+    [ModalType.ADD_NOTE]: (
+      <AddNewNote
+        onClose={handleBackToNotes}
+        handleNotes={handleNotesAdded}
+        handleFilterChange={handleFilterChange}
+        filter={filter}
+        mainHeading={translate("common.add_note")}
+      />
+    ),
+    [ModalType.UPLOAD_OFFER_IMAGE]: (
+      <ImagesUploadOffer
+        onClose={onClose}
+        type={"Offer"}
+        onUpdateDetails={() => {}}
+        handleImageSlider={updateSuccessModal}
+        tab={imagesInfo.tab}
+      />
+    ),
+    [ModalType.UPLOAD_SUCCESS]: (
+      <CreationCreated
+        onClose={onClose}
+        heading={translate("common.modals.offer_created")}
+        subHeading={translate("common.modals.offer_created_des")}
+        route={handleBackToImages}
+      />
+    ),
+    [ModalType.CREATION]: (
+      <CreationCreated
+        onClose={onClose}
+        heading={translate("common.modals.offer_created")}
+        subHeading={translate("common.modals.offer_created_des")}
+        route={onClose}
+      />
+    ),
+    [ModalType.OFFER_REJECTED]: (
+      <CreationCreated
+        onClose={onClose}
+        heading={translate("common.modals.offer_created")}
+        subHeading={translate("common.modals.offer_rejected_des")}
+        route={onClose}
+      />
+    ),
+    [ModalType.OFFER_ACCEPTED]: (
+      <OfferAccepted
+        onClose={onClose}
+        heading={translate("common.modals.offer_created")}
+        subHeading={translate("common.modals.offer_created_des")}
+        route={onClose}
+        onFileUpload={handleUploadFile}
+      />
+    ),
+    [ModalType.UPLOAD_FILE]: (
+      <UploadFile
+        onClose={onClose}
+        heading={translate("common.modals.offer_created")}
+        onFileUploadSuccess={defaultSuccessModal}
+      />
+    ),
+  };
+
+  const renderModal = () => {
+    return MODAL_CONFIG[modal.type] || null;
   };
 
   return {

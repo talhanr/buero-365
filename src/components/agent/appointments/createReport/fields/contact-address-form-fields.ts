@@ -9,12 +9,9 @@ import {
   FormField,
   GenerateContactAddressFormField,
   GenerateContactAddressReportFormField,
-  GenerateContactReportFormField,
   CustAddressFormField,
-  GenerateOfferDateFormField,
   GenerateAppointmentDateFormField,
 } from "@/types";
-import { OffersTableRowTypes } from "@/types/offers";
 import { staticEnums } from "@/utils/static";
 import { useTranslation } from "next-i18next";
 import {
@@ -217,7 +214,6 @@ export const ContactReportAddressFormField: GenerateContactAddressReportFormFiel
   ) => {
     const formField: FormField[] = [];
     const { t: translate } = useTranslation();
-
     let addresses: any[] = address || [];
 
     if (!addressFields) return formField;
@@ -230,7 +226,7 @@ export const ContactReportAddressFormField: GenerateContactAddressReportFormFiel
         field: {
           type: Field.div,
           id: "div-field",
-          className: "flex justify-between ",
+          className: "flex justify-between",
           children: [
             {
               containerClass: "mb-0",
@@ -274,9 +270,8 @@ export const ContactReportAddressFormField: GenerateContactAddressReportFormFiel
                         field: {
                           type: Field.button,
                           id: "button",
-                          text: translate("common.cancel_button"),
-                          className:
-                            "!h-[40px] !bg-[transparent] !text-[black]",
+                          text: translate("common.save_button"),
+                          className: "!h-[40px] text-white hover:bg-none",
                           inputType: "button",
                           onClick: () => onEditTitle && onEditTitle(null),
                         },
@@ -639,7 +634,7 @@ export const generateDateChildren = (
   const dateformFields: any = [];
 
   for (let i = 0; i < count; i++) {
-    dateformFields.push({
+    dateformFields?.push({
       containerClass: "mb-0 pt-5",
       field: {
         type: Field.div,

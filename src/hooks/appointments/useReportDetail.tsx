@@ -31,10 +31,10 @@ import { readImage, setImages } from "@/api/slices/imageSlice/image";
 export const useReportDetails = () => {
   const router = useRouter();
   const { t: translate } = useTranslation();
-  const { systemSettings } = useAppSelector((state) => state.settings);
   const id = router.query.reportId || router.query.appointment;
+  const { systemSettings } = useAppSelector((state) => state.settings);
 
-  const { isLoading, loading, reportDetails, appointmentDetails, appointment } =
+  const { isLoading, loading, reportDetails, appointmentDetails } =
     useAppSelector((state) => state.appointment);
 
   useEffect(() => {
@@ -72,7 +72,7 @@ export const useReportDetails = () => {
     const res = await dispatch(
       updateAppointmentStatus({
         data: {
-          id: reportDetails?.appointmentID?.id,
+          id: appointmentDetails?.id,
           appointmentStatus:
             staticEnums["AppointmentStatus"][appointmentStatus],
         },

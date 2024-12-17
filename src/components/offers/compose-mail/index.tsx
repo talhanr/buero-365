@@ -1,16 +1,10 @@
 import { Layout } from "@/layout";
 import React from "react";
 import ComposeMail from "./ComposeMail";
-import MailDetailsCard from "./MailDetailsCard";
-
 import { useRouter } from "next/router";
 
 const OfferEmail = () => {
   const router = useRouter();
-
-  const onNextHandle = () => {
-    router.push("/offer/pdf-preview");
-  };
 
   const backRouteHandler = () => {
     router.push("/offer/details");
@@ -18,12 +12,8 @@ const OfferEmail = () => {
 
   return (
     <Layout>
-      <MailDetailsCard />
       <div className="mt-4">
-        <ComposeMail
-          backRouteHandler={backRouteHandler}
-          onNextHandle={onNextHandle}
-        />
+        <ComposeMail backRouteHandler={backRouteHandler} />
       </div>
     </Layout>
   );

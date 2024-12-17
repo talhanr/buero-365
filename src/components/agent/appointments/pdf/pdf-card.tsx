@@ -3,17 +3,12 @@ import { updateQuery } from "@/utils/update-query";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 import { Appointments, Report } from "@/types/appointments";
-import {
-  formatDateTimeToDate,
-  formatTimeToHHMM,
-  viewConvertUTCToLocalDate,
-} from "@/utils/utility";
+import { germanDateFormat } from "@/utils/utility";
 import { PrintIcon } from "@/assets/svgs/components/print-icon";
 import { DownloadIcon } from "@/assets/svgs/components/download-icon";
 import { useAppSelector } from "@/hooks/useRedux";
 import { ImageUploadIcon } from "@/assets/svgs/components/image-upload-icon";
 import { WriteIcon } from "@/assets/svgs/components/write-icon";
-import { useReportDetails } from "@/hooks/appointments/useReportDetail";
 import { staticEnums } from "@/utils/static";
 
 export interface AppointmentsDetailCardProps {
@@ -99,9 +94,9 @@ export const AppointmentPdfCard = ({
         </div>
       </div>
 
-      <div className="flex flex-col gap-y-5 mlg:gap-y-0 mlg:flex-row justify-between mlg:items-center">
-        <div className="flex flex-col gap-y-3 mlg:gap-y-[34px] mt-[10px] mlg:mt-[34px]">
-          <div className="grid grid-cols-1 xMini:grid-cols-3 items-center mlg:gap-x-20 gap-y-3">
+      <div className="flex flex-col mlg:flex-row justify-between mlg:items-center">
+        <div className="flex flex-col gap-y-4 mt-[10px] mlg:mt-[34px]">
+          <div className="grid grid-cols-1 xMini:grid-cols-3 items-center mlg:gap-x-20 gap-y-4">
             <div className="flex xs:justify-between xMini:justify-start xMini:flex-col mlg:flex-row mlg:items-center gap-x-[10px]">
               <span className="text-base text-[#5C5C5C] font-medium min-w-[65px] w-fit">
                 {translate("appointments.detail_data.lead_id")}:
@@ -144,7 +139,7 @@ export const AppointmentPdfCard = ({
                 )}
             </div>
           </div>
-          <div className="grid grid-cols-1 xMini:grid-cols-3 items-center mlg:gap-x-20 gap-y-3">
+          <div className="grid grid-cols-1 xMini:grid-cols-3 items-center mlg:gap-x-20 gap-y-4">
             {appointmentDetails?.appointmentID?.leadID?.customerDetail
               ?.companyName && (
               <div className="flex xs:justify-between xMini:justify-start xMini:flex-col mlg:flex-row mlg:items-center gap-x-[10px]">
@@ -165,9 +160,8 @@ export const AppointmentPdfCard = ({
               </span>
               {appointmentDetails?.appointmentID?.date && (
                 <span className="text-base text-[#5C5C5C] font-nomal">
-                  {formatDateTimeToDate(
-                    appointmentDetails?.appointmentID?.date
-                  )}
+                  {appointmentDetails?.appointmentID?.date &&
+                    germanDateFormat(appointmentDetails?.appointmentID?.date)}
                 </span>
               )}
             </div>

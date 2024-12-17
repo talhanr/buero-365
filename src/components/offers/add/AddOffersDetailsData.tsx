@@ -25,9 +25,9 @@ export enum ComponentsType {
   additionalAddedSucces,
 }
 
-const EditOffersDetailsData = () => {
-  const { offerDetails } = useAppSelector((state) => state.offer);
+const AddOffersDetailsData = () => {
   const { t: translate } = useTranslation();
+  const { offerDetails } = useAppSelector((state) => state.offer);
 
   const [tabType, setTabType] = useState<ComponentsType>(
     offerDetails?.stage ? offerDetails?.stage : ComponentsType.customerAdded
@@ -86,8 +86,8 @@ const EditOffersDetailsData = () => {
     },
   ];
 
-  const dispatch = useDispatch();
   const router = useRouter();
+  const dispatch = useDispatch();
   const { modal } = useAppSelector((state) => state.global);
 
   const customerType = offerDetails?.leadID?.customerDetail
@@ -124,11 +124,12 @@ const EditOffersDetailsData = () => {
     dispatch(
       readImage({ params: { type: "leadID", id: offerDetails?.leadID?.id } })
     );
+
     dispatch(
       updateModalType({
         type: ModalType.UPLOAD_OFFER_IMAGE,
         data: {
-          id: offerDetails?.leadID?.id,
+          id: offerDetails?.id,
           refID: offerDetails?.offerNumber,
           name: name,
           heading: heading,
@@ -148,7 +149,6 @@ const EditOffersDetailsData = () => {
         onClose={onClose}
         routeHandler={route}
         heading={translate("common.offer_create")}
-        subHeading=""
       />
     ),
     [ModalType.UPLOAD_OFFER_IMAGE]: (
@@ -220,6 +220,9 @@ const EditOffersDetailsData = () => {
   return (
     <>
       <div className="xLarge:fixed mb-5">
+        <p className="mb-5 text-2xl text-[#222B45] font-semibold">
+          {translate("common.add_new_offer")}
+        </p>
         <div className="flex flex-wrap xLarge:flex-col gap-[14px]">
           {tabSection?.map((item, index) => (
             <OfferTabs
@@ -238,7 +241,7 @@ const EditOffersDetailsData = () => {
 
       <div className="w-full break-all flex">
         <div className="max-w-[320px] w-full hidden xLarge:block"></div>
-        <div className="w-full xLarge:max-w-[80%] mb-10">
+        <div className="w-full xLarge:max-w-[80%] mb-10 xLarge:mt-[52px]">
           {componentsLookUp[tabType as keyof typeof componentsLookUp]}
         </div>
       </div>
@@ -248,4 +251,4 @@ const EditOffersDetailsData = () => {
   );
 };
 
-export default EditOffersDetailsData;
+export default AddOffersDetailsData;

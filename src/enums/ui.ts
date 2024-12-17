@@ -15,6 +15,7 @@ export enum DropDownKeys {
 export enum ModalType {
   NONE,
   CONFIRM_DELETION,
+  UPLOAD_SUCCESS,
   CREATION,
   UPLOAD_FILE,
   OFFER_ACCEPTED,
@@ -89,6 +90,8 @@ export enum ModalType {
   PAID_DATE_INVOICE,
   LOADING_MAIL_GIF,
   IMAGE_UPDATED_SUCCESS,
+  NOTE_ADDED_SUCCESS,
+  NOTE_UPDATED_SUCCESS,
 }
 
 export type ModalConfigType = {

@@ -30,7 +30,8 @@
     "create": "Konto erstellen",
     "or_login": "Oder einloggen mit",
     "remember_me": "Erinnere dich an mich",
-    "forgot_password": "Passwort vergessen"
+    "forgot_password": "Passwort vergessen",
+    "companyName": "Firmenname ist erforderlich"
   },
   "login_detail": {
     "back_button": "Zurück",
@@ -160,6 +161,7 @@
     "file": "Bitte wählen Sie ein gültiges Dateiformat"
   },
   "validationMessages": {
+    "companyName": "Firmenname ist erforderlich",
     "delete_dependency_deny": "Löschen nicht möglich: Das Element hat zugehörige Abhängigkeiten",
     "unauthorized": "Sie haben keine Erlaubnis",
     "unauthenticated": "Melden Sie sich an oder erstellen Sie ein Konto, um fortzufahren",
@@ -955,12 +957,14 @@
       "edit": "Bearbeiten"
     },
     "tabs_headings": {
+      "lead_content": "Leadinhalt",
       "offer_content": "Angebotinhalt",
       "confirmation_content": "Bestätigungsinhalt",
       "invoice_content": "Rechnungsinhalt",
       "receipt_content": "Quittungsinhalt"
     },
     "details": {
+      "lead_heading": "Leadinhalt",
       "offer_heading": "Angebotinhalt",
       "confirmation_heading": "Bestätigungsinhalt",
       "invoice_heading": "Rechnungsinhalt",
@@ -968,6 +972,8 @@
       "edit_button": "Details Bearbeiten",
       "content_name": "Inhaltsname",
       "address_labels": "Adressetiketten",
+      "lead_title": "Titel",
+      "lead_description": "Leadbeschreibung",
       "offer_title": "Titel",
       "offer_description": "Angebotbeschreibung",
       "email_body": "E-Mail-Text",
@@ -1222,7 +1228,7 @@
       "created_service": "Dienst erfolgreich erstellt",
       "service_created_des": "Vielen Dank für die Erstellung des Leistungens. Wir freuen uns, Sie als Kunden zu haben.",
       "delete_record": "Möchten Sie diesen Datensatz aktualisieren?",
-      "contract_done": "Vielen Dank für die Aktualisierung des Angebots. Wir freuen uns, Sie als Kunden zu haben.",
+      "contract_done": "Vielen Dank für die Aktualisierung des Vertrag. Wir freuen uns, Sie als Kunden zu haben.",
       "contract_confirm": "Bitte Bestätigen die Vertrags-ID",
       "contract_ID": "Vertrags-ID eingeben",
       "delete_contract": "Sind Sie sicher, dass Sie diesen Vertrag löschen möchten?",
@@ -1248,6 +1254,7 @@
       "lead_created_des": "Vielen Dank für die Erstellung von Lead, wir freuen uns, dass Sie dabei sind.",
       "offer_email_sent": "E-Mail erfolgreich Gesendet",
       "email_sent_des": "Vielen Dank für die Aktualisierung des Angebot. Wir freuen uns, Sie als Kunden zu haben.",
+      "lead_email_sent_des": "Vielen Dank für die Aktualisierung des Leads. Wir freuen uns, Sie bei uns zu haben.",
       "updating_contract": "Vielen Dank für die Aktualisierung des Vertrags, wir freuen uns, dass Sie dabei sind.",
       "content_confirmation": "Bitte Bestätigen die Inhalts-ID",
       "content_ID": "Inhalts-ID eingeben",
@@ -1320,6 +1327,7 @@
     "svg_upload_not_allowed": "SVG-Dateien sind nicht erlaubt. Bitte laden Sie ein anderes Dateiformat hoch.",
     "img_upload_error_message": "WebP-Dateien sind nicht erlaubt. Bitte laden Sie ein anderes Dateiformat hoch.",
     "offer_PDF_PREVIEW": "Angebot PDF-Vorschau",
+    "lead_PDF_PREVIEW": "Lead PDF-Vorschau",
     "confirmation_PDF_PREVIEW": "Bestätigungs-PDF-Vorschau",
     "invoice_PDF_PREVIEW": "Rechnungs-PDF-Vorschau",
     "receipt_PDF_PREVIEW": "Quittung PDF-Vorschau",
@@ -1392,6 +1400,7 @@
     "update": "Update",
     "mail": "Mail",
     "offer_mail_preview": "E-Mail-Vorschau anbieten",
+    "lead_mail_preview": "Lead E-Mail-Vorschau",
     "address": "Adresse",
     "add_new_date": "Neues Datum hinzufügen",
     "add_company_info": "Unternehmensinformationen hinzufügen",
@@ -1400,7 +1409,7 @@
     "resend_button": "Erneut senden?",
     "continue": "Weiter",
     "remove": "entfernen",
-    "drop_or_attach": "Hier können Sie Ihre Datei ablegen oder anhängen",
+    "drop_or_attach": "Legen Sie Ihre Dateien hier ab oder hängen Sie sie an",
     "file_support": "Unterstützte Dateien: PDF, JPG, PNG, GIF",
     "online": "Online",
     "cash": "Bar",
@@ -1716,7 +1725,9 @@
       "phone_placeholder": "Bitte geben Sie Ihre Telefonnummer ein.",
       "mobile_placeholder": "Bitte geben Sie Ihre Mobilnummer ein.",
       "country_placeholder": "Bitte geben Sie Ihr Land ein",
-      "company_placeholder": "Bitte geben Sie Ihren Firmennamen ein"
+      "company_placeholder": "Bitte geben Sie Ihren Firmennamen ein",
+      "web_placeholder": "Geben Sie Ihre Website ein",
+      "mwst_placeholder": "Bitte geben Sie Ihre Mwst-Nummer ein"
     }
   },
   "pdf_preview": {
@@ -2604,6 +2615,7 @@
     }
   },
   "calendar": {
+    "ends_text": "endet",
     "more_text": "Mehr",
     "delete_appointment_des": "Sind Sie sich sicher, dass Sie den Besichtigung löschen möchten?",
     "main_heading": "Kalender",
