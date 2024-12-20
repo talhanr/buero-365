@@ -183,7 +183,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .scrollhost {
   overflow: auto;
   -ms-overflow-style: none;
-  scrollbar-color: transparent transparent; /*just hides the scrollbar for firefox */
+  scrollbar-color: transparent transparent;
 }
 
 .suggestions-list {
@@ -775,6 +775,7 @@ input[type="date"] {
 .react-datepicker__header {
   background-color: #4a13e7 !important;
 }
+
 .react-datepicker__triangle {
   border-bottom-color: #4a13e7 !important;
   box-shadow: none !important;
@@ -803,4 +804,12 @@ input[type="date"] {
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.custom-task-content {
+  min-height: 150px !important;
+  max-height: 150px !important;
+  overflow-y: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

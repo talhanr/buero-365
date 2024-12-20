@@ -30,7 +30,7 @@ export const addTaskFormField: GenerateAddTaskFormField = (
       containerClass: "mb-0 bg-white rounded-lg py-[5px] px-[10px]",
       field: {
         type: Field.input,
-        className: "!p-4 !border-[#fff] focus:!border-primary",
+        className: "!p-4  focus:!border-primary",
         inputType: "text",
         id: "title",
         name: "title",
@@ -320,19 +320,22 @@ export const addTaskFormField: GenerateAddTaskFormField = (
         className: `!py-4 !border-[#fff] focus:!border-primary`,
         id: "note",
         name: "note",
+        isTaskEditor: true,
         control,
       },
     },
+
     {
-      containerClass:
-        "mb-0 absolute right-[35px] bottom-[30px] bg-[#00000014] p-2 rounded-lg",
+      // containerClass:
+      //   "mb-0 sticky left-[65%] bottom-0 bg-[#00000014] p-2 rounded-lg w-fit",
+      containerClass: "mb-0 flex justify-end mt-5",
       field: {
         type: Field.button,
         id: "button",
         text: `${translate("common.save_button")}`,
         inputType: "submit",
         className:
-          "rounded-lg text-white hover:bg-none w-fit min-w-[84px] py-2 !h-[33px] ",
+          "rounded-lg text-white hover:bg-none w-fit min-w-[84px] py-2 !h-[33px]",
         loading: false,
       },
     },
