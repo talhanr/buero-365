@@ -89,7 +89,7 @@ export const AppointmentTableRows = ({
 
         const name =
           customerType === 1
-            ? item?.leadID?.customerDetail?.companyName
+            ? item?.createdBy?.company?.companyName
             : item?.leadID?.customerDetail?.fullName;
 
         const heading =
@@ -134,29 +134,28 @@ export const AppointmentTableRows = ({
 
               <div>
                 <span className="text-xs md:sm xl:text-base hidden md:flex">
-                  {item.leadID?.customerDetail?.companyName}
+                  {item.createdBy?.company?.companyName}
                 </span>
                 <span className="text-xs md:sm xl:text-base flex md:hidden">
-                  {item.leadID?.customerDetail?.companyName?.length > 12
-                    ? item.leadID?.customerDetail?.companyName.slice(0, 12) +
-                      ".."
-                    : item.leadID?.customerDetail?.companyName}
+                  {item.createdBy?.company?.companyName?.length > 12
+                    ? item.createdBy?.company?.companyName.slice(0, 12) + ".."
+                    : item.createdBy?.company?.companyName}
                 </span>
               </div>
 
               <div className="flex flex-col  gap-y-1">
                 <span className="text-xs md:sm xl:text-base ml-1">
-                  {item?.date && germanDateFormat(item?.date)}
+                  {item?.date ? germanDateFormat(item?.date) : ""}
                 </span>
                 <div className="flex max-w-[150px] flex-wrap gap-x-1 items-center ">
                   <p className="text-xs leading-4 md:sm xl:text-base">
-                    {localStartTime}
+                    {localStartTime ? localStartTime : ""}
                   </p>
 
                   <p className="text-xs md:sm xl:text-base p-0 m-0">-</p>
 
                   <p className="text-xs md:sm xl:text-base p-0 m-0">
-                    {localEndTime}
+                    {localEndTime ? localEndTime : ""}
                   </p>
                 </div>
               </div>
