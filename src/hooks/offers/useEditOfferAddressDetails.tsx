@@ -108,18 +108,11 @@ export const useEditOfferAddressDetails = ({
     setValue(`address.${index}.label`, item);
   };
 
-  const addressFieldsLength = addressFields.length || 1;
+  const addressFieldsLength = addressFields?.length || 1;
 
   const handleAddNewAddress = () => {
     append(addressObject);
-    // const currentAddressItem = addressSettings?.addresses[addressFieldsLength];
-
-    setValue(
-      `address.${addressFieldsLength}.addressType`,
-      ``
-      // currentAddressItem || `Address ${addressFieldsLength}`
-    );
-
+    setValue(`address.${addressFieldsLength}.addressType`, ``);
     setValue(
       `address.${addressFieldsLength}.label`,
       `Adresse ${addressFieldsLength + 1}`

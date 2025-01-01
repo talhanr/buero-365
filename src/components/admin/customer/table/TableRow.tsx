@@ -6,14 +6,17 @@ import userIcon from "@/assets/svgs/Group 48095860.svg";
 import { useTranslation } from "next-i18next";
 import { DropDown } from "@/base-components/ui/dropDown/drop-down";
 import { staticEnums } from "@/utils/static";
+import { EditIcon } from "@/assets/svgs/components/edit-icon";
+
+export interface AdminCustomerTableProps {
+  currentPageRows: CustomersAdmin[];
+  onStatusChange: (id: string, status: string, type: string) => void;
+}
 
 const TableRow = ({
   currentPageRows,
   onStatusChange,
-}: {
-  currentPageRows: CustomersAdmin[];
-  onStatusChange: (id: string, status: string, type: string) => void;
-}) => {
+}: AdminCustomerTableProps) => {
   const router = useRouter();
   const { t: translate } = useTranslation();
 
@@ -22,7 +25,7 @@ const TableRow = ({
     `${translate("customer_status.unBlock")}`,
   ];
 
-  const items = Object.keys(staticEnums["User"]["accountStatus"]).map(
+  const items = Object?.keys(staticEnums["User"]["accountStatus"]).map(
     (item, index) => ({
       item: { label: customerStatus[index], value: item },
     })
@@ -31,7 +34,7 @@ const TableRow = ({
   return (
     <div
       className={`overflow-y-visible ${
-        currentPageRows && currentPageRows.length <= 4 ? "h-[550px]" : ""
+        currentPageRows && currentPageRows?.length <= 4 ? "h-[550px]" : ""
       }`}
     >
       {currentPageRows?.map((item, index) => {
@@ -42,21 +45,24 @@ const TableRow = ({
                 onClick={() =>
                   router.push({
                     pathname: "/admin/customers/details",
-                    query: { ...router.query, customer: item.id },
+                    query: { ...router.query, customer: item?.id },
                   })
                 }
-                className={`${
-                  index % 2 === 0 ? "bg-white" : "bg-tableRowBg"
-                } hover:bg-[#E9E1FF] pl-4 pr-1 gap-x-4 items-center rounded-md cursor-pointer xs:w-fit xlg:w-auto mlg:w-full grid xs:grid-cols-[minmax(70px,_70px),minmax(100px,_100px)_minmax(200px,_2fr)_minmax(200px,_2fr)_minmax(300px,_4fr)_minmax(120px,_120px)] mlg:grid-cols-[minmax(50px,_50px),minmax(80px,_80px)_minmax(150px,2fr)_minmax(100px,_3fr)_minmax(100px,_100px)] maxSize:grid-cols-[minmax(50px,_50px),minmax(100px,_100px)_minmax(150px,3fr)_minmax(150px,3fr)_minmax(100px,_4fr)_minmax(100px,_100px)] border-t border-t-[#E7EAEE]`}
+                className={`${index % 2 === 0 ? "bg-white" : "bg-tableRowBg"} ${
+                  index === 0 && "mt-2"
+                } hover:bg-[#E9E1FF] pl-4 pr-1 gap-x-4 items-center rounded-md cursor-pointer xs:w-fit xlg:w-auto mlg:w-full grid xs:grid-cols-[minmax(70px,_70px),minmax(100px,_100px)_minmax(200px,_2fr)_minmax(200px,_2fr)_minmax(300px,_4fr)_minmax(120px,_120px)] mlg:grid-cols-[minmax(50px,_50px),minmax(80px,_80px)_minmax(150px,2fr)_minmax(100px,_3fr)_minmax(100px,_100px)] maxSize:grid-cols-[minmax(50px,_50px),minmax(100px,_100px)_minmax(150px,3fr)_minmax(150px,3fr)_minmax(100px,_4fr)_minmax(100px,_100px)] ${
+                  index !== 0 && "border-t border-t-[#E7EAEE]"
+                }`}
               >
                 <span className="py-4">{item?.company?.refID}</span>
                 <div className="py-4 flex items-center justify-center">
                   <span className="border-2 border-[#D9D9D9] rounded-full p-1 h-[40px] w-[40px] flex items-center justify-center">
                     <Image
-                      src={userIcon}
-                      alt="company logo"
+                      src={item?.company?.logo || userIcon}
+                      alt=""
                       height={29}
                       width={28}
+                      className="rounded-full"
                     />
                   </span>
                 </div>
@@ -67,9 +73,9 @@ const TableRow = ({
                 <span className="truncate py-4">{item?.email}</span>
                 <span className="py-4 truncate">
                   {item &&
-                    item.plan &&
-                    item.plan.planName &&
-                    translate(`plan_status.${item.plan.planName}`)}
+                    item?.plan &&
+                    item?.plan?.planName &&
+                    translate(`plan_status.${item?.plan?.planName}`)}
                 </span>
               </div>
             </div>
@@ -86,7 +92,7 @@ const TableRow = ({
               </span> */}
 
               <span
-                className="py-4 flex items-center"
+                className="py-4 flex items-center pl-1"
                 onClick={(e) => e.stopPropagation()}
               >
                 <DropDown
@@ -94,8 +100,8 @@ const TableRow = ({
                   onItemSelected={(status) =>
                     onStatusChange(item.id, status, "admin_customer")
                   }
-                  selectedItem={translate(`customer_status.${item.status}`)}
-                  dropDownClassName={`w-full rounded-lg px-4 py-[3px] flex items-center justify-center gap-x-1 ${
+                  selectedItem={translate(`customer_status.${item?.status}`)}
+                  dropDownClassName={`w-full rounded-lg px-4 py-[5px] flex items-center justify-center gap-x-1 ${
                     item?.status === "block" ? "bg-[#F00]" : "bg-primary"
                   }`}
                   dropDownTextClassName="text-white"
@@ -103,19 +109,19 @@ const TableRow = ({
                   dropDownItemsContainerClassName="w-full"
                   isSecondLastIndex={
                     currentPageRows &&
-                    currentPageRows.length > 5 &&
-                    index === currentPageRows.length - 2
+                    currentPageRows?.length > 5 &&
+                    index === currentPageRows?.length - 2
                   }
                   isLastIndex={
                     currentPageRows &&
-                    currentPageRows.length > 5 &&
-                    index === currentPageRows.length - 1
+                    currentPageRows?.length > 5 &&
+                    index === currentPageRows?.length - 1
                   }
                   isAdminCustomer={true}
                 />
               </span>
 
-              <div className="flex justify-center items-center">
+              {/* <div className="flex justify-center items-center">
                 <div
                   onClick={() =>
                     router.push({
@@ -138,6 +144,22 @@ const TableRow = ({
                         fill="#4A13E7"
                       />
                     </svg>
+                  </span>
+                </div>
+              </div> */}
+              <div
+                className="flex justify-center items-center cursor-pointer"
+                onClick={() =>
+                  router.push({
+                    pathname: "/admin/customers/details",
+                    query: { ...router.query, customer: item?.id },
+                  })
+                }
+                title={translate("leads.table_headings.edit")}
+              >
+                <div className="hover:bg-[#E9E1FF] p-1 rounded-lg hover:shadow-lg">
+                  <span className="p-[5px] rounded-md w-[32px] h-[32px] border border-primary flex justify-center items-center">
+                    <EditIcon />
                   </span>
                 </div>
               </div>

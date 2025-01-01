@@ -4,16 +4,15 @@ import { useRouter } from "next/router";
 import React from "react";
 import deleteIcon from "@/assets/pngs/delet-icon.png";
 import Image from "next/image";
+import { EditIcon } from "@/assets/svgs/components/edit-icon";
 
-const TableRow = ({
-  currentPageRows,
-  handleDelete,
-}: {
+export interface AdminPlansProps {
   currentPageRows: Plan[];
   handleDelete: (index: string) => void;
-}) => {
-  const router = useRouter();
+}
 
+const TableRow = ({ currentPageRows }: AdminPlansProps) => {
+  const router = useRouter();
   const { t: translate } = useTranslation();
 
   return (
@@ -26,12 +25,14 @@ const TableRow = ({
                 onClick={() =>
                   router.push({
                     pathname: "/admin/plans/details",
-                    query: { plans: item.id },
+                    query: { plans: item?.id },
                   })
                 }
-                className={`${
-                  index % 2 === 0 ? "bg-white" : "bg-tableRowBg"
-                } items-center cursor-pointer hover:bg-[#E9E1FF] rounded-md pl-4 pr-1 gap-x-4 xs:w-fit xlg:w-auto mlg:w-full grid xs:grid-cols-[minmax(70px,_70px),minmax(200px,_200px)_minmax(400px,_4fr)_minmax(100px,_100px)_minmax(130px,_130px)] mlg:grid-cols-[minmax(50px,_50px),minmax(200px,_200px)_minmax(150px,_4fr)_minmax(80px,_80px)_minmax(100px,_100px)] xlg:grid-cols-[minmax(60px,_60px),minmax(200px,_200px)_minmax(200px,_4fr)_minmax(100px,_100px)_minmax(120px,_120px)] border-t border-t-[#E7EAEE]`}
+                className={`${index % 2 === 0 ? "bg-white" : "bg-tableRowBg"} ${
+                  index === 0 && "mt-2"
+                } items-center cursor-pointer hover:bg-[#E9E1FF] rounded-md pl-4 pr-1 gap-x-4 xs:w-fit xlg:w-auto mlg:w-full grid xs:grid-cols-[minmax(70px,_70px),minmax(200px,_200px)_minmax(400px,_4fr)_minmax(100px,_100px)_minmax(130px,_130px)] mlg:grid-cols-[minmax(50px,_50px),minmax(200px,_200px)_minmax(150px,_4fr)_minmax(80px,_80px)_minmax(100px,_100px)] xlg:grid-cols-[minmax(60px,_60px),minmax(200px,_200px)_minmax(200px,_4fr)_minmax(100px,_100px)_minmax(120px,_120px)] ${
+                  index !== 0 && "border-t border-t-[#E7EAEE]"
+                }`}
               >
                 <span className="py-4 truncate">{item?.refID}</span>
                 <span className="py-4 truncate">
@@ -54,7 +55,7 @@ const TableRow = ({
                   />
                 </div>
               </div>
-              <div
+              {/* <div
                 className="flex justify-center items-center"
                 onClick={() =>
                   router.push({
@@ -78,6 +79,23 @@ const TableRow = ({
                       />
                     </svg>
                   </div>
+                </div>
+              </div> */}
+
+              <div
+                className="flex justify-center items-center cursor-pointer"
+                onClick={() =>
+                  router.push({
+                    pathname: "/admin/plans/details",
+                    query: { plans: item?.id },
+                  })
+                }
+                title={translate("leads.table_headings.edit")}
+              >
+                <div className="hover:bg-[#E9E1FF] p-1 rounded-lg hover:shadow-lg">
+                  <span className="p-[5px] rounded-md w-[32px] h-[32px] border border-primary flex justify-center items-center">
+                    <EditIcon />
+                  </span>
                 </div>
               </div>
             </div>

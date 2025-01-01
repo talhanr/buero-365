@@ -1,8 +1,8 @@
-import { CustomersAdmin } from "@/types/admin/customer";
 import Image from "next/image";
 import React from "react";
+import { CustomersAdmin } from "@/types/admin/customer";
 import { DropDown } from "@/base-components/ui/dropDown/drop-down";
-import { formatDateTimeToDate, germanDateFormat } from "@/utils/utility";
+import { germanDateFormat } from "@/utils/utility";
 import userIcon from "@/assets/svgs/Group 48095860.svg";
 import { staticEnums } from "@/utils/static";
 import deleteIcon from "@/assets/pngs/delet-icon.png";
@@ -13,11 +13,12 @@ import { ToggleButton } from "@/base-components/ui/button/toggle-button";
 export interface AdminCustomerProps {
   customerDetail: CustomersAdmin;
   isCustomerFree: boolean;
+  isToggleChecked: boolean;
   onHandleBack: () => void;
   handleAreYouSure: () => void;
   handleStatusChange: (id: string) => void;
   onDelete: () => void;
-  onCompanyUpdate: (isAppointment?: boolean) => void;
+  onCompanyUpdate: (isAppointment?: boolean, companyName?: string) => void;
 }
 const DetailsData = ({
   customerDetail,
@@ -25,6 +26,7 @@ const DetailsData = ({
   handleAreYouSure,
   handleStatusChange,
   onCompanyUpdate,
+  isToggleChecked,
 }: AdminCustomerProps) => {
   const customerStatus = [
     `${translate("customer_status.block")}`,
@@ -33,7 +35,7 @@ const DetailsData = ({
 
   const router = useRouter();
 
-  const items = Object.keys(staticEnums["User"]["accountStatus"]).map(
+  const items = Object?.keys(staticEnums["User"]["accountStatus"]).map(
     (item, index) => ({
       item: { label: customerStatus[index], value: item },
     })
@@ -72,7 +74,7 @@ const DetailsData = ({
               />
             </svg>
           </div>
-          <h1 className="text-[#4B4B4B] text-2xl font-medium ml-6">
+          <h1 className="font-semibold text-lg xMini:text-2xl ml-6">
             {translate("admin.customers_details.card_content.main_heading")}
           </h1>
         </div>
@@ -206,8 +208,9 @@ const DetailsData = ({
               :
             </span>
             <span className="text-[#4B4B4B] font-medium">
-              {customerDetail?.plan?.createdAt &&
-                germanDateFormat(customerDetail?.plan?.createdAt)}
+              {customerDetail?.plan?.createdAt
+                ? germanDateFormat(customerDetail?.plan?.createdAt)
+                : ""}
             </span>
           </div>
         </div>
@@ -250,15 +253,26 @@ const DetailsData = ({
               {translate("admin.customers_details.card_content.company_logo")}:
             </span>
 
-            <Image src={userIcon} alt="company logo" height={50} width={40} />
+            <Image
+              src={customerDetail?.company?.logo || userIcon}
+              alt=""
+              height={50}
+              width={40}
+              className="rounded-full"
+            />
           </div>
           <div className="flex items-center gap-x-3">
             <span className="text-[#4D4D4D] flex items-center">
               {translate("admin.customers_details.card_content.appointment")}:
             </span>
             <ToggleButton
-              isChecked={customerDetail?.company?.isAppointment}
-              onChange={(e) => onCompanyUpdate(e.target.checked)}
+              isChecked={isToggleChecked}
+              onChange={(e) =>
+                onCompanyUpdate(
+                  e.target.checked,
+                  customerDetail?.company?.companyName
+                )
+              }
             />
           </div>
         </div>

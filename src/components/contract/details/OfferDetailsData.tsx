@@ -61,7 +61,7 @@ const OfferDetailsData = ({
                 />
               )}
               <div className="flex items-center">
-                {isEditing  ? (
+                {!isEditing ? (
                   <Image
                     src={editIcon}
                     alt="edit"
@@ -70,7 +70,6 @@ const OfferDetailsData = ({
                     className="cursor-pointer"
                     onClick={() => onComponentChange(true)}
                   />
-                  
                 ) : (
                   <div className="flex items-center gap-x-2">
                     <button
@@ -112,6 +111,15 @@ const OfferDetailsData = ({
                       ?.customerType
                   )}`
                 )}
+              </div>
+            </div>
+
+            <div>
+              <label className="text-[#4D4D4D] mb-3 block text-sm">
+                {translate("customers.details.gender")}
+              </label>
+              <div className="rounded-lg border border-[#EBEBEB] bg-white p-4  text-[#4B4B4B] font-medium min-h-[58px]">
+                {contractDetails?.offerID?.leadID?.customerDetail?.gender}
               </div>
             </div>
             <div>
@@ -161,14 +169,7 @@ const OfferDetailsData = ({
                 {contractDetails?.offerID?.leadID?.customerDetail?.mobileNumber}
               </div>
             </div>
-            <div>
-              <label className="text-[#4D4D4D] mb-3 block text-sm">
-                {translate("customers.details.gender")}
-              </label>
-              <div className="rounded-lg border border-[#EBEBEB] bg-white p-4  text-[#4B4B4B] font-medium min-h-[58px]">
-                {contractDetails?.offerID?.leadID?.customerDetail?.gender}
-              </div>
-            </div>
+
             {/* <div>
               <label className="text-[#4D4D4D] mb-3 block text-sm">
                 {translate("login_detail.company_details.company_name")}

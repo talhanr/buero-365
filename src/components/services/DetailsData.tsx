@@ -54,7 +54,7 @@ const DetailsData = ({
               </svg>
             </span>
           )}
-          <h1 className="text-[#4B4B4B] text-2xl font-medium ml-6">
+          <h1 className="text-[#222B45] font-medium xMini:font-semibold text-sm xMini:text-2xl ml-6">
             {isUpdate
               ? `${translate("services.heading")}`
               : `${translate("services.card_content.main_heading")}`}
@@ -95,7 +95,10 @@ const DetailsData = ({
           <h3 className="text-[#4D4D4D] mt-4">
             {translate("services.card_content.created_date")}:
             <span className="text-[#4B4B4B] font-medium">
-              &nbsp;&nbsp;{germanDateFormat(serviceDetail?.createdAt)}
+              &nbsp;&nbsp;{" "}
+              {serviceDetail?.createdAt
+                ? germanDateFormat(serviceDetail?.createdAt)
+                : ""}
             </span>
           </h3>
         )}

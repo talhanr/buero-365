@@ -5,14 +5,17 @@ import { useTranslation } from "next-i18next";
 import { staticEnums } from "@/utils/static";
 import { ContactSupport } from "@/api/slices/contactSupport/contactSupportSlice";
 import { DropDown } from "@/base-components/ui/dropDown/drop-down";
+import { EditIcon } from "@/assets/svgs/components/edit-icon";
+
+export interface AdminSupportRequestProps {
+  currentPageRows: ContactSupport[];
+  onStatusChange: (id: string, status: string, type: string) => void;
+}
 
 const TableRow = ({
   currentPageRows,
   onStatusChange,
-}: {
-  currentPageRows: ContactSupport[];
-  onStatusChange: (id: string, status: string, type: string) => void;
-}) => {
+}: AdminSupportRequestProps) => {
   const router = useRouter();
   const { t: translate } = useTranslation();
 
@@ -21,7 +24,7 @@ const TableRow = ({
     `${translate("support_request_status.resolved")}`,
   ];
 
-  const items = Object.keys(staticEnums["SupportRequest"]).map(
+  const items = Object?.keys(staticEnums["SupportRequest"]).map(
     (item, index) => ({
       item: { label: itemStatus[index], value: item },
     })
@@ -30,7 +33,7 @@ const TableRow = ({
   return (
     <div
       className={`overflow-y-visible ${
-        currentPageRows && currentPageRows.length <= 4 ? "h-[550px]" : ""
+        currentPageRows && currentPageRows?.length <= 4 ? "h-[550px]" : ""
       }`}
     >
       {currentPageRows?.map((item, index) => {
@@ -46,7 +49,9 @@ const TableRow = ({
                 }
                 className={` ${
                   index % 2 === 0 ? "bg-white" : "bg-tableRowBg"
-                } hover:bg-[#E9E1FF] pl-4 pr-1 border-t border-t-[#E7EAEE] cursor-pointer xs:w-fit xlg:w-auto mlg:w-full grid gap-x-4 xs:grid-cols-[minmax(70px,_70px),minmax(200px,_3fr)_minmax(300px,_4fr)_minmax(180px,_180px)_minmax(160px,_160px)] mlg:grid-cols-[minmax(60px,_60px),minmax(100px,_100%)_minmax(160px,_160px)_minmax(130px,_130px)] xlg:grid-cols-[minmax(60px,_60px),minmax(150px,_3fr)_minmax(150px,_4fr)_minmax(130px,_130px)] maxSize:grid-cols-[minmax(60px,_60px),minmax(150px,_3fr)_minmax(150px,_4fr)_minmax(140px,_140px)_minmax(130px,_130px)]`}
+                } ${index !== 0 && "border-t border-t-[#E7EAEE]"} ${
+                  index === 0 && "mt-2"
+                } hover:bg-[#E9E1FF] pl-4 pr-1 items-center cursor-pointer rounded-md xs:w-fit xlg:w-auto mlg:w-full grid gap-x-4 xs:grid-cols-[minmax(70px,_70px),minmax(200px,_3fr)_minmax(300px,_4fr)_minmax(180px,_180px)_minmax(160px,_160px)] mlg:grid-cols-[minmax(60px,_60px),minmax(100px,_100%)_minmax(160px,_160px)_minmax(130px,_130px)] xlg:grid-cols-[minmax(60px,_60px),minmax(150px,_3fr)_minmax(150px,_4fr)_minmax(130px,_130px)] maxSize:grid-cols-[minmax(60px,_60px),minmax(150px,_3fr)_minmax(150px,_4fr)_minmax(140px,_140px)_minmax(130px,_130px)]`}
               >
                 <span className="py-4 truncate">{item?.refID}</span>
                 <span className="py-4 truncate">
@@ -66,7 +71,7 @@ const TableRow = ({
 
             <div className="gap-x-3 grid grid-cols-[minmax(140px,_140px)_minmax(50px,_50px)]">
               <span
-                className="py-4 flex justify-center items-center"
+                className="py-4 flex justify-center items-center pl-1"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* <div
@@ -84,7 +89,7 @@ const TableRow = ({
                   selectedItem={translate(
                     `support_request_status.${item.status}`
                   )}
-                  dropDownClassName={`w-full rounded-lg px-4 py-[3px] flex items-center justify-center gap-x-1 ${
+                  dropDownClassName={`w-full rounded-lg px-4 py-[5px] flex items-center justify-center gap-x-1 ${
                     item?.status == "resolved" ? "bg-[#4A13E7]" : "bg-[#FE9244]"
                   }`}
                   dropDownTextClassName="text-white"
@@ -92,18 +97,18 @@ const TableRow = ({
                   dropDownItemsContainerClassName="w-full"
                   isSecondLastIndex={
                     currentPageRows &&
-                    currentPageRows.length > 5 &&
-                    index === currentPageRows.length - 2
+                    currentPageRows?.length > 5 &&
+                    index === currentPageRows?.length - 2
                   }
                   isLastIndex={
                     currentPageRows &&
-                    currentPageRows.length > 5 &&
-                    index === currentPageRows.length - 1
+                    currentPageRows?.length > 5 &&
+                    index === currentPageRows?.length - 1
                   }
                   isAdminCustomer={true}
                 />
               </span>
-              <div className="flex justify-center items-center">
+              {/* <div className="flex justify-center items-center">
                 <div
                   onClick={() =>
                     router.push({
@@ -126,6 +131,23 @@ const TableRow = ({
                         fill="#4A13E7"
                       />
                     </svg>
+                  </span>
+                </div>
+              </div> */}
+
+              <div
+                className="flex justify-center items-center cursor-pointer"
+                onClick={() =>
+                  router.push({
+                    pathname: "/admin/support-request/details",
+                    query: { ...router.query, supportRequest: item.id },
+                  })
+                }
+                title={translate("leads.table_headings.edit")}
+              >
+                <div className="hover:bg-[#E9E1FF] p-1 rounded-lg hover:shadow-lg">
+                  <span className="p-[5px] rounded-md w-[32px] h-[32px] border border-primary flex justify-center items-center">
+                    <EditIcon />
                   </span>
                 </div>
               </div>

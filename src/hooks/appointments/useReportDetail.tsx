@@ -6,7 +6,7 @@ import { ModalConfigType, ModalType } from "@/enums/ui";
 import reschudleIcon from "@/assets/pngs/reschdule-icon.png";
 import CreationCreated from "@/base-components/ui/modals1/CreationCreated";
 import { useRouter } from "next/router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   readAppointmentDetails,
   readReportDetails,
@@ -31,25 +31,44 @@ import { readImage, setImages } from "@/api/slices/imageSlice/image";
 export const useReportDetails = () => {
   const router = useRouter();
   const { t: translate } = useTranslation();
+  const [initialLoading, setInitialLoading] = useState(true);
   const id = router.query.reportId || router.query.appointment;
   const { systemSettings } = useAppSelector((state) => state.settings);
 
   const { isLoading, loading, reportDetails, appointmentDetails } =
     useAppSelector((state) => state.appointment);
 
+  // useEffect(() => {
+  //   if (id && !appointmentDetails?.isReportSubmitted) {
+  //     dispatch(readAppointmentDetails({ params: { filter: id } })).then(
+  //       (res: CustomerPromiseActionType) => {
+  //         dispatch(setAppointmentDetails(res.payload));
+  //       }
+  //     );
+  //   } else if (id && appointmentDetails?.isReportSubmitted) {
+  //     dispatch(readReportDetails({ params: { filter: id } })).then(
+  //       (res: CustomerPromiseActionType) => {
+  //         dispatch(setReportDetails(res.payload));
+  //       }
+  //     );
+  //   }
+  // }, [id, appointmentDetails?.isReportSubmitted]);
+
   useEffect(() => {
-    if (id && !appointmentDetails?.isReportSubmitted) {
-      dispatch(readAppointmentDetails({ params: { filter: id } })).then(
-        (res: CustomerPromiseActionType) => {
-          dispatch(setAppointmentDetails(res.payload));
-        }
-      );
-    } else if (id && appointmentDetails?.isReportSubmitted) {
-      dispatch(readReportDetails({ params: { filter: id } })).then(
-        (res: CustomerPromiseActionType) => {
-          dispatch(setReportDetails(res.payload));
-        }
-      );
+    if (id) {
+      if (!appointmentDetails?.isReportSubmitted) {
+        dispatch(readAppointmentDetails({ params: { filter: id } })).then(
+          (res: CustomerPromiseActionType) => {
+            dispatch(setAppointmentDetails(res.payload));
+          }
+        );
+      } else {
+        dispatch(readReportDetails({ params: { filter: id } })).then(
+          (res: CustomerPromiseActionType) => {
+            dispatch(setReportDetails(res.payload));
+          }
+        );
+      }
     }
   }, [id, appointmentDetails?.isReportSubmitted]);
 
@@ -307,5 +326,7 @@ export const useReportDetails = () => {
     handleCreateReport,
     handleNotes,
     handleUploadImages,
+    initialLoading,
+    setInitialLoading,
   };
 };
