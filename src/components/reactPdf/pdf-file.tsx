@@ -76,8 +76,6 @@ const PdfFile = ({
 
   const pageBreakCondition = isDiscount || serviceItemFooter?.isDiscount;
 
-  console.log(serviceItemFooter?.isDiscount, "isDiscount");
-
   return (
     <Document title={headerDetails?.offerNo || ""}>
       <Page style={styles.body} dpi={72}>
