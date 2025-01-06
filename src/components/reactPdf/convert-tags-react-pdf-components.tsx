@@ -1,7 +1,9 @@
 import React from "react";
 import { Text, View, StyleSheet } from "@react-pdf/renderer";
 import { parseDocument } from "htmlparser2";
-import DOMPurify from "dompurify";
+import createDOMPurify from "dompurify";
+
+let purify: ReturnType<typeof createDOMPurify>;
 
 const styles: any = StyleSheet.create({
   h1: {
@@ -164,8 +166,16 @@ function adjustStyles(cssStyle: string): object {
   return styleObject;
 }
 
+if (typeof window !== "undefined") {
+  purify = createDOMPurify(window);
+} else {
+  const { JSDOM } = require("jsdom");
+  const { window } = new JSDOM("");
+  purify = createDOMPurify(window);
+}
+
 export const transformHtmlToPdf = (htmlContent: string) => {
-  const cleanHtml = DOMPurify.sanitize(htmlContent);
+  const cleanHtml = purify.sanitize(htmlContent);
   const document = parseDocument(cleanHtml);
 
   const transformNode = (node: any) => {
