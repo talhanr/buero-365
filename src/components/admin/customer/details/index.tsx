@@ -17,7 +17,8 @@ const CustomerDetails = () => {
     handleMakeAccountFree,
     deleteHandler,
     handleAddAppointment,
-    isToggleChecked
+    isToggleChecked,
+    handleDeleteCompany,
   } = useCustomerDetailAdmin();
 
   return (
@@ -28,10 +29,11 @@ const CustomerDetails = () => {
           onHandleBack={handleBack}
           handleAreYouSure={handleMakeAccountFree}
           isCustomerFree={isCustomerFree}
-          handleStatusChange={handleStatusChange}
+          onStatusChange={handleStatusChange}
           onDelete={deleteHandler}
           onCompanyUpdate={handleAddAppointment}
           isToggleChecked={isToggleChecked}
+          onDeleteCompany={handleDeleteCompany}
         />
       </DetailsCard>
       <div className="mt-5">

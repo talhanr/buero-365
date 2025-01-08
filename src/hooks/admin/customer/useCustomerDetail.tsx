@@ -1,4 +1,5 @@
 import {
+  deActivateCompany,
   readCompanyDetail,
   setCompanyDetails,
   updateAdminCompany,
@@ -8,12 +9,11 @@ import { updateModalType } from "@/api/slices/globalSlice/global";
 import CreationCreated from "@/base-components/ui/modals1/CreationCreated";
 import DeleteConfirmation_1 from "@/base-components/ui/modals1/DeleteConfirmation_1";
 import DeleteConfirmation_2 from "@/base-components/ui/modals1/DeleteConfirmation_2";
-import { AreYouSureMakeAccountFree } from "@/base-components/ui/modals1/SueAccountFree";
+import { AreYouSureMakeAccountFree } from "@/base-components/ui/modals1/SureAccountFree";
 import WarningModal from "@/base-components/ui/modals1/WarningModal";
 import { ModalConfigType, ModalType } from "@/enums/ui";
 import { useAppDispatch, useAppSelector } from "@/hooks/useRedux";
 import { CustomerPromiseActionType } from "@/types/customer";
-import { getKeyByValue } from "@/utils/auth.util";
 import { staticEnums } from "@/utils/static";
 import { updateQuery } from "@/utils/update-query";
 import { useTranslation } from "next-i18next";
@@ -82,10 +82,6 @@ export default function useCustomerDetailAdmin() {
   const handleCreated = () => {
     onClose();
     setIsCustomerFree(true);
-    dispatch(updateModalType({ type: ModalType.CREATION }));
-  };
-
-  const handleDefaultModal = () => {
     dispatch(updateModalType({ type: ModalType.CREATION }));
   };
 
@@ -164,15 +160,37 @@ export default function useCustomerDetailAdmin() {
     );
   };
 
-  const handleStatusChange = async (custmerStatus: string) => {
+  // const handleUserBlock = (id: string, status: string) => {
+  //   const heading =
+  //     status === "Block"
+  //       ? translate("common.modals.un_block_user")
+  //       : translate("common.modals.block_user");
+
+  //   setSubHeading(heading);
+
+  //   dispatch(
+  //     updateModalType({
+  //       type: ModalType.ARE_YOU_BLOCK,
+  //       data: {
+  //         id,
+  //         status,
+  //       },
+  //     })
+  //   );
+  // };
+
+  const handleStatusChange = async (customerStatus: string) => {
+    if (customerStatus === companyDetails?.status) return;
+
     const res = await dispatch(
       updateCompanyStatus({
         data: {
           id: companyDetails?.id,
-          status: staticEnums["User"]["status"][custmerStatus],
+          status: staticEnums["User"]["status"][customerStatus],
         },
       })
     );
+
     if (res?.payload?.success) {
       dispatch(
         readCompanyDetail({ params: { filter: companyDetails?.id } })
@@ -180,6 +198,33 @@ export default function useCustomerDetailAdmin() {
         dispatch(setCompanyDetails(res?.payload));
       });
       dispatch(updateModalType({ type: ModalType.CREATION }));
+    }
+  };
+
+  const handleDeleteCompany = (id: string, companyName: string) => {
+    dispatch(
+      updateModalType({
+        type: ModalType.DELETE_COMPANY,
+        data: {
+          id,
+          companyName,
+        },
+      })
+    );
+  };
+
+  const handleCompanyDeleted = async (id: string) => {
+    if (!id) return;
+
+    const res = await dispatch(deActivateCompany({ data: { id } }));
+    if (res) {
+      dispatch(updateModalType({ type: ModalType.CREATION }));
+
+      setTimeout(() => {
+        router.pathname = "/admin/customers";
+        delete router.query["customer"];
+        updateQuery(router, router.locale as string);
+      }, 1000);
     }
   };
 
@@ -203,6 +248,15 @@ export default function useCustomerDetailAdmin() {
         sub_heading={subHeading}
       />
     ),
+    [ModalType.DELETE_COMPANY]: (
+      <AreYouSureMakeAccountFree
+        onClose={onClose}
+        onDeactivateCompany={handleCompanyDeleted}
+        heading={translate("common.are_you_sure_modal.title")}
+        sub_heading={translate("common.modals.deactivate_company")}
+      />
+    ),
+
     [ModalType.CREATION]: (
       <CreationCreated
         heading={translate("common.modals.offer_created")}
@@ -227,6 +281,14 @@ export default function useCustomerDetailAdmin() {
         loading={loading}
       />
     ),
+    // [ModalType.ARE_YOU_BLOCK]: (
+    //   <AreYouSureMakeAccountFree
+    //     onClose={onClose}
+    //     onBlockUser={handleStatusChange}
+    //     heading={translate("common.are_you_sure_modal.title")}
+    //     sub_heading={subHeading}
+    //   />
+    // ),
   };
 
   const renderModal = () => {
@@ -251,5 +313,6 @@ export default function useCustomerDetailAdmin() {
     handleCompanyUpdate,
     handleAddAppointment,
     isToggleChecked,
+    handleDeleteCompany,
   };
 }
