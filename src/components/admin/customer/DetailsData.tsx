@@ -16,26 +16,28 @@ export interface AdminCustomerProps {
   isToggleChecked: boolean;
   onHandleBack: () => void;
   handleAreYouSure: () => void;
-  handleStatusChange: (id: string) => void;
+  onStatusChange: (id: string) => void;
   onDelete: () => void;
   onCompanyUpdate: (isAppointment?: boolean, companyName?: string) => void;
+  onDeleteCompany: (id: string, companyName: string) => void;
 }
 const DetailsData = ({
   customerDetail,
   isCustomerFree,
   handleAreYouSure,
-  handleStatusChange,
+  onStatusChange,
   onCompanyUpdate,
   isToggleChecked,
+  onDeleteCompany,
 }: AdminCustomerProps) => {
   const customerStatus = [
-    `${translate("customer_status.block")}`,
-    `${translate("customer_status.unBlock")}`,
+    `${translate("customer_status.Block")}`,
+    `${translate("customer_status.Active")}`,
   ];
 
   const router = useRouter();
 
-  const items = Object?.keys(staticEnums["User"]["accountStatus"]).map(
+  const items = Object?.keys(staticEnums["User"]["status"]).map(
     (item, index) => ({
       item: { label: customerStatus[index], value: item },
     })
@@ -147,7 +149,15 @@ const DetailsData = ({
                   "admin.customers_details.card_content.make_button_unchecked"
                 )}`}
           </button>
-          <span className="border-primary border w-10 h-10 rounded-lg flex items-center justify-center ">
+          <span
+            className="border-primary border w-10 h-10 rounded-lg flex items-center justify-center"
+            onClick={() =>
+              onDeleteCompany(
+                customerDetail?.id,
+                customerDetail?.company?.companyName
+              )
+            }
+          >
             <Image
               src={deleteIcon}
               alt="deleteIcon"
@@ -225,24 +235,24 @@ const DetailsData = ({
               selectedItem={translate(
                 `customer_status.${customerDetail.status}`
               )}
-              onItemSelected={handleStatusChange}
+              onItemSelected={onStatusChange}
               dropDownClassName={`w-fit border ${
-                customerDetail?.status === "block"
+                customerDetail?.status === "Block"
                   ? "border-[#F00]"
                   : "border-primary"
               } px-4 py-[3px] flex items-center justify-center gap-x-1`}
               dropDownTextClassName={`${
-                customerDetail?.status === "block"
+                customerDetail?.status === "Block"
                   ? "text-[#F00]"
                   : "text-primary"
               } font-medium text-base`}
               dropDownIconClassName={`${
-                customerDetail?.status === "block"
+                customerDetail?.status === "Block"
                   ? "text-[#F00]"
                   : "text-primary"
               }`}
               dropDownItemsContainerClassName={`border w-fit ${
-                customerDetail?.status === "block"
+                customerDetail?.status === "Block"
                   ? "border-[#F00]"
                   : "border-primary"
               }`}
@@ -252,14 +262,17 @@ const DetailsData = ({
             <span className="text-[#4D4D4D] flex items-center">
               {translate("admin.customers_details.card_content.company_logo")}:
             </span>
-
-            <Image
-              src={customerDetail?.company?.logo || userIcon}
-              alt=""
-              height={50}
-              width={40}
-              className="rounded-full"
-            />
+            <span className="rounded-full p-1 h-[55px] w-[55px] flex items-center justify-center">
+              <Image
+                src={customerDetail?.company?.logo || userIcon}
+                alt=""
+                className="rounded-full"
+                quality={100}
+                layout="responsive"
+                width={48}
+                height={48}
+              />
+            </span>
           </div>
           <div className="flex items-center gap-x-3">
             <span className="text-[#4D4D4D] flex items-center">

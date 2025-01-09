@@ -71,7 +71,6 @@ import safeIcon from "@/assets/pngs/safe-icon.png";
 import { DynamicItemWrapper } from "./dynamic-item-wrapper";
 import { AppointmentDetails } from "./appointment-details";
 import { isRoomNotEmpty } from "@/utils/utility";
-import { StaticImageData } from "next/image";
 
 export interface AppointProps {
   pdfData?: PdfProps;
@@ -255,7 +254,7 @@ const AppointmentPdfPreview = <T,>({
   interface ResultItem {
     name: string;
     quantity?: number;
-    icon: StaticImageData;
+    icon: string;
   }
 
   const iconMap: Record<string, any> = {
