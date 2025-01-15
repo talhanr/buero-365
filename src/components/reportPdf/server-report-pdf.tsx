@@ -20,7 +20,7 @@ import {
   getSpecialRoom,
   isRoomNotEmpty,
 } from "@/utils/utility";
-import path from "path";
+// import path from "path";
 
 export interface HouseDetailObjectProps {
   icon: string;
