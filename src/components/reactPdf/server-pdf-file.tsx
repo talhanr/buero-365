@@ -1,4 +1,4 @@
-// import path from "path";
+import path from "path";
 import { Footer } from "./footer";
 import { Header } from "./header";
 import { PdfPreviewProps } from "@/types";
@@ -11,8 +11,8 @@ import { AggrementSignature } from "./aggrement-signature";
 import { AdditionalDetails } from "./additional-details";
 import { Document, Font, Page, StyleSheet, View } from "@react-pdf/renderer";
 
-// const fontPath = path.resolve("./assets/fonts");
-const fontPath = "/assets/fonts";
+const fontPath = path.resolve("./public/assets/fonts");
+console.log(fontPath,"fontPath");
 
 Font.register({
   family: "Poppins",
@@ -157,7 +157,7 @@ export const ServerPdf = ({
 
 const styles = StyleSheet.create({
   body: {
-    fontFamily: "Poppins",
     paddingBottom: 100,
+    fontFamily: "Poppins",
   },
 });

@@ -30,42 +30,51 @@ export interface HouseDetailObjectProps {
 
 // const fontPath = path.resolve("./assets/fonts");
 const fontPath = "/assets/fonts";
+const pathThin = "./public/assets/fonts/Poppins-Thin.ttf";
+const pathRegular = "./public/assets/fonts/PoppinsRegular.ttf";
+const pathMedium = "./public/assets/fonts/Poppins-Medium.ttf";
+const pathLight = "./public/assets/fonts/Poppins-Light.ttf";
+const pathSemiBold = "./public/assets/fonts/Poppins-SemiBold.ttf";
+const pathBold = "./public/assets/fonts/Poppins-Bold.ttf";
+const pathBlack = "./public/assets/fonts/Poppins-Black.ttf";
+console.log(pathRegular,"pathRegular");
+
 
 Font.register({
   family: "Poppins",
   fonts: [
     {
-      src: `${fontPath}/Poppins-Thin.ttf`,
+      src: pathThin,
       fontStyle: "thin",
       fontWeight: 100,
     },
-    // {
-    //   src: `${fontPath}/PoppinsRegular.ttf`,
-    //   fontStyle: "normal",
-    //   fontWeight: 400,
-    // },
     {
-      src: `${fontPath}/Poppins-Medium.ttf`,
+      src: pathRegular,
+      fontStyle: "normal",
+      fontWeight: 400,
+    },
+    {
+      src: pathMedium,
       fontStyle: "medium",
       fontWeight: 500,
     },
     {
-      src: `${fontPath}/Poppins-Light.ttf"`,
+      src: pathLight,
       fontStyle: "light",
       fontWeight: 300,
     },
     {
-      src: `${fontPath}/Poppins-SemiBold.ttf`,
+      src: pathSemiBold,
       fontStyle: "semibold",
       fontWeight: 600,
     },
     {
-      src: `${fontPath}/Poppins-Bold.ttf`,
+      src: pathBold,
       fontStyle: "bold",
       fontWeight: 700,
     },
     {
-      src: `${fontPath}/Poppins-Black.ttf`,
+      src: pathBlack,
       fontStyle: "black",
       fontWeight: 800,
     },
