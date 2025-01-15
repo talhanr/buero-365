@@ -28,7 +28,8 @@ export interface HouseDetailObjectProps {
   quantity?: number;
 }
 
-const fontPath = path.resolve("./public/assets/fonts");
+// const fontPath = path.resolve("./assets/fonts");
+const fontPath = "/assets/fonts";
 
 Font.register({
   family: "Poppins",
