@@ -37,38 +37,31 @@ Font.register({
   family: "Poppins",
   fonts: [
     {
-      src: `${basePath}/assets/fonts/Poppins-Thin.ttf`,
-      fontStyle: "thin",
+      src: "https://fonts.gstatic.com/s/poppins/v20/pxiDyp8kv8JHgFVrFJM.woff2", // Thin
       fontWeight: 100,
     },
     {
-      src: `${basePath}/assets/fonts/PoppinsRegular.ttf`,
-      fontStyle: "normal",
-      fontWeight: 400,
-    },
-    {
-      src: `${basePath}/assets/fonts/Poppins-Medium.ttf`,
-      fontStyle: "medium",
-      fontWeight: 500,
-    },
-    {
-      src: `${basePath}/assets/fonts/Poppins-Light.ttf`,
-      fontStyle: "light",
+      src: "https://fonts.gstatic.com/s/poppins/v20/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2", // Light
       fontWeight: 300,
     },
     {
-      src: `${basePath}/assets/fonts/Poppins-SemiBold.ttf`,
-      fontStyle: "semibold",
+      src: "https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrFJA-1UVL.woff2", // Regular
+      fontWeight: 400,
+    },
+    {
+      src: "https://fonts.gstatic.com/s/poppins/v20/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2", // Medium
+      fontWeight: 500,
+    },
+    {
+      src: "https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrFJDUc1UVL.woff2", // SemiBold
       fontWeight: 600,
     },
     {
-      src: `${basePath}/assets/fonts/Poppins-Bold.ttf`,
-      fontStyle: "bold",
+      src: "https://fonts.gstatic.com/s/poppins/v20/pxiByp8kv8JHgFVrLEj6Z1xlFQ.woff2", // Bold
       fontWeight: 700,
     },
     {
-      src: `${basePath}/assets/fonts/Poppins-Black.ttf`,
-      fontStyle: "black",
+      src: "https://fonts.gstatic.com/s/poppins/v20/pxiDyp8kv8JHgFVrFJA.woff2", // Black
       fontWeight: 800,
     },
   ],
