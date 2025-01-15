@@ -124,7 +124,6 @@ export default async function handler(
         email: pdfData?.customerDetail?.email,
         phone: pdfData?.customerDetail?.phoneNumber,
         mobile: pdfData?.customerDetail?.mobileNumber,
-
         gender: pdfData?.customerDetail?.gender?.toString(),
         isReverseInfo: templateSetting?.order,
       },
