@@ -279,6 +279,6 @@ export default async function handler(
       res.status(500).json({ message: "Failed to render PDF." });
     });
   } catch (error) {
-    res.status(500).json({ message: error });
+    res.status(500).json({ message: `Error Failed to generate PDF ${error}` });
   }
 }

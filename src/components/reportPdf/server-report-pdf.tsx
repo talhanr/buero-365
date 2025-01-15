@@ -29,52 +29,45 @@ export interface HouseDetailObjectProps {
 }
 
 // const fontPath = path.resolve("./assets/fonts");
-const fontPath = "/assets/fonts";
-const pathThin = "./public/assets/fonts/Poppins-Thin.ttf";
-const pathRegular = "./public/assets/fonts/PoppinsRegular.ttf";
-const pathMedium = "./public/assets/fonts/Poppins-Medium.ttf";
-const pathLight = "./public/assets/fonts/Poppins-Light.ttf";
-const pathSemiBold = "./public/assets/fonts/Poppins-SemiBold.ttf";
-const pathBold = "./public/assets/fonts/Poppins-Bold.ttf";
-const pathBlack = "./public/assets/fonts/Poppins-Black.ttf";
-console.log(pathRegular,"pathRegular");
+const basePath = process.env.NEXT_PUBLIC_API_DOMAIN
+console.log(basePath, "basePath");
 
 
 Font.register({
   family: "Poppins",
   fonts: [
     {
-      src: pathThin,
+      src: `${basePath}/assets/fonts/Poppins-Thin.ttf`,
       fontStyle: "thin",
       fontWeight: 100,
     },
     {
-      src: pathRegular,
+      src: `${basePath}/assets/fonts/PoppinsRegular.ttf`,
       fontStyle: "normal",
       fontWeight: 400,
     },
     {
-      src: pathMedium,
+      src: `${basePath}/assets/fonts/Poppins-Medium.ttf`,
       fontStyle: "medium",
       fontWeight: 500,
     },
     {
-      src: pathLight,
+      src: `${basePath}/assets/fonts/Poppins-Light.ttf`,
       fontStyle: "light",
       fontWeight: 300,
     },
     {
-      src: pathSemiBold,
+      src: `${basePath}/assets/fonts/Poppins-SemiBold.ttf`,
       fontStyle: "semibold",
       fontWeight: 600,
     },
     {
-      src: pathBold,
+      src: `${basePath}/assets/fonts/Poppins-Bold.ttf`,
       fontStyle: "bold",
       fontWeight: 700,
     },
     {
-      src: pathBlack,
+      src: `${basePath}/assets/fonts/Poppins-Black.ttf`,
       fontStyle: "black",
       fontWeight: 800,
     },
@@ -261,7 +254,7 @@ export const ServerReportPdf = ({
 
   const isDiscount =
     serviceItemFooter?.serviceDiscountSum &&
-    Number(serviceItemFooter?.serviceDiscountSum) > 0
+      Number(serviceItemFooter?.serviceDiscountSum) > 0
       ? true
       : false || false;
 
