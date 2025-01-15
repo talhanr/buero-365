@@ -17,6 +17,12 @@ export default async function handler(
     }
 
     const { id, currentLanguage } = req.body;
+
+    if(!id){
+      return res
+      .status(408)
+      .json({ message: "Validation ID not found" });
+    }
     const { refreshtoken: refreshToken, accesstoken: accessToken } =
       req.headers;
 

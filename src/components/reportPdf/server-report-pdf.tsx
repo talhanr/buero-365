@@ -37,23 +37,28 @@ Font.register({
   family: "Poppins",
   fonts: [
     {
-      src: "https://fonts.gstatic.com/s/poppins/v20/pxiDyp8kv8JHgFVrFJM.woff2",
+      src: `${basePath}/assets/fonts/Poppins-Thin.ttf`,
+      fontStyle: "thin",
       fontWeight: 100,
     },
     {
-      src: "https://fonts.gstatic.com/s/poppins/v20/pxiByp8kv8JHgFVrLDz8Z1xlFQ.woff2",
-      fontWeight: 300,
-    },
-    {
-      src: "https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrFJA-1UVL.woff2",
+      src: `${basePath}/assets/fonts/PoppinsRegular.ttf`,
+      fontStyle: "normal",
       fontWeight: 400,
     },
     {
-      src: "https://fonts.gstatic.com/s/poppins/v20/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2",
+      src: `${basePath}/assets/fonts/Poppins-Medium.ttf`,
+      fontStyle: "medium",
       fontWeight: 500,
     },
     {
-      src: "https://fonts.gstatic.com/s/poppins/v20/pxiEyp8kv8JHgFVrFJDUc1UVL.woff2",
+      src: `${basePath}/assets/fonts/Poppins-Light.ttf`,
+      fontStyle: "light",
+      fontWeight: 300,
+    },
+    {
+      src: `${basePath}/assets/fonts/Poppins-SemiBold.ttf`,
+      fontStyle: "semibold",
       fontWeight: 600,
     },
     {
@@ -66,8 +71,8 @@ Font.register({
       fontStyle: "black",
       fontWeight: 800,
     },
-  ],
-});
+  ]
+})
 
 export const ServerReportPdf = ({
   data,
