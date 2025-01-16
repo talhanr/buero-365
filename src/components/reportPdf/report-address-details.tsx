@@ -4,6 +4,7 @@ import { Row } from "../reactPdf/row";
 import { GridItem } from "../reactPdf/grid-item";
 import { DateRow } from "../reactPdf/date-row";
 import { formatDateTimeToDate } from "@/utils/utility";
+import { useTranslation } from "next-i18next";
 
 const styles = StyleSheet.create({
   container: {
@@ -13,7 +14,6 @@ const styles = StyleSheet.create({
   },
   dateText: {
     fontSize: 7,
-    fontWeight: "medium",
     color: "#000",
   },
 });
@@ -23,6 +23,7 @@ export const ReportAddressDetails = ({
   workDates,
   time,
 }: Partial<MovingDetailsProps>) => {
+  const { t: translate } = useTranslation();
   let MaxLength = 0;
   for (const item of (address && address) || []) {
     const labelLength = item?.label?.length;

@@ -20,7 +20,7 @@ import {
   getSpecialRoom,
   isRoomNotEmpty,
 } from "@/utils/utility";
-import path from "path";
+// import path from "path";
 
 export interface HouseDetailObjectProps {
   icon: string;
@@ -28,43 +28,44 @@ export interface HouseDetailObjectProps {
   quantity?: number;
 }
 
-const fontPath = path.resolve("./public/assets/fonts");
+// const fontPath = path.resolve("./assets/fonts");
+const basePath = process.env.NEXT_PUBLIC_API_DOMAIN;
 
 Font.register({
   family: "Poppins",
   fonts: [
     {
-      src: `${fontPath}/Poppins-Thin.ttf`,
+      src: `${basePath}/assets/fonts/Poppins-Thin.ttf`,
       fontStyle: "thin",
       fontWeight: 100,
     },
-    // {
-    //   src: `${fontPath}/PoppinsRegular.ttf`,
-    //   fontStyle: "normal",
-    //   fontWeight: 400,
-    // },
     {
-      src: `${fontPath}/Poppins-Medium.ttf`,
+      src: `${basePath}/assets/fonts/PoppinsRegular.ttf`,
+      fontStyle: "normal",
+      fontWeight: 400,
+    },
+    {
+      src: `${basePath}/assets/fonts/Poppins-Medium.ttf`,
       fontStyle: "medium",
       fontWeight: 500,
     },
     {
-      src: `${fontPath}/Poppins-Light.ttf"`,
+      src: `${basePath}/assets/fonts/Poppins-Light.ttf`,
       fontStyle: "light",
       fontWeight: 300,
     },
     {
-      src: `${fontPath}/Poppins-SemiBold.ttf`,
+      src: `${basePath}/assets/fonts/Poppins-SemiBold.ttf`,
       fontStyle: "semibold",
       fontWeight: 600,
     },
     {
-      src: `${fontPath}/Poppins-Bold.ttf`,
+      src: `${basePath}/assets/fonts/Poppins-Bold.ttf`,
       fontStyle: "bold",
       fontWeight: 700,
     },
     {
-      src: `${fontPath}/Poppins-Black.ttf`,
+      src: `${basePath}/assets/fonts/Poppins-Black.ttf`,
       fontStyle: "black",
       fontWeight: 800,
     },
@@ -567,6 +568,7 @@ export const ServerReportPdf = ({
 
 const styles = StyleSheet.create({
   body: {
+    // fontFamily: "Poppins",
     paddingBottom: 100,
   },
 });

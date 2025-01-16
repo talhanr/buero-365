@@ -21,11 +21,11 @@ Font.register({
       fontStyle: "thin",
       fontWeight: 100,
     },
-    // {
-    //   src: `${fontPath}/PoppinsRegular.ttf`,
-    //   fontStyle: "normal",
-    //   fontWeight: 400,
-    // },
+    {
+      src: `${fontPath}/PoppinsRegular.ttf`,
+      fontStyle: "normal",
+      fontWeight: 400,
+    },
     {
       src: `${fontPath}/Poppins-Medium.ttf`,
       fontStyle: "medium",
@@ -156,7 +156,7 @@ export const ServerPdf = ({
 
 const styles = StyleSheet.create({
   body: {
-    // fontFamily: "Poppins",
     paddingBottom: 100,
+    // fontFamily: "Poppins",
   },
 });
