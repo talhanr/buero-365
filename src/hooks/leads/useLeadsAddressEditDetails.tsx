@@ -22,7 +22,6 @@ export const useLeadsAddressEditDetails = (onClick: Function) => {
   const { t: translate } = useTranslation();
   const [addressType, setAddressType] = useState([false, false]);
   const { loading, error, leadDetails } = useAppSelector((state) => state.lead);
-
   const { addressSettings } = useAppSelector((state) => state.settings);
 
   const handleBack = () => {
@@ -78,17 +77,29 @@ export const useLeadsAddressEditDetails = (onClick: Function) => {
     setValue(`address.${index}.label`, item);
   };
 
-  const addressFieldsLength = addressFields.length || 1;
+  const addressFieldsLength = addressFields?.length || 1;
 
   const handleAddNewAddress = () => {
     append(addressObject);
-
     setValue(`address.${addressFieldsLength}.addressType`, ``);
-
     setValue(
       `address.${addressFieldsLength}.label`,
       `Adresse ${addressFieldsLength + 1}`
     );
+  };
+
+  const handleRemoveAddress = (index: number) => {
+    if (addressFields?.length > 1) {
+      remove(index);
+    } else {
+      setValue(`address.${index}`, {
+        streetNumber: "",
+        postalCode: "",
+        country: "",
+        description: "",
+        label: "Adresse 1",
+      });
+    }
   };
 
   const fields = LeadsEditAddressDetailsFormField(
@@ -99,7 +110,7 @@ export const useLeadsAddressEditDetails = (onClick: Function) => {
     addressFieldsLength,
     handleChangeLabel,
     handleAddNewAddress,
-    remove,
+    handleRemoveAddress,
     addressFields,
     handleFieldTypeChange,
     addressType,

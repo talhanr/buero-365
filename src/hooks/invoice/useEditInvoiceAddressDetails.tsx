@@ -107,16 +107,29 @@ export const useEditInvoiceAddressDetails = ({
     setValue(`address.${index}.label`, item);
   };
 
-  const addressFieldsLength = addressFields.length || 1;
+  const addressFieldsLength = addressFields?.length || 1;
 
   const handleAddNewAddress = () => {
     append(addressObject);
-
     setValue(`address.${addressFieldsLength}.addressType`, ``);
     setValue(
       `address.${addressFieldsLength}.label`,
       `Adresse ${addressFieldsLength + 1}`
     );
+  };
+
+  const handleRemoveAddress = (index: number) => {
+    if (addressFields?.length > 1) {
+      remove(index);
+    } else {
+      setValue(`address.${index}`, {
+        streetNumber: "",
+        postalCode: "",
+        country: "",
+        description: "",
+        label: "Adresse 1",
+      });
+    }
   };
 
   const fields = EditInvoiceAddressDetailsFormField(
@@ -127,8 +140,7 @@ export const useEditInvoiceAddressDetails = ({
     addressFields?.length === 0 ? addressType?.length : addressFields?.length,
     handleChangeLabel,
     handleAddNewAddress,
-    // append,
-    remove,
+    handleRemoveAddress,
     addressFields,
     handleFieldTypeChange,
     addressType,

@@ -17,15 +17,13 @@ import { readAddressSettings } from "@/api/slices/settingSlice/settings";
 import { addressObject } from "@/components/offers/add/fields/add-address-details-fields";
 
 export const useCreateInvoiceAddressDetails = (onHandleNext: Function) => {
-  const { t: translate } = useTranslation();
-
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const { t: translate } = useTranslation();
+  const { addressSettings } = useAppSelector((state) => state.settings);
   const { loading, error, invoiceDetails } = useAppSelector(
     (state) => state.invoice
   );
-
-  const { addressSettings } = useAppSelector((state) => state.settings);
 
   const [addressType, setAddressType] = useState(
     invoiceDetails?.addressID
@@ -104,16 +102,29 @@ export const useCreateInvoiceAddressDetails = (onHandleNext: Function) => {
     setValue(`address.${index}.label`, item);
   };
 
-  const addressFieldsLength = addressFields.length || 1;
+  const addressFieldsLength = addressFields?.length || 1;
 
   const handleAddNewAddress = () => {
     append(addressObject);
-
     setValue(`address.${addressFieldsLength}.addressType`, ``);
     setValue(
       `address.${addressFieldsLength}.label`,
       `Adresse ${addressFieldsLength + 1}`
     );
+  };
+
+  const handleRemoveAddress = (index: number) => {
+    if (addressFields?.length > 1) {
+      remove(index);
+    } else {
+      setValue(`address.${index}`, {
+        streetNumber: "",
+        postalCode: "",
+        country: "",
+        description: "",
+        label: "Adresse 1",
+      });
+    }
   };
 
   const fields = CreateInvoiceAddressDetailsFormField(
@@ -124,8 +135,7 @@ export const useCreateInvoiceAddressDetails = (onHandleNext: Function) => {
     addressFields?.length === 0 ? addressType?.length : addressFields?.length,
     handleChangeLabel,
     handleAddNewAddress,
-    // append,
-    remove,
+    handleRemoveAddress,
     addressFields,
     handleFieldTypeChange,
     addressType,

@@ -119,6 +119,20 @@ export const useEditOfferAddressDetails = ({
     );
   };
 
+  const handleRemoveAddress = (index: number) => {
+    if (addressFields?.length > 1) {
+      remove(index);
+    } else {
+      setValue(`address.${index}`, {
+        streetNumber: "",
+        postalCode: "",
+        country: "",
+        description: "",
+        label: "Adresse 1",
+      });
+    }
+  };
+
   const fields = AddOffAddressDetailsFormField(
     register,
     loading,
@@ -127,8 +141,7 @@ export const useEditOfferAddressDetails = ({
     addressFields?.length === 0 ? addressType?.length : addressFields?.length,
     handleChangeLabel,
     handleAddNewAddress,
-    // append,
-    remove,
+    handleRemoveAddress,
     addressFields,
     handleFieldTypeChange,
     addressType,

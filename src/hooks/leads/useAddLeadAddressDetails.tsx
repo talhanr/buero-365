@@ -12,7 +12,7 @@ import { AddLeadAddressDetailsFormField } from "@/components/leads/fields/Add-le
 import { generateLeadsAddressEditDetailsValidation } from "@/validation/leadsSchema";
 import { updateLead } from "@/api/slices/lead/leadSlice";
 import { ComponentsType } from "@/components/leads/add/AddNewLeadsData";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { readAddressSettings } from "@/api/slices/settingSlice/settings";
 import { addressObject } from "@/components/offers/add/fields/add-address-details-fields";
 
@@ -67,7 +67,7 @@ export const useAddLeadAddressDetails = (
     remove,
   } = useFieldArray({ control, name: "address" });
 
-  const addressFieldsLength = addressFields.length || 1;
+  const addressFieldsLength = addressFields?.length || 1;
 
   const handleFieldTypeChange = (index: number) => {
     const updatedAddressType = [...addressType];
@@ -85,12 +85,25 @@ export const useAddLeadAddressDetails = (
 
   const handleAddNewAddress = () => {
     append(addressObject);
-
     setValue(`address.${addressFieldsLength}.addressType`, ``);
     setValue(
       `address.${addressFieldsLength}.label`,
       `Adresse ${addressFieldsLength + 1}`
     );
+  };
+
+  const handleRemoveAddress = (index: number) => {
+    if (addressFields?.length > 1) {
+      remove(index);
+    } else {
+      setValue(`address.${index}`, {
+        streetNumber: "",
+        postalCode: "",
+        country: "",
+        description: "",
+        label: "Adresse 1",
+      });
+    }
   };
 
   const fields = AddLeadAddressDetailsFormField(
@@ -101,7 +114,7 @@ export const useAddLeadAddressDetails = (
     addressFieldsLength,
     handleChangeLabel,
     handleAddNewAddress,
-    remove,
+    handleRemoveAddress,
     addressFields,
     handleFieldTypeChange,
     addressType,

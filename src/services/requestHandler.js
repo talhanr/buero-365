@@ -240,9 +240,13 @@ const updateCustomer = (data) =>
   });
 
 const deleteCustomer = (data) =>
-  del(SERVICE_URLS.customer + `/${data?.id}`, data?.id, {
-    feature: featureConstants.login,
-  });
+  del(
+    SERVICE_URLS.customer + `/${data?.id}`,
+    {},
+    {
+      feature: featureConstants.login,
+    }
+  );
 
 const deActivateCompany = (data) =>
   delWithReqBody(SERVICE_URLS.deActivateCompany, data, {
