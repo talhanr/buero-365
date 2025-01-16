@@ -27,6 +27,10 @@ export default async function handler(
         .json({ message: "Authentication failed: Missing or invalid tokens." });
     }
 
+    if (!id) {
+      return res.status(400).json({ message: "Validation ID not found!" });
+    }
+
     const commonHeaders = {
       Accept: "application/json",
       "Content-Type": "application/json",
@@ -183,7 +187,7 @@ export default async function handler(
           templateSettings: templateSetting,
           systemSetting: systemSetting,
           qrCode: invoiceQRCode,
-          lang: currentLanguage,
+          lang: currentLanguage || "de",
         }}
       />
     ).toBlob();

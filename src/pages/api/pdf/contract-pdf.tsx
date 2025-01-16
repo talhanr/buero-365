@@ -27,6 +27,10 @@ export default async function handler(
         .json({ message: "Authentication failed: Missing or invalid tokens." });
     }
 
+    if (!id) {
+      return res.status(400).json({ message: "Validation ID not found!" });
+    }
+
     const commonHeaders = {
       Accept: "application/json",
       "Content-Type": "application/json",
@@ -46,25 +50,16 @@ export default async function handler(
       endpoints.map((url) => fetch(url, { headers: commonHeaders }))
     );
 
-    // const contractQRCode = await fetch(
-    //   `${BASEURL}/contract/generate-QrCode/${id}`,
-    //   {
-    //     headers: commonHeaders,
-    //   }
-    // );
-
     const [
       responseTemplate,
       responseMailTemplate,
       responseContract,
       responseSettings,
-      //   qrCodeData,
     ] = await Promise.all([
       template.json(),
       emailTemplate.json(),
       contractData.json(),
       settings.json(),
-      //   contractQRCode.ok ? contractQRCode.blob() : null,
     ]);
 
     const mailSetting = responseMailTemplate?.data?.MailSetting;
@@ -210,7 +205,7 @@ export default async function handler(
           templateSettings: templateSetting,
           systemSetting: systemSetting,
           qrCode: qrCode,
-          lang: currentLanguage,
+          lang: currentLanguage || "de",
           showContractSign: true,
         }}
       />

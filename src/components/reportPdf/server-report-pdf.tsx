@@ -20,7 +20,7 @@ import {
   getSpecialRoom,
   isRoomNotEmpty,
 } from "@/utils/utility";
-import path from "path";
+// import path from "path";
 
 export interface HouseDetailObjectProps {
   icon: string;
@@ -30,7 +30,6 @@ export interface HouseDetailObjectProps {
 
 // const fontPath = path.resolve("./assets/fonts");
 const basePath = process.env.NEXT_PUBLIC_API_DOMAIN;
-console.log(basePath, "basePath");
 
 Font.register({
   family: "Poppins",
@@ -569,7 +568,7 @@ export const ServerReportPdf = ({
 
 const styles = StyleSheet.create({
   body: {
-    fontFamily: "Poppins",
+    // fontFamily: "Poppins",
     paddingBottom: 100,
   },
 });
