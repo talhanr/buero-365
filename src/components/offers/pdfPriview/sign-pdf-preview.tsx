@@ -11,6 +11,8 @@ import { Container } from "@/components/pdf/container";
 import { staticEnums } from "@/utils/static";
 import CustomLoader from "@/base-components/ui/loader/customer-loader";
 import { LanguageSelector } from "@/base-components/languageSelector/language-selector";
+import { DownloadIcon } from "@/assets/svgs/components/download-icon";
+import { useOfferPdf } from "@/hooks/offers/useOfferPdf";
 
 interface ActionType {
   payload: PublicOffersTableRowTypes;
@@ -20,20 +22,17 @@ interface ActionType {
 const SignPdfPreview = () => {
   const [newPageData, setNewPageData] = useState<ServiceList[][]>([]);
   const [offerData, setOfferData] = useState<PdfProps | null>(null);
-
   const [templateSettings, setTemplateSettings] = useState<TemplateType | null>(
     null
   );
-
   const [emailTemplateSettings, setEmailTemplateSettings] =
     useState<EmailTemplate | null>(null);
-
   const [systemSetting, setSystemSettings] = useState<SystemSetting | null>(
     null
   );
-
-  const { loading } = useAppSelector((state) => state.offer);
   const dispatch = useAppDispatch();
+  const { handleDonwload } = useOfferPdf();
+  const { loading } = useAppSelector((state) => state.offer);
 
   const maxItemsFirstPage = 6;
   const maxItemsPerPage = 10;
@@ -285,8 +284,9 @@ const SignPdfPreview = () => {
   ) : (
     offerData && (
       <>
-        <div className="my-5 min-w-auto max-w-[1200px] mr-5 xlg:mx-auto flex justify-end items-end">
+        <div className="my-5 min-w-auto max-w-[1200px] mr-5 gap-x-4 xlg:mx-auto flex justify-end items-center">
           <LanguageSelector />
+          <DownloadIcon onClick={handleDonwload} />
         </div>
 
         <Container>

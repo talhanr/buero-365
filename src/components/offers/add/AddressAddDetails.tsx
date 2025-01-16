@@ -7,7 +7,6 @@ import { updateQuery } from "@/utils/update-query";
 
 const AddressAddDetails = ({ onHandleNext }: { onHandleNext: Function }) => {
   const router = useRouter();
-  const defaultClassName = "";
   const {
     fields,
     control,
@@ -45,7 +44,6 @@ const AddressAddDetails = ({ onHandleNext }: { onHandleNext: Function }) => {
           handleSubmit={handleSubmit}
           onSubmit={onSubmit}
           errors={errors}
-          className={`${defaultClassName}`}
         />
       </div>
     </FormCard>

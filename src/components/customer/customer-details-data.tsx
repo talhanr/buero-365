@@ -95,15 +95,11 @@ export const CustomerDetailsData = ({
             icon={createOfferIcon}
           />
 
-          <span className="border-[#4A13E7] border w-10 h-10 rounded-lg flex items-center justify-center ">
-            <Image
-              src={deleteIcon}
-              alt="deleteIcon"
-              className="cursor-pointer"
-              onClick={handleDelete}
-              width={16}
-              height={20}
-            />
+          <span
+            onClick={handleDelete}
+            className="border-[#4A13E7] border w-10 h-10 rounded-lg flex items-center justify-center cursor-pointer"
+          >
+            <Image src={deleteIcon} alt="deleteIcon" width={16} height={20} />
           </span>
         </div>
       </div>

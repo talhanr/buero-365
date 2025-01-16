@@ -107,9 +107,7 @@ export const EditInvoiceAddressDetailsFormField: GenerateEditInvoiceAddressFormF
                   id: "button",
                   text: `${translate("common.remove_button")}`,
                   inputType: "button",
-                  className: `rounded-md px-[6px] py-1 bg-transparent !h-[30px] text-dark-red text-base font-semibold border-2 rounded-[6px] border-[#C31313] hover-bg-none mt-1 ${
-                    i === 0 && "hidden"
-                  }`,
+                  className: `rounded-md px-[6px] py-1 bg-transparent !h-[30px] text-dark-red text-base font-semibold border-2 rounded-[6px] border-[#C31313] hover-bg-none mt-1`,
                   onClick: () => handleRemoveAddress && handleRemoveAddress(i),
                 },
               },
@@ -133,7 +131,7 @@ export const EditInvoiceAddressDetailsFormField: GenerateEditInvoiceAddressFormF
                 },
                 field: {
                   type: Field.input,
-                  className: "!p-4 !border-[#BFBFBF] focus:!border-primary ",
+                  className: "!p-4 !border-[#BFBFBF] focus:!border-primary",
                   inputType: "text",
                   id: `address.${i}.streetNumber`,
                   name: `address.${i}.streetNumber`,

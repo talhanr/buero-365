@@ -1,8 +1,8 @@
 import { Field } from "@/enums/form";
 import { FormField, GenerateLeadAddressFormField } from "@/types";
 import editIcon from "@/assets/svgs/edit_primary.svg";
-
 import { useTranslation } from "next-i18next";
+
 export const addressObject = {
   streetNumber: "",
   postalCode: "",
@@ -106,9 +106,7 @@ export const AddOffAddressDetailsFormField: GenerateLeadAddressFormField = (
                 id: "button",
                 text: `${translate("common.remove_button")}`,
                 inputType: "button",
-                className: `rounded-md px-[6px] py-1 bg-transparent !h-[30px] text-dark-red text-base font-semibold border-2 rounded-[6px] border-[#C31313] hover-bg-none mt-1 ${
-                  i === 0 && "hidden"
-                }`,
+                className: `rounded-md px-[6px] py-1 bg-transparent !h-[30px] text-dark-red text-base font-semibold border-2 rounded-[6px] border-[#C31313] hover-bg-none mt-1 `,
                 onClick: () => handleRemoveAddress && handleRemoveAddress(i),
               },
             },
