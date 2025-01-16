@@ -36,7 +36,7 @@ const SignPdfPreview = () => {
     null
   );
   const dispatch = useAppDispatch();
-  const { loading, offerDetails } = useAppSelector((state) => state.offer);
+  const { loading } = useAppSelector((state) => state.offer);
 
   const maxItemsFirstPage = 6;
   const maxItemsPerPage = 10;
@@ -148,7 +148,6 @@ const SignPdfPreview = () => {
                 isDiscount: offerDetails?.Offer?.isDiscount,
                 discountDescription: offerDetails?.Offer?.discountDescription,
               },
-
               footerDetails: {
                 firstColumn: {
                   companyName: offerDetails?.Template?.firstColumn?.companyName,
@@ -301,9 +300,9 @@ const SignPdfPreview = () => {
       const a = document.createElement("a");
       a.href = url;
       a.download = `${
-        offerDetails?.createdBy?.company?.companyName +
+        offerData?.headerDetails?.companyName +
         "-" +
-        offerDetails?.offerNumber
+        offerData?.headerDetails?.offerNo
       }.pdf`;
       document.body.appendChild(a);
       a.click();
