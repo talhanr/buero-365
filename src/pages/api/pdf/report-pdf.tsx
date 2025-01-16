@@ -17,6 +17,12 @@ export default async function handler(
     }
 
     const { id, currentLanguage } = req.body;
+
+    if(!id){
+      return res
+      .status(408)
+      .json({ message: "Validation ID not found" });
+    }
     const { refreshtoken: refreshToken, accesstoken: accessToken } =
       req.headers;
 
@@ -279,6 +285,6 @@ export default async function handler(
       res.status(500).json({ message: "Failed to render PDF." });
     });
   } catch (error) {
-    res.status(500).json({ message: error });
+    res.status(500).json({ message: `Error Failed to generate PDF ${error}` });
   }
 }

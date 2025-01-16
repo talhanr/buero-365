@@ -14,7 +14,6 @@ const styles = StyleSheet.create({
   },
   dateText: {
     fontSize: 7,
-    fontWeight: "medium",
     color: "#000",
   },
 });
