@@ -101,6 +101,7 @@ export default function useCustomerDetail({
     const res = await dispatch(
       deleteCustomer({ customerDetails, router, setError, translate })
     );
+
     if (!res?.payload) {
       dispatch(
         updateModalType({
