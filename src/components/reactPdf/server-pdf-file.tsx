@@ -12,7 +12,6 @@ import { AdditionalDetails } from "./additional-details";
 import { Document, Font, Page, StyleSheet, View } from "@react-pdf/renderer";
 
 const fontPath = path.resolve("./public/assets/fonts");
-console.log(fontPath,"fontPath");
 
 Font.register({
   family: "Poppins",
@@ -158,6 +157,6 @@ export const ServerPdf = ({
 const styles = StyleSheet.create({
   body: {
     paddingBottom: 100,
-    fontFamily: "Poppins",
+    // fontFamily: "Poppins",
   },
 });

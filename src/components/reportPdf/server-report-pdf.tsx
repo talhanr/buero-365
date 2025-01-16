@@ -29,9 +29,7 @@ export interface HouseDetailObjectProps {
 }
 
 // const fontPath = path.resolve("./assets/fonts");
-const basePath = process.env.NEXT_PUBLIC_API_DOMAIN
-console.log(basePath, "basePath");
-
+const basePath = process.env.NEXT_PUBLIC_API_DOMAIN;
 
 Font.register({
   family: "Poppins",
@@ -71,8 +69,8 @@ Font.register({
       fontStyle: "black",
       fontWeight: 800,
     },
-  ]
-})
+  ],
+});
 
 export const ServerReportPdf = ({
   data,
@@ -254,7 +252,7 @@ export const ServerReportPdf = ({
 
   const isDiscount =
     serviceItemFooter?.serviceDiscountSum &&
-      Number(serviceItemFooter?.serviceDiscountSum) > 0
+    Number(serviceItemFooter?.serviceDiscountSum) > 0
       ? true
       : false || false;
 
@@ -570,7 +568,7 @@ export const ServerReportPdf = ({
 
 const styles = StyleSheet.create({
   body: {
-    fontFamily: "Poppins",
+    // fontFamily: "Poppins",
     paddingBottom: 100,
   },
 });
