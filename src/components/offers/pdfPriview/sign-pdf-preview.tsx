@@ -3,7 +3,12 @@ import { useAppDispatch, useAppSelector } from "@/hooks/useRedux";
 import { readOfferPublicDetails } from "@/api/slices/offer/offerSlice";
 import { useRouter } from "next/router";
 import { PublicOffersTableRowTypes, ServiceList } from "@/types/offers";
-import { EmailHeaderProps, PdfProps, TemplateType } from "@/types";
+import {
+  ContractEmailHeaderProps,
+  EmailHeaderProps,
+  PdfProps,
+  TemplateType,
+} from "@/types";
 import { SystemSetting } from "@/api/slices/settingSlice/settings";
 import { SignPdf } from "@/components/pdf/sign-pdf";
 import { EmailTemplate } from "@/types/settings";
@@ -12,7 +17,7 @@ import { staticEnums } from "@/utils/static";
 import CustomLoader from "@/base-components/ui/loader/customer-loader";
 import { LanguageSelector } from "@/base-components/languageSelector/language-selector";
 import { DownloadIcon } from "@/assets/svgs/components/download-icon";
-import { useOfferPdf } from "@/hooks/offers/useOfferPdf";
+import { useMergedPdfDownload } from "@/components/reactPdf/generate-merged-pdf-download";
 
 interface ActionType {
   payload: PublicOffersTableRowTypes;
@@ -21,7 +26,7 @@ interface ActionType {
 
 const SignPdfPreview = () => {
   const [newPageData, setNewPageData] = useState<ServiceList[][]>([]);
-  const [offerData, setOfferData] = useState<PdfProps | null>(null);
+  const [offerData, setOfferData] = useState<PdfProps>();
   const [templateSettings, setTemplateSettings] = useState<TemplateType | null>(
     null
   );
@@ -31,12 +36,10 @@ const SignPdfPreview = () => {
     null
   );
   const dispatch = useAppDispatch();
-  const { handleDonwload } = useOfferPdf();
-  const { loading } = useAppSelector((state) => state.offer);
+  const { loading, offerDetails } = useAppSelector((state) => state.offer);
 
   const maxItemsFirstPage = 6;
   const maxItemsPerPage = 10;
-
   const router = useRouter();
   const { offerID, action } = router.query;
 
@@ -78,7 +81,7 @@ const SignPdfPreview = () => {
                 100;
             }
 
-            let formatData: PdfProps = {
+            let formatData: PdfProps<ContractEmailHeaderProps> = {
               isCanvas: true,
               signature: offerDetails?.Offer?.signature,
               id: offerDetails?.Offer?.id,
@@ -94,7 +97,6 @@ const SignPdfPreview = () => {
                 emailTemplateSettings: offerDetails?.Mail,
                 companyName:
                   offerDetails?.Offer?.createdBy?.company?.companyName,
-                // isReverseLogo: offerDetails?.Template?.order,
               },
               contactAddress: {
                 address: {
@@ -116,7 +118,6 @@ const SignPdfPreview = () => {
                   offerDetails?.Offer?.leadID?.customerDetail?.gender?.toString(),
                 mobile:
                   offerDetails?.Offer?.leadID?.customerDetail?.mobileNumber,
-                // isReverseInfo: offerDetails?.Template?.order,
               },
               movingDetails: {
                 address: offerDetails?.Offer?.addressID?.address,
@@ -270,6 +271,46 @@ const SignPdfPreview = () => {
   }, [offerID]);
 
   const totalItems = offerData?.serviceItem?.length || 0;
+  const fileName = offerData?.emailHeader?.offerNo;
+
+  const offerDataProps = useMemo(
+    () => ({
+      emailTemplateSettings,
+      templateSettings,
+      data: offerData,
+      fileName,
+      systemSetting,
+      isOfferPdf: true,
+      showContractSign: true,
+      companyName: offerData?.headerDetails?.companyName,
+    }),
+    [
+      emailTemplateSettings,
+      templateSettings,
+      offerData,
+      fileName,
+      systemSetting,
+    ]
+  );
+
+  const { mergedPdfUrl } = useMergedPdfDownload(offerDataProps);
+
+  const handleDonwload = () => {
+    if (mergedPdfUrl) {
+      const url = mergedPdfUrl;
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${
+        offerDetails?.createdBy?.company?.companyName +
+        "-" +
+        offerDetails?.offerNumber
+      }.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  };
 
   const calculateTotalPages = useMemo(() => {
     const itemsOnFirstPage = Math.min(totalItems, maxItemsFirstPage);
