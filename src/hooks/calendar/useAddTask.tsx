@@ -100,7 +100,6 @@ export default function useAddTask({
           colour: taskDetail?.colour,
         });
 
-
         startDateRef.current = filteredDate[0].startDate;
       }
     }
@@ -210,7 +209,15 @@ export default function useAddTask({
               : moment(dateItem.endDate).toISOString(),
           })),
       isAllDay: data.isAllDay,
-      colour: data.colour,
+      // colour:
+      //   data.colour === "#38AD38"
+      //     ? "#CFF1C9"
+      //     : data.colour === "#BB060B"
+      //     ? "#F7C1BF"
+      //     : data.colour === "#467EDB"
+      //     ? "#D2E2FC"
+      //     : data?.colour,
+      colour: data?.colour,
       note: data.note,
       address: {
         streetNumber: data.streetNumber,

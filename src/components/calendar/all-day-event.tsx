@@ -41,10 +41,26 @@ export const AllDayEvent = ({
     dotClassName
   );
 
+  const finalColour =
+    dotColour === "#BB060B"
+      ? "#F7C1BF"
+      : dotColour === "#467EDB"
+      ? "#D2E2FC"
+      : dotColour === "#38AD38"
+      ? "#CFF1C9"
+      : dotColour;
+
+  const finalBackgroundColour =
+    finalColour === "#F7C1BF" ||
+    finalColour === "#D2E2FC" ||
+    finalColour === "#CFF1C9"
+      ? finalColour
+      : `${finalColour || "#cccccc"}4D`;
+
   return (
     <div
       className={`${containerClasses}`}
-      style={{ backgroundColor: `${backrgoundColour || "#cccccc"}4D` }}
+      style={{ backgroundColor: finalBackgroundColour }}
     >
       <div className="flex items-center ">
         <span
