@@ -36,20 +36,20 @@ export const DayView = ({
   const eventHeight = isWeekView ? "100px" : fixedHeight ? "50px" : "100%";
 
   const finalColour =
-    borderColour === "#F7C1BF"
-      ? "#BB060B"
-      : borderColour === "#D2E2FC"
-      ? "#467EDB"
-      : borderColour === "#CFF1C9"
-      ? "#38AD38"
+    borderColour === "#BB060B"
+      ? "#F7C1BF"
+      : borderColour === "#467EDB"
+      ? "#D2E2FC"
+      : borderColour === "#38AD38"
+      ? "#CFF1C9"
       : borderColour;
 
-  const allowedBackgroundColors = ["#F7C1BF", "#D2E2FC", "#CFF1C9"];
-  const finalBackgroundColour = allowedBackgroundColors.includes(
-    backrgoundColour ?? ""
-  )
-    ? backrgoundColour
-    : `${backrgoundColour || "#cccccc"}4D`;
+  const finalBackgroundColour =
+    finalColour === "#F7C1BF" ||
+    finalColour === "#D2E2FC" ||
+    finalColour === "#CFF1C9"
+      ? finalColour
+      : `${finalColour || "#cccccc"}4D`;
 
   return (
     <div
@@ -59,10 +59,10 @@ export const DayView = ({
         // backgroundColor: `${backrgoundColour || "#cccccc"}4D`,
         backgroundColor: `${finalBackgroundColour}`,
         borderLeft: isMonthView
-          ? `3px solid ${finalColour || "#000"}`
+          ? `3px solid ${borderColour || "#000"}`
           : undefined,
         borderTop: !isMonthView
-          ? `3px solid ${finalColour || "#000"}`
+          ? `3px solid ${borderColour || "#000"}`
           : undefined,
         height: eventHeight,
       }}
@@ -71,7 +71,7 @@ export const DayView = ({
         <p
           className={`text-[#3C3C3C] font-normal text-[10px] xMini:text-sm break-all`}
           style={{
-            color: finalColour || "#3C3C3C",
+            color: borderColour || "#3C3C3C",
             height: "100%",
             overflow: "hidden",
             display: "-webkit-box",
@@ -91,7 +91,7 @@ export const DayView = ({
       {!showOnlyTitle && (
         <p
           style={{
-            color: finalColour || "#3C3C3C",
+            color: borderColour || "#3C3C3C",
           }}
           className="text-[8px] xMini:text-xs whitespace-nowrap overflow-hidden text-ellipsis"
         >
