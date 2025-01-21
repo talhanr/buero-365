@@ -486,7 +486,7 @@ export const IsContractTaskCreated = ({
       dispatch(
         setContractTaskDetails({
           id: "convert",
-          colour: "#34B82A",
+          colour: "#38AD38",
           contractID: contractDetails?.id,
           date: updatedDates,
           title:

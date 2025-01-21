@@ -149,11 +149,11 @@ export const addTaskFormField: GenerateAddTaskFormField = (
               // ],
 
               options: [
+                "#38AD38",
+                "#467EDB",
+                "#BB060B",
                 "#D40002",
                 "#7E64FC",
-                "#34B82A",
-                "#4285F4",
-                "#F4501E",
                 "#00CFD3",
                 "#989DA7",
                 "#C273FF",

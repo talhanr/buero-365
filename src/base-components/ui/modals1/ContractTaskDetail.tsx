@@ -17,8 +17,6 @@ import { TaskWithSelectedDates } from "@/types/contract";
 import { LocationIcon } from "@/assets/svgs/components/location-icon";
 import { AddImageIcon } from "@/assets/svgs/components/add-image-icon";
 import { CompanyLogoLoader } from "../loader/company-logo-loader";
-// import Image from "next/image";
-// import crossIcon from "@/assets/svgs/cross_icon.svg";
 
 export interface ContractTaskDetailProps {
   onDelete: (id: string) => void;
@@ -73,6 +71,15 @@ export const ContractTaskDetail = ({
     return cleanup;
   }, []);
 
+  const finalColour =
+    taskDetail.colour === "#F7C1BF"
+      ? "#BB060B"
+      : taskDetail.colour === "#D2E2FC"
+      ? "#467EDB"
+      : taskDetail.colour === "#CFF1C9"
+      ? "#38AD38"
+      : taskDetail.colour;
+
   return (
     <BaseModal
       onClose={onClose}
@@ -103,7 +110,7 @@ export const ContractTaskDetail = ({
             <span
               className={`w-3 h-3 rounded-full`}
               style={{
-                backgroundColor: `${taskDetail.colour || "#4A13E7"}`,
+                backgroundColor: `${finalColour || "#4A13E7"}`,
                 minHeight: "12px",
                 minWidth: "12px",
               }}
@@ -117,7 +124,7 @@ export const ContractTaskDetail = ({
 
           <div className="flex items-center justify-between mt-[9px]">
             <p
-              style={{ color: `${taskDetail.colour || "#4A13E7"}` }}
+              style={{ color: `${finalColour || "#4A13E7"}` }}
               className="text-sm font-medium ml-5"
             >
               {taskDetail?.type}
