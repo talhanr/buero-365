@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
 import moment from "moment";
-import { BaseModal } from "@/base-components/ui/modals/base-modal";
 import { useAppSelector } from "@/hooks/useRedux";
+import React, { useEffect, useState } from "react";
+import { BaseModal } from "@/base-components/ui/modals/base-modal";
 import {
   calendarTaskformatDate,
   formatAlertTime,
@@ -17,8 +17,6 @@ import { TaskWithSelectedDates } from "@/types/contract";
 import { LocationIcon } from "@/assets/svgs/components/location-icon";
 import { AddImageIcon } from "@/assets/svgs/components/add-image-icon";
 import { CompanyLogoLoader } from "../loader/company-logo-loader";
-// import Image from "next/image";
-// import crossIcon from "@/assets/svgs/cross_icon.svg";
 
 export interface ContractTaskDetailProps {
   onDelete: (id: string) => void;

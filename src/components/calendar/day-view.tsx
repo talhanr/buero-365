@@ -20,8 +20,6 @@ export interface DayViewProps {
 export const DayView = ({
   borderColour,
   containerClassName,
-  timeColour,
-  titleColour,
   backrgoundColour,
   time,
   title,
@@ -37,12 +35,29 @@ export const DayView = ({
 
   const eventHeight = isWeekView ? "100px" : fixedHeight ? "50px" : "100%";
 
+  const finalColour =
+    borderColour === "#BB060B"
+      ? "#F7C1BF"
+      : borderColour === "#467EDB"
+      ? "#D2E2FC"
+      : borderColour === "#38AD38"
+      ? "#CFF1C9"
+      : borderColour;
+
+  const finalBackgroundColour =
+    finalColour === "#F7C1BF" ||
+    finalColour === "#D2E2FC" ||
+    finalColour === "#CFF1C9"
+      ? finalColour
+      : `${finalColour || "#cccccc"}4D`;
+
   return (
     <div
       className={containerClasses}
       id="selected"
       style={{
-        backgroundColor: `${backrgoundColour || "#cccccc"}4D`,
+        // backgroundColor: `${backrgoundColour || "#cccccc"}4D`,
+        backgroundColor: `${finalBackgroundColour}`,
         borderLeft: isMonthView
           ? `3px solid ${borderColour || "#000"}`
           : undefined,
@@ -56,7 +71,7 @@ export const DayView = ({
         <p
           className={`text-[#3C3C3C] font-normal text-[10px] xMini:text-sm break-all`}
           style={{
-            color: titleColour || "#3C3C3C",
+            color: borderColour || "#3C3C3C",
             height: "100%",
             overflow: "hidden",
             display: "-webkit-box",
@@ -76,7 +91,7 @@ export const DayView = ({
       {!showOnlyTitle && (
         <p
           style={{
-            color: timeColour || "#3C3C3C",
+            color: borderColour || "#3C3C3C",
           }}
           className="text-[8px] xMini:text-xs whitespace-nowrap overflow-hidden text-ellipsis"
         >

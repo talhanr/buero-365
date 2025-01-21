@@ -47,8 +47,9 @@ const initialImages = {
 };
 
 const useContract = () => {
-  const { contract, loading, isLoading, totalCount, contractDetails } =
-    useAppSelector((state) => state.contract);
+  const { loading, isLoading, totalCount, contractDetails } = useAppSelector(
+    (state) => state.contract
+  );
 
   const router = useRouter();
   const page = router.query?.page as unknown as number;
@@ -888,7 +889,7 @@ const useContract = () => {
           dispatch(
             setContractTaskDetails({
               id: "convert",
-              colour: "#5CDD42",
+              colour: "#38AD38",
               contractID: contractDetails?.id,
               date: updatedDates,
               title:
