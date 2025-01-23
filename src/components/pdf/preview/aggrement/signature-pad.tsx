@@ -119,8 +119,8 @@ export const SignaturePad = ({
       const sigPad = new SignPad(canvasRef.current, {
         backgroundColor: "rgb(255, 255, 255)",
         penColor: "black",
-        minWidth: isTouchDevice ? 1 : 0.5,
-        maxWidth: isTouchDevice ? 1.5 : 1,
+        minWidth: isTouchDevice ? 0.7 : 0.5,
+        maxWidth: isTouchDevice ? 1.2 : 1,
         velocityFilterWeight: 0.7,
       });
 
