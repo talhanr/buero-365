@@ -111,22 +111,22 @@ export const SignaturePad = ({
   const [signaturePad, setSignaturePad] = useState<SignPad | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // useEffect(() => {
-  //   if (canvasRef.current && !signaturePad) {
-  //     const isTouchDevice =
-  //       "ontouchstart" in window || navigator.maxTouchPoints > 0;
+  useEffect(() => {
+    if (canvasRef.current && !signaturePad) {
+      const isTouchDevice =
+        "ontouchstart" in window || navigator.maxTouchPoints > 0;
 
-  //     const sigPad = new SignPad(canvasRef.current, {
-  //       backgroundColor: "rgb(255, 255, 255)",
-  //       penColor: "black",
-  //       minWidth: isTouchDevice ? 0.6 : 0.5,
-  //       maxWidth: isTouchDevice ? 1.1 : 1,
-  //       velocityFilterWeight: 0.7,
-  //     });
+      const sigPad = new SignPad(canvasRef.current, {
+        backgroundColor: "rgb(255, 255, 255)",
+        penColor: "black",
+        minWidth: isTouchDevice ? 0.3 : 0.5,
+        maxWidth: isTouchDevice ? 0.5 : 1,
+        velocityFilterWeight: 0.7,
+      });
 
-  //     setSignaturePad(sigPad);
-  //   }
-  // }, []);
+      setSignaturePad(sigPad);
+    }
+  }, []);
 
   const resizeCanvas = () => {
     if (canvasRef.current && signaturePad) {
