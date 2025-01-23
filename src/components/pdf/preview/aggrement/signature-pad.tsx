@@ -136,39 +136,38 @@ export const SignaturePad = ({
     if (canvasRef.current && signaturePad) {
       const canvas = canvasRef.current;
       const ctx = canvas.getContext("2d");
-  
+
       // Get device pixel ratio (for high DPI screens)
       const dpr = window.devicePixelRatio || 1;
-  
+
       // Get bounding box of the canvas
       const rect = canvas.getBoundingClientRect();
-  
+
       // Adjust canvas size based on screen resolution
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
-  
+
       // Clear existing content before scaling (avoids artifacts)
       ctx?.clearRect(0, 0, canvas.width, canvas.height);
-  
+
       // Scale context to prevent blurriness (apply scaling before drawing)
       ctx?.scale(dpr, dpr);
-  
+
       // Detect if it's a touch device (mobile/tablet)
       const isTouchDevice =
         "ontouchstart" in window || navigator.maxTouchPoints > 0;
-  
+
       // Adjust stroke width based on device type
-      const baseStrokeWidth = isTouchDevice ? 1.2 : 0.8;
+      const baseStrokeWidth = isTouchDevice ? 0.5 : 0.4;
       signaturePad.minWidth = baseStrokeWidth;
-      signaturePad.maxWidth = baseStrokeWidth * 2.5;
-  
+      signaturePad.maxWidth = baseStrokeWidth * 0.6;
+
       // Preserve existing signature after resizing
       const data = signaturePad.toData();
       signaturePad.clear();
       signaturePad.fromData(data);
     }
   };
-  
 
   const { loading: offerLoading } = useAppSelector((state) => state.offer);
   const headerDetails = pdfData?.headerDetails;
@@ -280,12 +279,11 @@ export const SignaturePad = ({
   useEffect(() => {
     const handleResize = () => resizeCanvas();
     window.addEventListener("resize", handleResize);
-    
+
     return () => {
       window.removeEventListener("resize", handleResize);
     };
   }, [signaturePad]);
-  
 
   const handleSave = async (signedFile: any, loading: boolean) => {
     if (!signaturePad) {
