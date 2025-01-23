@@ -97,16 +97,10 @@ export interface SignPdfProps {
 }
 
 export const SignaturePad = ({
-  signature,
-  isCanvas,
   setIsSignatureDone,
-  isSignatureDone,
-  setOfferSignature,
-  handleSignature,
   emailTemplateSettings,
   pdfData,
   setComponentMounted,
-  offerSignature,
   systemSettings,
   templateSettings,
   lang,
@@ -116,6 +110,19 @@ export const SignaturePad = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [signaturePad, setSignaturePad] = useState<SignPad | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (canvasRef.current && !signaturePad) {
+      const sigPad = new SignPad(canvasRef.current, {
+        backgroundColor: "rgb(255, 255, 255)",
+        penColor: "black",
+        minWidth: 2,
+        maxWidth: 4,
+        velocityFilterWeight: 0.7,
+      });
+      setSignaturePad(sigPad);
+    }
+  }, []);
 
   const resizeCanvas = () => {
     if (canvasRef.current && signaturePad) {
@@ -191,14 +198,7 @@ export const SignaturePad = ({
               isDiscount={isDiscount}
             />
           ))}
-          {/* {(isDiscount || serviceItemFooter?.isDiscount) && (
-            <ServiceTableDiscountRow
-              {...disscountTableRow}
-              key={Math.random()}
-              pagebreak={true}
-              isDiscount={isDiscount}
-            />
-          )} */}
+
           <ServicesTotalAmount
             {...serviceItemFooter}
             systemSettings={systemSettings}
@@ -305,14 +305,7 @@ export const SignaturePad = ({
                     isDiscount={isDiscount}
                   />
                 ))}
-                {/* {(isDiscount || serviceItemFooter?.isDiscount) && (
-                  <ServiceTableDiscountRow
-                    {...disscountTableRow}
-                    key={Math.random()}
-                    pagebreak={true}
-                    isDiscount={isDiscount}
-                  />
-                )} */}
+
                 <ServicesTotalAmount
                   {...serviceItemFooter}
                   systemSettings={systemSettings}
@@ -442,31 +435,9 @@ export const SignaturePad = ({
               }}
             </BlobProvider>
           </div>
-          {/* <button
-          disabled={isSubmitted}
-          onClick={handleClear}
-          className="bg-[#393939] py-[7px] text-center text-white rounded-md shadow-md w-full"
-        >
-          {translate("pdf.clear")}
-        </button>
-        <Button
-          id="signature"
-          inputType="button"
-          onClick={handleSave}
-          disabled={isSubmitted}
-          loading={loading}
-          text={translate("pdf.submit")}
-          className="bg-[#393939]  text-center text-white rounded-md shadow-md w-full"
-        /> */}
         </div>
       </>
     )
-    // ||
-    // <div className="select-none mb-4">
-    //   <div className="relative border-[2px] border-[#A9A9A9] rounded-md bg-[#F5F5F5] h-[181.778px] w-full">
-    //     {signature && <Image src={signature} alt="signature" height={177} width={446} />}
-    //   </div>
-    // </div>
   );
 };
 
