@@ -1,10 +1,10 @@
 import { Field } from "@/enums/form";
-import { FormField, GenerateLeadsAdditionalDetailsFormField } from "@/types";
 import { useTranslation } from "next-i18next";
 import { ComponentsType } from "../add/AddNewLeadsData";
+import { FormField, GenerateLeadsAdditionalDetailsFormField } from "@/types";
 
 export const AddLeadAdditionalDetailsFormField: GenerateLeadsAdditionalDetailsFormField =
-  (loading, control, onHandleBack, leadDetails) => {
+  (loading, control, onHandleBack) => {
     const { t: translate } = useTranslation();
     const formField: FormField[] = [
       {

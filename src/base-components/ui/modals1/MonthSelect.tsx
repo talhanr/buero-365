@@ -125,7 +125,7 @@ const MonthSelect = ({ onClose, handleDownload }: MonthSelectModalProps) => {
                 onClick={() => handleItemClick(item)}
                 className={`cursor-pointer px-[25px] py-[6px] rounded-md text-base font-medium ${
                   month === item
-                    ? "bg-[#4A13E7]  text-white"
+                    ? "bg-[#4A13E7] text-white"
                     : "bg-[#4A13E7] bg-opacity-5 text-[#1E1E1E]"
                 }`}
               >
