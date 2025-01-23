@@ -113,13 +113,17 @@ export const SignaturePad = ({
 
   useEffect(() => {
     if (canvasRef.current && !signaturePad) {
+      const isTouchDevice =
+        "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
       const sigPad = new SignPad(canvasRef.current, {
         backgroundColor: "rgb(255, 255, 255)",
         penColor: "black",
-        minWidth: 2,
-        maxWidth: 4,
+        minWidth: isTouchDevice ? 1 : 0.5,
+        maxWidth: isTouchDevice ? 1.5 : 1,
         velocityFilterWeight: 0.7,
       });
+
       setSignaturePad(sigPad);
     }
   }, []);
