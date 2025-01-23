@@ -111,27 +111,6 @@ export const SignaturePad = ({
   const [signaturePad, setSignaturePad] = useState<SignPad | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // const resizeCanvas = () => {
-  //   if (canvasRef.current && signaturePad) {
-  //     const rect = canvasRef.current.getBoundingClientRect();
-  //     const scale = Math.min(rect.width / ow, rect.height / oh);
-
-  //     const canvas = canvasRef.current;
-  //     canvas.width = ow * scale;
-  //     canvas.height = oh * scale;
-
-  //     const adjustedScale = scale < 1 ? scale * 2 * 3 : scale;
-  //     const scaledStrokeWidth = originalStrokeWidth / adjustedScale;
-
-  //     signaturePad.minWidth = scaledStrokeWidth;
-  //     signaturePad.maxWidth = scaledStrokeWidth * 0.7;
-
-  //     const data = signaturePad.toData();
-  //     signaturePad.clear();
-  //     signaturePad.fromData(data);
-  //   }
-  // };
-
   const resizeCanvas = () => {
     if (canvasRef.current && signaturePad) {
       const canvas = canvasRef.current;
@@ -139,18 +118,16 @@ export const SignaturePad = ({
 
       // Get device pixel ratio (for high DPI screens)
       const dpr = window.devicePixelRatio || 1;
-
-      // Get bounding box of the canvas
       const rect = canvas.getBoundingClientRect();
 
-      // Adjust canvas size based on screen resolution
+      // Set canvas width & height based on screen resolution
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
 
-      // Clear existing content before scaling (avoids artifacts)
+      // Clear the canvas before applying scaling (avoids artifacts)
       ctx?.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Scale context to prevent blurriness (apply scaling before drawing)
+      // Scale context to prevent blurriness
       ctx?.scale(dpr, dpr);
 
       // Detect if it's a touch device (mobile/tablet)
@@ -158,9 +135,9 @@ export const SignaturePad = ({
         "ontouchstart" in window || navigator.maxTouchPoints > 0;
 
       // Adjust stroke width based on device type
-      const baseStrokeWidth = isTouchDevice ? 0.8 : 0.5;
+      const baseStrokeWidth = isTouchDevice ? 0.8 : 0.5; // Increase min stroke width for mobile
       signaturePad.minWidth = baseStrokeWidth;
-      signaturePad.maxWidth = baseStrokeWidth * 1;
+      signaturePad.maxWidth = baseStrokeWidth * 1; // Increase max stroke width for visibility
 
       // Preserve existing signature after resizing
       const data = signaturePad.toData();
@@ -263,26 +240,18 @@ export const SignaturePad = ({
 
   useEffect(() => {
     if (canvasRef.current && !signaturePad) {
-      const canvas = canvasRef.current;
-      const sigPad = new SignPad(canvas, {
-        backgroundColor: "rgb(255, 255, 255)", // Ensures clear white background
-        penColor: "black", // Darker stroke for better visibility
+      const sigPad = new SignPad(canvasRef.current, {
+        backgroundColor: "rgb(255, 255, 255)",
       });
-
       setSignaturePad(sigPad);
-
-      // Ensure canvas resizes correctly after initialization
-      setTimeout(resizeCanvas, 100);
     }
   }, []);
 
   useEffect(() => {
+    resizeCanvas();
     const handleResize = () => resizeCanvas();
     window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
+    return () => window.removeEventListener("resize", handleResize);
   }, [signaturePad]);
 
   const handleSave = async (signedFile: any, loading: boolean) => {
