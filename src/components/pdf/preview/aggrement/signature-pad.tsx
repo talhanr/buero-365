@@ -158,9 +158,9 @@ export const SignaturePad = ({
         "ontouchstart" in window || navigator.maxTouchPoints > 0;
 
       // Adjust stroke width based on device type
-      const baseStrokeWidth = isTouchDevice ? 0.5 : 0.4;
+      const baseStrokeWidth = isTouchDevice ? 0.8 : 0.5;
       signaturePad.minWidth = baseStrokeWidth;
-      signaturePad.maxWidth = baseStrokeWidth * 0.6;
+      signaturePad.maxWidth = baseStrokeWidth * 1;
 
       // Preserve existing signature after resizing
       const data = signaturePad.toData();
