@@ -111,43 +111,64 @@ export const SignaturePad = ({
   const [signaturePad, setSignaturePad] = useState<SignPad | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  useEffect(() => {
-    if (canvasRef.current && !signaturePad) {
-      const isTouchDevice =
-        "ontouchstart" in window || navigator.maxTouchPoints > 0;
+  // const resizeCanvas = () => {
+  //   if (canvasRef.current && signaturePad) {
+  //     const rect = canvasRef.current.getBoundingClientRect();
+  //     const scale = Math.min(rect.width / ow, rect.height / oh);
 
-      const sigPad = new SignPad(canvasRef.current, {
-        backgroundColor: "rgb(255, 255, 255)",
-        penColor: "black",
-        minWidth: isTouchDevice ? 0.5 : 0.5,
-        maxWidth: isTouchDevice ? 1 : 1,
-        velocityFilterWeight: 0.7,
-      });
+  //     const canvas = canvasRef.current;
+  //     canvas.width = ow * scale;
+  //     canvas.height = oh * scale;
 
-      setSignaturePad(sigPad);
-    }
-  }, []);
+  //     const adjustedScale = scale < 1 ? scale * 2 * 3 : scale;
+  //     const scaledStrokeWidth = originalStrokeWidth / adjustedScale;
+
+  //     signaturePad.minWidth = scaledStrokeWidth;
+  //     signaturePad.maxWidth = scaledStrokeWidth * 0.7;
+
+  //     const data = signaturePad.toData();
+  //     signaturePad.clear();
+  //     signaturePad.fromData(data);
+  //   }
+  // };
 
   const resizeCanvas = () => {
     if (canvasRef.current && signaturePad) {
-      const rect = canvasRef.current.getBoundingClientRect();
-      const scale = Math.min(rect.width / ow, rect.height / oh);
-
       const canvas = canvasRef.current;
-      canvas.width = ow * scale;
-      canvas.height = oh * scale;
-
-      const adjustedScale = scale < 1 ? scale * 2 * 3 : scale;
-      const scaledStrokeWidth = originalStrokeWidth / adjustedScale;
-
-      signaturePad.minWidth = scaledStrokeWidth;
-      signaturePad.maxWidth = scaledStrokeWidth * 0.7;
-
+      const ctx = canvas.getContext("2d");
+  
+      // Get device pixel ratio (for high DPI screens)
+      const dpr = window.devicePixelRatio || 1;
+  
+      // Get bounding box of the canvas
+      const rect = canvas.getBoundingClientRect();
+  
+      // Adjust canvas size based on screen resolution
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+  
+      // Clear existing content before scaling (avoids artifacts)
+      ctx?.clearRect(0, 0, canvas.width, canvas.height);
+  
+      // Scale context to prevent blurriness (apply scaling before drawing)
+      ctx?.scale(dpr, dpr);
+  
+      // Detect if it's a touch device (mobile/tablet)
+      const isTouchDevice =
+        "ontouchstart" in window || navigator.maxTouchPoints > 0;
+  
+      // Adjust stroke width based on device type
+      const baseStrokeWidth = isTouchDevice ? 1.2 : 0.8;
+      signaturePad.minWidth = baseStrokeWidth;
+      signaturePad.maxWidth = baseStrokeWidth * 2.5;
+  
+      // Preserve existing signature after resizing
       const data = signaturePad.toData();
       signaturePad.clear();
       signaturePad.fromData(data);
     }
   };
+  
 
   const { loading: offerLoading } = useAppSelector((state) => state.offer);
   const headerDetails = pdfData?.headerDetails;
@@ -243,19 +264,28 @@ export const SignaturePad = ({
 
   useEffect(() => {
     if (canvasRef.current && !signaturePad) {
-      const sigPad = new SignPad(canvasRef.current, {
-        backgroundColor: "rgb(255, 255, 255)",
+      const canvas = canvasRef.current;
+      const sigPad = new SignPad(canvas, {
+        backgroundColor: "rgb(255, 255, 255)", // Ensures clear white background
+        penColor: "black", // Darker stroke for better visibility
       });
+
       setSignaturePad(sigPad);
+
+      // Ensure canvas resizes correctly after initialization
+      setTimeout(resizeCanvas, 100);
     }
   }, []);
 
   useEffect(() => {
-    resizeCanvas();
     const handleResize = () => resizeCanvas();
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
   }, [signaturePad]);
+  
 
   const handleSave = async (signedFile: any, loading: boolean) => {
     if (!signaturePad) {
