@@ -135,7 +135,7 @@ export const SignaturePad = ({
         "ontouchstart" in window || navigator.maxTouchPoints > 0;
 
       // Adjust stroke width based on device type
-      const baseStrokeWidth = isTouchDevice ? 0.8 : 0.5; // Increase min stroke width for mobile
+      const baseStrokeWidth = isTouchDevice ? 0.8 : 0.6; // Increase min stroke width for mobile
       signaturePad.minWidth = baseStrokeWidth;
       signaturePad.maxWidth = baseStrokeWidth * 1; // Increase max stroke width for visibility
 
