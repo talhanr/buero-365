@@ -58,7 +58,7 @@ const PdfCard = ({
 
     router.push({
       pathname: "/contract/details",
-      query: { ...queryParams, status: "None", offer: contractDetails?.id },
+      query: { ...queryParams, offer: contractDetails?.id },
     });
   };
 
