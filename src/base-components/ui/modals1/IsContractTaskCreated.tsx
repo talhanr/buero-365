@@ -13,7 +13,6 @@ import { updateModalType } from "@/api/slices/globalSlice/global";
 import { useDispatch } from "react-redux";
 import { ModalType } from "@/enums/ui";
 import { staticEnums } from "@/utils/static";
-import localStoreUtil from "@/utils/localstore.util";
 import { useAppSelector } from "@/hooks/useRedux";
 import moment from "moment";
 import {
@@ -51,14 +50,38 @@ export const IsContractTaskCreated = ({
   const { systemSettings } = useAppSelector((state) => state.settings);
 
   useEffect(() => {
-    localStoreUtil.remove_data("contractComposeEmail");
-
     if (contractId) {
       dispatch(readContractDetails({ params: { filter: contractId } }));
     }
   }, [contractId]);
 
-  const handleConfirm = () => {
+  const updateContractAndUI = async () => {
+    const res = await dispatch(
+      updateContractStatus({
+        data: {
+          id: contractId,
+          contractStatus: staticEnums["ContractStatus"][status],
+          isTaskCreated: false,
+        },
+      })
+    );
+
+    if (res?.payload && currentPageRows && setCurrentPageRows) {
+      const index = currentPageRows.findIndex(
+        (item) => item.id === res.payload.id
+      );
+      if (index !== -1) {
+        const updatedRows = [...currentPageRows];
+        updatedRows.splice(index, 1, res.payload);
+        setCurrentPageRows(updatedRows);
+      }
+    }
+    return res;
+  };
+
+  const handleConfirm = async () => {
+    await updateContractAndUI();
+
     if (contractId) {
       const updatedDates = contractDetails?.offerID?.date?.map(
         (dateItem: any) => {
@@ -503,37 +526,47 @@ export const IsContractTaskCreated = ({
       );
 
       dispatch(updateModalType(ModalType.NONE));
-      router.push(`/calendar?isContractId=${contractId}`);
+      // router.push(`/calendar?isContractId=${contractId}`);
+
+      // Introduce a slight delay before navigating to ensure UI updates properly
+      setTimeout(() => {
+        router.push(`/calendar?isContractId=${contractId}`);
+      }, 300);
     }
   };
 
   const handleCancel = async () => {
-    const res = await dispatch(
-      updateContractStatus({
-        data: {
-          id: contractId,
-          contractStatus: staticEnums["ContractStatus"][status],
-          isTaskCreated: false,
-        },
-      })
-    );
-
-    if (res?.payload) {
-      if (currentPageRows && setCurrentPageRows) {
-        let index = currentPageRows?.findIndex(
-          (item) => item.id === res.payload?.id
-        );
-        if (index !== -1) {
-          let prevPageRows = [...currentPageRows];
-          prevPageRows.splice(index, 1, res.payload);
-          setCurrentPageRows(prevPageRows);
-          onSuccess();
-        }
-      } else {
-        onSuccess();
-      }
-    }
+    const res = await updateContractAndUI();
+    if (res?.payload) onSuccess();
   };
+
+  // const handleCancel = async () => {
+  //   const res = await dispatch(
+  //     updateContractStatus({
+  //       data: {
+  //         id: contractId,
+  //         contractStatus: staticEnums["ContractStatus"][status],
+  //         isTaskCreated: false,
+  //       },
+  //     })
+  //   );
+
+  //   if (res?.payload) {
+  //     if (currentPageRows && setCurrentPageRows) {
+  //       let index = currentPageRows?.findIndex(
+  //         (item) => item.id === res.payload?.id
+  //       );
+  //       if (index !== -1) {
+  //         let prevPageRows = [...currentPageRows];
+  //         prevPageRows.splice(index, 1, res.payload);
+  //         setCurrentPageRows(prevPageRows);
+  //         onSuccess();
+  //       }
+  //     } else {
+  //       onSuccess();
+  //     }
+  //   }
+  // };
 
   return (
     <BaseModal
