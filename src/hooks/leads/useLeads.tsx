@@ -55,11 +55,10 @@ const useLeads = () => {
 
   const { t: translate } = useTranslation();
   const page = router.query?.page as unknown as number;
-  const [currentPage, setCurrentPage] = useState<number>(page || 1);
-  const [currentPageRows, setCurrentPageRows] = useState<Lead[]>([]);
-
   const [noteInfo, setNoteInfo] = useState(initialNotes);
   const [imagesInfo, setImagesInfo] = useState(initialImages);
+  const [currentPage, setCurrentPage] = useState<number>(page || 1);
+  const [currentPageRows, setCurrentPageRows] = useState<Lead[]>([]);
 
   const [filter, setFilter] = useState<FilterType>({
     sort: FiltersDefaultValues.None,

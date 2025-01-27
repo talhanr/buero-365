@@ -97,16 +97,10 @@ export interface SignPdfProps {
 }
 
 export const SignaturePad = ({
-  signature,
-  isCanvas,
   setIsSignatureDone,
-  isSignatureDone,
-  setOfferSignature,
-  handleSignature,
   emailTemplateSettings,
   pdfData,
   setComponentMounted,
-  offerSignature,
   systemSettings,
   templateSettings,
   lang,
@@ -119,19 +113,33 @@ export const SignaturePad = ({
 
   const resizeCanvas = () => {
     if (canvasRef.current && signaturePad) {
-      const rect = canvasRef.current.getBoundingClientRect();
-      const scale = Math.min(rect.width / ow, rect.height / oh);
-
       const canvas = canvasRef.current;
-      canvas.width = ow * scale;
-      canvas.height = oh * scale;
+      const ctx = canvas.getContext("2d");
 
-      const adjustedScale = scale < 1 ? scale * 2 * 3 : scale;
-      const scaledStrokeWidth = originalStrokeWidth / adjustedScale;
+      // Get device pixel ratio (for high DPI screens)
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
 
-      signaturePad.minWidth = scaledStrokeWidth;
-      signaturePad.maxWidth = scaledStrokeWidth * 0.7;
+      // Set canvas width & height based on screen resolution
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
 
+      // Clear the canvas before applying scaling (avoids artifacts)
+      ctx?.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Scale context to prevent blurriness
+      ctx?.scale(dpr, dpr);
+
+      // Detect if it's a touch device (mobile/tablet)
+      const isTouchDevice =
+        "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
+      // Adjust stroke width based on device type
+      const baseStrokeWidth = isTouchDevice ? 0.8 : 0.6; // Increase min stroke width for mobile
+      signaturePad.minWidth = baseStrokeWidth;
+      signaturePad.maxWidth = baseStrokeWidth * 1; // Increase max stroke width for visibility
+
+      // Preserve existing signature after resizing
       const data = signaturePad.toData();
       signaturePad.clear();
       signaturePad.fromData(data);
@@ -191,14 +199,7 @@ export const SignaturePad = ({
               isDiscount={isDiscount}
             />
           ))}
-          {/* {(isDiscount || serviceItemFooter?.isDiscount) && (
-            <ServiceTableDiscountRow
-              {...disscountTableRow}
-              key={Math.random()}
-              pagebreak={true}
-              isDiscount={isDiscount}
-            />
-          )} */}
+
           <ServicesTotalAmount
             {...serviceItemFooter}
             systemSettings={systemSettings}
@@ -305,14 +306,7 @@ export const SignaturePad = ({
                     isDiscount={isDiscount}
                   />
                 ))}
-                {/* {(isDiscount || serviceItemFooter?.isDiscount) && (
-                  <ServiceTableDiscountRow
-                    {...disscountTableRow}
-                    key={Math.random()}
-                    pagebreak={true}
-                    isDiscount={isDiscount}
-                  />
-                )} */}
+
                 <ServicesTotalAmount
                   {...serviceItemFooter}
                   systemSettings={systemSettings}
@@ -442,31 +436,9 @@ export const SignaturePad = ({
               }}
             </BlobProvider>
           </div>
-          {/* <button
-          disabled={isSubmitted}
-          onClick={handleClear}
-          className="bg-[#393939] py-[7px] text-center text-white rounded-md shadow-md w-full"
-        >
-          {translate("pdf.clear")}
-        </button>
-        <Button
-          id="signature"
-          inputType="button"
-          onClick={handleSave}
-          disabled={isSubmitted}
-          loading={loading}
-          text={translate("pdf.submit")}
-          className="bg-[#393939]  text-center text-white rounded-md shadow-md w-full"
-        /> */}
         </div>
       </>
     )
-    // ||
-    // <div className="select-none mb-4">
-    //   <div className="relative border-[2px] border-[#A9A9A9] rounded-md bg-[#F5F5F5] h-[181.778px] w-full">
-    //     {signature && <Image src={signature} alt="signature" height={177} width={446} />}
-    //   </div>
-    // </div>
   );
 };
 
