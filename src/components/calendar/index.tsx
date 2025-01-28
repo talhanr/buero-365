@@ -25,6 +25,7 @@ import {
 import { useAppSelector } from "@/hooks/useRedux";
 import { Task } from "@/types/contract";
 import { AddContractTask } from "@/base-components/ui/modals1/AddTask";
+import { GoogleCustomSearch } from "@/base-components/ui/google-search";
 
 const Moment = extendMoment(moment as any);
 type ViewType = "timeGridDay" | "timeGridWeek" | "dayGridMonth" | "dayGridWeek";
@@ -92,10 +93,12 @@ export const Calendar = () => {
     setIsModal,
     isContractId,
     handleClickedOutSide,
+    taskQuery,
+    setTaskQuery,
+    setSearchQuery,
   } = useCalendar();
 
   const events = prepareEvents(rawEvents);
-
   const isEditTask = router.query.isUpdateTask;
 
   useEffect(() => {
@@ -266,18 +269,23 @@ export const Calendar = () => {
           {translate("calendar.main_heading")}
         </h1>
 
-        <div className="flex items-center gap-x-4 xMini:mt-6">
-          <div className="hidden xMini:block">
-            <CalendarFilters
+        <div className="hidden xMini:block xMini:mt-6">
+          {/* <CalendarFilters
               filter={filter}
               setFilter={setFilter}
               handleFilterChange={handleFilterChange}
-            />
-          </div>
+            /> */}
 
+          <GoogleCustomSearch
+            taskQuery={taskQuery}
+            onSearchQueryChange={setSearchQuery}
+          />
+        </div>
+
+        <div className="flex items-center gap-x-4 xMini:mt-6">
           <Button
             onClick={handleAddContractTask}
-            className="!h-fit py-2 px-4 xMini:px-[34px] flex items-center text-sm font-semibold bg-primary text-white rounded-md whitespace-nowrap"
+            className="!h-[42px] py-2 px-4 xMini:px-[34px] flex items-center text-sm font-semibold bg-primary text-white rounded-md whitespace-nowrap"
             text={translate("calendar.add_task")}
             id="add task"
             inputType="button"

@@ -1277,6 +1277,8 @@
       "task_updated_successfully": "Aufgabe erfolgreich aktualisiert",
       "task_deleted_successfully": "Aufgabe erfolgreich gelöscht"
     },
+    "noQueryMsg": "Suchen Sie nach Titeln und Beschreibungen.",
+    "noQueryDataMsg": "Bitte versuchen Sie es noch einmal mit anderen Stichworten.",
     "scroll_down": "Scrollen Sie nach unten, um mehr zu erfahren",
     "start_time": "Wählen Sie die Startzeit",
     "end_time": "Wählen Sie die Endzeit",

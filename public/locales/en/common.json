@@ -1283,6 +1283,8 @@
       "task_updated_successfully": "Task updated successfully",
       "task_deleted_successfully": "Task deleted successfully"
     },
+    "noQueryMsg": "Try searching for titles and descriptions.",
+    "noQueryDataMsg": "Please try again with different keywords.",
     "scroll_down": "Scroll down for more",
     "start_time": "Select start time",
     "end_time": "Select end time",

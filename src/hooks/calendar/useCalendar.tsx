@@ -44,7 +44,8 @@ export const useCalendar = () => {
   const { t: translate } = useTranslation();
   const [isModal, setIsModal] = useState<boolean>(false);
   const { modal } = useAppSelector((state) => state.global);
-  const [currentTask, setCurrentTask] = useState<Task[]>(task || []);
+  const [taskQuery, setTaskQuery] = useState<Task[]>(task || []);
+  const [searchQuery, setSearchQuery] = useState<string>("");
 
   useEffect(() => {
     if (!isContractId) {
@@ -53,22 +54,52 @@ export const useCalendar = () => {
     }
   }, [isContractId]);
 
+  // useEffect(() => {
+  //   const searchQuery = router.query?.text as string;
+  //   let updatedFilter = searchQuery ? { text: searchQuery } : {};
+
+  //   setFilter(updatedFilter);
+
+  //   dispatch(
+  //     readContractTasks({
+  //       params: { filter: updatedFilter, paginate: 0 },
+  //     })
+  //   ).then((response: any) => {
+  //     if (response?.payload) {
+  //       setTaskQuery(response?.payload?.data?.Task);
+  //     }
+  //   });
+  // }, [router.query]);
+
   useEffect(() => {
-    const searchQuery = router.query?.text as string;
+    let timer = 300;
     let updatedFilter = searchQuery ? { text: searchQuery } : {};
 
-    setFilter(updatedFilter);
-
-    dispatch(
-      readContractTasks({
-        params: { filter: updatedFilter, paginate: 0 },
-      })
-    ).then((response: any) => {
+    const fetchTasks = async () => {
+      const response = await dispatch(
+        readContractTasks({
+          params: { filter: updatedFilter, paginate: 0 },
+        })
+      );
       if (response?.payload) {
-        setCurrentTask(response?.payload?.data?.Task);
+        setTaskQuery(response?.payload?.data?.Task);
       }
-    });
-  }, [router.query]);
+    };
+
+    if (timer) {
+      clearTimeout(timer);
+    }
+
+    const debounceTimer = setTimeout(() => {
+      if (searchQuery?.length >= 0) {
+        fetchTasks();
+      }
+
+      timer = 0;
+    }, timer);
+
+    return () => clearTimeout(debounceTimer);
+  }, [searchQuery, dispatch]);
 
   const events = useMemo(() => {
     return task?.flatMap((task: Task) =>
@@ -154,13 +185,6 @@ export const useCalendar = () => {
   const onCloseSecond = () => {
     dispatch(updateModalType({ type: ModalType.READ_CONTRACT_TASK_DETAIL }));
   };
-
-  // const handleAddContractTask = () => {
-  //   if (!isContractId) {
-  //     dispatch(setContractTaskDetails(DEFAULT_CONTRACT_TASK));
-  //   }
-  //   dispatch(updateModalType({ type: ModalType.ADD_CONTRACT_TASK }));
-  // };
 
   const handleContractTaskDetail = (
     taskID: string,
@@ -399,5 +423,8 @@ export const useCalendar = () => {
     setIsModal,
     isContractId,
     handleClickedOutSide,
+    setTaskQuery,
+    taskQuery,
+    setSearchQuery,
   };
 };
