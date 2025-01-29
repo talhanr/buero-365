@@ -4,7 +4,6 @@ import { updateModalType } from "@/api/slices/globalSlice/global";
 import { ModalConfigType, ModalType } from "@/enums/ui";
 import { useTranslation } from "next-i18next";
 import CreationCreated from "@/base-components/ui/modals1/CreationCreated";
-// import { AddContractTask } from "@/base-components/ui/modals1/AddTask";
 import localStoreUtil from "@/utils/localstore.util";
 import { DEFAULT_CONTRACT_TASK } from "@/utils/static";
 import {
@@ -29,7 +28,9 @@ import { ContractTasksList } from "@/base-components/ui/modals1/ContractTasksLis
 
 export const useCalendar = () => {
   const [reminderEvents, setReminderEvents] = useState<Task[]>([]);
-  const { loading, task } = useAppSelector((state) => state.contract);
+  const { loading, isLoading, task } = useAppSelector(
+    (state) => state.contract
+  );
   const [triggeredReminders, setTriggeredReminders] = useState<Set<string>>(
     new Set()
   );
@@ -44,7 +45,8 @@ export const useCalendar = () => {
   const { t: translate } = useTranslation();
   const [isModal, setIsModal] = useState<boolean>(false);
   const { modal } = useAppSelector((state) => state.global);
-  const [currentTask, setCurrentTask] = useState<Task[]>(task || []);
+  const [searchQuery, setSearchQuery] = useState<string>("");
+  const [taskQuery, setTaskQuery] = useState<Task[]>(task || []);
 
   useEffect(() => {
     if (!isContractId) {
@@ -53,22 +55,54 @@ export const useCalendar = () => {
     }
   }, [isContractId]);
 
+  // useEffect(() => {
+  //   const searchQuery = router.query?.text as string;
+  //   let updatedFilter = searchQuery ? { text: searchQuery } : {};
+
+  //   setFilter(updatedFilter);
+
+  //   dispatch(
+  //     readContractTasks({
+  //       params: { filter: updatedFilter, paginate: 0 },
+  //     })
+  //   ).then((response: any) => {
+  //     if (response?.payload) {
+  //       setTaskQuery(response?.payload?.data?.Task);
+  //     }
+  //   });
+  // }, [router.query]);
+
   useEffect(() => {
-    const searchQuery = router.query?.text as string;
-    let updatedFilter = searchQuery ? { text: searchQuery } : {};
+    let debounceTimer: NodeJS.Timeout;
+    const updatedFilter = searchQuery ? { text: searchQuery } : {};
 
-    setFilter(updatedFilter);
-
-    dispatch(
-      readContractTasks({
-        params: { filter: updatedFilter, paginate: 0 },
-      })
-    ).then((response: any) => {
-      if (response?.payload) {
-        setCurrentTask(response?.payload?.data?.Task);
+    const fetchTasks = async () => {
+      try {
+        const response = await dispatch(
+          readContractTasks({
+            params: { filter: updatedFilter, paginate: 0 },
+            shouldUpdate: searchQuery ? false : true,
+          })
+        );
+        if (response?.payload) {
+          setTaskQuery(response?.payload?.data?.Task || []);
+        }
+      } catch (error) {
+        console.error("Error fetching tasks:", error);
       }
-    });
-  }, [router.query]);
+    };
+
+    if (searchQuery?.length > 0) {
+      setTaskQuery([]);
+      fetchTasks();
+    } else {
+      debounceTimer = setTimeout(() => {
+        fetchTasks();
+      }, 300);
+    }
+
+    return () => clearTimeout(debounceTimer);
+  }, [searchQuery, dispatch]);
 
   const events = useMemo(() => {
     return task?.flatMap((task: Task) =>
@@ -154,13 +188,6 @@ export const useCalendar = () => {
   const onCloseSecond = () => {
     dispatch(updateModalType({ type: ModalType.READ_CONTRACT_TASK_DETAIL }));
   };
-
-  // const handleAddContractTask = () => {
-  //   if (!isContractId) {
-  //     dispatch(setContractTaskDetails(DEFAULT_CONTRACT_TASK));
-  //   }
-  //   dispatch(updateModalType({ type: ModalType.ADD_CONTRACT_TASK }));
-  // };
 
   const handleContractTaskDetail = (
     taskID: string,
@@ -382,7 +409,6 @@ export const useCalendar = () => {
     tabs,
     renderModal,
     loading,
-    // handleAddContractTask,
     task,
     events,
     handleContractTaskDetail,
@@ -399,5 +425,9 @@ export const useCalendar = () => {
     setIsModal,
     isContractId,
     handleClickedOutSide,
+    setTaskQuery,
+    taskQuery,
+    setSearchQuery,
+    isLoading,
   };
 };
