@@ -15,7 +15,6 @@ import { extendMoment } from "moment-range";
 import { AllDayEvent } from "./all-day-event";
 import { useCalendar } from "@/hooks/calendar/useCalendar";
 import { DayHeaderContent } from "./day-header-content";
-import { CalendarFilters } from "./calendar-filters";
 import { useIsSmallScreen, useIsSmallWeekScreen } from "@/utils/functions";
 import {
   calendarDayDateFormat,
@@ -80,9 +79,6 @@ export const Calendar = () => {
     renderModal,
     tabs,
     router,
-    filter,
-    setFilter,
-    handleFilterChange,
     handleMoreTasks,
     handleTaskUpdateSuccess,
     handleTaskSuccess,
@@ -270,7 +266,7 @@ export const Calendar = () => {
           {translate("calendar.main_heading")}
         </h1>
 
-        <div className="mt-6">
+        <div className="hidden md:block md:mt-6">
           {/* <CalendarFilters
               filter={filter}
               setFilter={setFilter}
@@ -296,13 +292,14 @@ export const Calendar = () => {
           />
         </div>
       </div>
-      {/* <div className="block my-4 w-full md:hidden">
-        <CalendarFilters
-          filter={filter}
-          setFilter={setFilter}
-          handleFilterChange={handleFilterChange}
+      <div className="block my-4 w-full md:hidden">
+        <GoogleCustomSearch
+          loading={isLoading}
+          taskQuery={taskQuery}
+          onSearchQueryChange={setSearchQuery}
+          onContractTaskDetail={handleContractTaskDetail}
         />
-      </div> */}
+      </div>
 
       <div className="p-4 xMini:p-6 bg-white rounded-t-lg flex flex-col gap-y-4">
         <div className="flex items-center justify-between">
