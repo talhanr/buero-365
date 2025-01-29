@@ -46,14 +46,35 @@ export const GoogleCustomSearch = ({
   }, [query, onSearchQueryChange]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!taskQuery || taskQuery.length === 0) return;
+
     if (e.key === "ArrowDown") {
-      setActiveIndex((prev) =>
-        Math.min(prev + 1, (taskQuery?.length || 1) - 1)
-      );
+      setActiveIndex((prev) => {
+        const nextIndex = Math.min(prev + 1, taskQuery.length - 1);
+        scrollToItem(nextIndex);
+        return nextIndex;
+      });
     } else if (e.key === "ArrowUp") {
-      setActiveIndex((prev) => Math.max(prev - 1, 0));
-    } else if (e.key === "Enter" && taskQuery && taskQuery?.length > 0) {
+      setActiveIndex((prev) => {
+        const nextIndex = Math.max(prev - 1, 0);
+        scrollToItem(nextIndex);
+        return nextIndex;
+      });
+    } else if (e.key === "Enter") {
       handleSelect(taskQuery[activeIndex]);
+    }
+  };
+
+  const scrollToItem = (index: number) => {
+    const container = document.getElementById("taskQueryList");
+    if (!container) return;
+
+    const activeItem = container.children[index] as HTMLElement;
+    if (activeItem) {
+      activeItem.scrollIntoView({
+        block: "nearest",
+        inline: "nearest",
+      });
     }
   };
 
@@ -80,7 +101,7 @@ export const GoogleCustomSearch = ({
       className={combineClasses("flex justify-center", containerClassName)}
       ref={ref}
     >
-      <div className="relative w-[500px] md:w-[600px]">
+      <div className="relative w-[500px]">
         <SearchIcon
           containerClassName="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
           size={25}
@@ -125,7 +146,10 @@ export const GoogleCustomSearch = ({
                 </p>
               </div>
             ) : query?.length > 0 ? (
-              <div className="mt-[1px] absolute w-full min-h-[500px] max-h-[500px] overflow-y-auto z-10 bg-white rounded-b-lg shadow-lg dashboard_scrollbar">
+              <div
+                id="taskQueryList"
+                className="mt-[1px] absolute w-full min-h-[500px] max-h-[500px] overflow-y-auto z-10 bg-white rounded-b-lg shadow-lg dashboard_scrollbar"
+              >
                 {taskQuery?.map((item, index) => {
                   return (
                     <div

@@ -45,8 +45,8 @@ export const useCalendar = () => {
   const { t: translate } = useTranslation();
   const [isModal, setIsModal] = useState<boolean>(false);
   const { modal } = useAppSelector((state) => state.global);
-  const [taskQuery, setTaskQuery] = useState<Task[]>(task || []);
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [taskQuery, setTaskQuery] = useState<Task[]>(task || []);
 
   useEffect(() => {
     if (!isContractId) {
@@ -73,31 +73,33 @@ export const useCalendar = () => {
   // }, [router.query]);
 
   useEffect(() => {
-    let timer = 300;
-    let updatedFilter = searchQuery ? { text: searchQuery } : {};
+    let debounceTimer: NodeJS.Timeout;
+    const updatedFilter = searchQuery ? { text: searchQuery } : {};
 
     const fetchTasks = async () => {
-      const response = await dispatch(
-        readContractTasks({
-          params: { filter: updatedFilter, paginate: 0 },
-        })
-      );
-      if (response?.payload) {
-        setTaskQuery(response?.payload?.data?.Task);
+      try {
+        const response = await dispatch(
+          readContractTasks({
+            params: { filter: updatedFilter, paginate: 0 },
+            shouldUpdate: searchQuery ? false : true,
+          })
+        );
+        if (response?.payload) {
+          setTaskQuery(response?.payload?.data?.Task || []);
+        }
+      } catch (error) {
+        console.error("Error fetching tasks:", error);
       }
     };
 
-    if (timer) {
-      clearTimeout(timer);
-    }
-
-    const debounceTimer = setTimeout(() => {
-      if (searchQuery?.length >= 0) {
+    if (searchQuery?.length > 0) {
+      setTaskQuery([]);
+      fetchTasks();
+    } else {
+      debounceTimer = setTimeout(() => {
         fetchTasks();
-      }
-
-      timer = 0;
-    }, timer);
+      }, 300);
+    }
 
     return () => clearTimeout(debounceTimer);
   }, [searchQuery, dispatch]);
@@ -407,7 +409,6 @@ export const useCalendar = () => {
     tabs,
     renderModal,
     loading,
-    // handleAddContractTask,
     task,
     events,
     handleContractTaskDetail,

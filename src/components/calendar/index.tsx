@@ -270,7 +270,7 @@ export const Calendar = () => {
           {translate("calendar.main_heading")}
         </h1>
 
-        <div className="hidden xMini:block xMini:mt-6">
+        <div className="mt-6">
           {/* <CalendarFilters
               filter={filter}
               setFilter={setFilter}
@@ -288,7 +288,7 @@ export const Calendar = () => {
         <div className="flex items-center gap-x-4 xMini:mt-6">
           <Button
             onClick={handleAddContractTask}
-            className="!h-[42px] py-2 px-4 xMini:px-[34px] flex items-center text-sm font-semibold bg-primary text-white rounded-md whitespace-nowrap"
+            className="!h-[42px] py-2 px-4 mlg:px-[34px] flex items-center text-sm font-semibold bg-primary text-white rounded-md whitespace-nowrap"
             text={translate("calendar.add_task")}
             id="add task"
             inputType="button"
@@ -296,13 +296,13 @@ export const Calendar = () => {
           />
         </div>
       </div>
-      <div className="block my-4 w-full xMini:hidden">
+      {/* <div className="block my-4 w-full md:hidden">
         <CalendarFilters
           filter={filter}
           setFilter={setFilter}
           handleFilterChange={handleFilterChange}
         />
-      </div>
+      </div> */}
 
       <div className="p-4 xMini:p-6 bg-white rounded-t-lg flex flex-col gap-y-4">
         <div className="flex items-center justify-between">
