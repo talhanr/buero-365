@@ -1277,6 +1277,7 @@
       "task_updated_successfully": "Aufgabe erfolgreich aktualisiert",
       "task_deleted_successfully": "Aufgabe erfolgreich gelöscht"
     },
+    "no_matched_data": "Keine Daten gefunden",
     "noQueryMsg": "Suchen Sie nach Titeln und Beschreibungen.",
     "noQueryDataMsg": "Bitte versuchen Sie es noch einmal mit anderen Stichworten.",
     "scroll_down": "Scrollen Sie nach unten, um mehr zu erfahren",
