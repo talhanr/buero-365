@@ -4,7 +4,6 @@ import { updateModalType } from "@/api/slices/globalSlice/global";
 import { ModalConfigType, ModalType } from "@/enums/ui";
 import { useTranslation } from "next-i18next";
 import CreationCreated from "@/base-components/ui/modals1/CreationCreated";
-// import { AddContractTask } from "@/base-components/ui/modals1/AddTask";
 import localStoreUtil from "@/utils/localstore.util";
 import { DEFAULT_CONTRACT_TASK } from "@/utils/static";
 import {
@@ -29,7 +28,9 @@ import { ContractTasksList } from "@/base-components/ui/modals1/ContractTasksLis
 
 export const useCalendar = () => {
   const [reminderEvents, setReminderEvents] = useState<Task[]>([]);
-  const { loading, task } = useAppSelector((state) => state.contract);
+  const { loading, isLoading, task } = useAppSelector(
+    (state) => state.contract
+  );
   const [triggeredReminders, setTriggeredReminders] = useState<Set<string>>(
     new Set()
   );
@@ -426,5 +427,6 @@ export const useCalendar = () => {
     setTaskQuery,
     taskQuery,
     setSearchQuery,
+    isLoading,
   };
 };

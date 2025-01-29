@@ -94,8 +94,8 @@ export const Calendar = () => {
     isContractId,
     handleClickedOutSide,
     taskQuery,
-    setTaskQuery,
     setSearchQuery,
+    isLoading,
   } = useCalendar();
 
   const events = prepareEvents(rawEvents);
@@ -137,14 +137,15 @@ export const Calendar = () => {
         router.locale as string
       );
     }
+
     setCurrentDate(formattedDate);
 
     const currentDate = calendarDayDateFormat(
       date.toString(),
       router.locale as string
     );
-    formattedDate = currentDate;
 
+    formattedDate = currentDate;
     setMoreModalDate(formattedDate);
   };
 
@@ -277,8 +278,10 @@ export const Calendar = () => {
             /> */}
 
           <GoogleCustomSearch
+            loading={isLoading}
             taskQuery={taskQuery}
             onSearchQueryChange={setSearchQuery}
+            onContractTaskDetail={handleContractTaskDetail}
           />
         </div>
 
