@@ -12,7 +12,7 @@ import localStoreUtil from "@/utils/localstore.util";
 import { DEFAULT_CUSTOMER } from "@/utils/static";
 
 export default function useCustomer() {
-  const { customer, lastPage, totalCount, loading, isLoading } = useAppSelector(
+  const { customer, totalCount, loading, isLoading } = useAppSelector(
     (state) => state.customer
   );
 
