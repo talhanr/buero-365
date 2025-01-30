@@ -5,6 +5,7 @@ import { combineClasses } from "@/utils/utility";
 import { CompanyLogoLoader } from "./loader/company-logo-loader";
 import { SearchIcon } from "@/assets/svgs/components/search-icon";
 import { SearchStateIcon } from "@/assets/svgs/components/search-state-icon";
+import moment from "moment";
 
 export interface GoogleCustomSearchProps {
   containerClassName?: string;
@@ -96,6 +97,30 @@ export const GoogleCustomSearch = ({
     onTaskQuery && onTaskQuery([]);
   };
 
+  const dotDefaultClasses = combineClasses(
+    `min-h-3 min-w-3 rounded-full flex-shrink-0`
+  );
+
+  const groupTasksByDate = (tasks: Task[]) => {
+    return tasks?.reduce((acc: Record<string, Task[]>, task) => {
+      const taskDate = moment(task?.date[0]?.startDate)?.format("MMMM D, YYYY");
+
+      if (!acc[taskDate]) {
+        acc[taskDate] = [];
+      }
+
+      acc[taskDate]?.push(task);
+      return acc;
+    }, {});
+  };
+
+  const groupedTasks = taskQuery && groupTasksByDate(taskQuery);
+  const sortedDates =
+    groupedTasks &&
+    Object?.keys(groupedTasks)?.sort(
+      (a, b) => new Date(b)?.getTime() - new Date(a)?.getTime()
+    );
+
   return (
     <div
       className={combineClasses("flex justify-center", containerClassName)}
@@ -146,27 +171,101 @@ export const GoogleCustomSearch = ({
                 </p>
               </div>
             ) : query?.length > 0 ? (
-              <div
-                id="taskQueryList"
-                className="mt-[1px] absolute w-full min-h-[500px] max-h-[500px] overflow-y-auto z-10 bg-white rounded-b-lg shadow-lg dashboard_scrollbar"
-              >
-                {taskQuery?.map((item, index) => {
-                  return (
-                    <div
-                      key={item.id}
-                      onClick={() => handleSelect(item)}
-                      className={`p-3 cursor-pointer ${
-                        activeIndex === index
-                          ? "bg-tableRowBg"
-                          : "hover:bg-tableRowBg"
-                      }`}
-                    >
-                      {item.title}
-                    </div>
-                  );
-                })}
+              <div className="pr-[2px] pb-1 mt-[1px] absolute w-full z-10 bg-white rounded-b-lg shadow-lg">
+                <div
+                  id="taskQueryList"
+                  className="min-h-[550px] max-h-[550px] overflow-y-auto overflow-x-hidden dashboard_scrollbar"
+                >
+                  {sortedDates &&
+                    sortedDates?.map((date) => {
+                      return (
+                        <div key={date}>
+                          <p className="bg-[#f3f3f3] p-3 text-sm font-semibold">
+                            {date}
+                          </p>
+
+                          {groupedTasks[date]?.map((item, index) => {
+                            const startMoment = moment(
+                              item?.date[0]?.startDate
+                            );
+                            const formattedStartTime =
+                              startMoment.format("HH:mm");
+
+                            return (
+                              <div
+                                key={item.id}
+                                onClick={() => handleSelect(item)}
+                                className={`p-3 cursor-pointer flex items-start gap-x-3 hover:bg-tableRowBg`}
+                              >
+                                <div
+                                  className={dotDefaultClasses}
+                                  style={{
+                                    backgroundColor: item?.colour || "#ccc",
+                                    height: "13px",
+                                    width: "13px",
+                                  }}
+                                />
+
+                                <div className="w-full">
+                                  <p
+                                    className={`-mt-1 text-[#393939] font-semibold text-[10px] xMini:text-sm truncate whitespace-nowrap overflow-hidden text-ellipsis w-[450px]`}
+                                  >
+                                    {item?.title}
+                                  </p>
+
+                                  <span>{formattedStartTime}</span>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      );
+                    })}
+                </div>
               </div>
-            ) : null}
+            ) : // <div className="pr-[2px] pb-1 mt-[1px] absolute w-full z-10 bg-white rounded-b-lg shadow-lg">
+            //   <div
+            //     id="taskQueryList"
+            //     className="min-h-[550px] max-h-[550px] overflow-x-hidden overflow-y-auto dashboard_scrollbar"
+            //   >
+            //     {taskQuery?.map((item, index) => {
+            //       const startMoment = moment(item?.date[0]?.startDate);
+            //       const formattedStartTime = startMoment.format("HH:mm");
+
+            //       return (
+            //         <div
+            //           key={item.id}
+            //           onClick={() => handleSelect(item)}
+            //           className={`p-3 cursor-pointer flex items-start gap-x-3 ${
+            //             activeIndex === index
+            //               ? "bg-tableRowBg"
+            //               : "hover:bg-tableRowBg"
+            //           }`}
+            //         >
+            //           <div
+            //             className={dotDefaultClasses}
+            //             style={{
+            //               backgroundColor: item?.colour || "#ccc",
+            //               height: "13px",
+            //               width: "13px",
+            //             }}
+            //           />
+
+            //           <div className="w-full">
+            //             <p
+            //               className={`-mt-1 text-[#393939] font-semibold text-[10px] xMini:text-sm truncate whitespace-nowrap overflow-hidden text-ellipsis w-[450px]`}
+            //             >
+            //               {item?.title}
+            //             </p>
+
+            //             <span>{formattedStartTime}</span>
+            //           </div>
+            //         </div>
+            //       );
+            //     })}
+            //   </div>
+            // </div>
+            null}
           </>
         )}
       </div>
