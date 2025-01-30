@@ -25,6 +25,7 @@ export const SelectBox = ({
 }: SelectBoxProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [option, setOption] = useState(options);
+  const [filteredOptions, setFilteredOptions] = useState(options);
 
   useEffect(() => {
     if (defaultValue) {
@@ -34,6 +35,7 @@ export const SelectBox = ({
 
   useEffect(() => {
     setOption(options);
+    setFilteredOptions(options);
   }, [options]);
 
   const search = useRef<string>("");
@@ -47,13 +49,27 @@ export const SelectBox = ({
     trigger?.(field?.name);
   };
 
+  // const handleChange = (value: string) => {
+  //   search.current = value;
+  //   setOption(
+  //     option?.filter((item) =>
+  //       item.label?.toLowerCase()?.includes(value?.toLowerCase())
+  //     )
+  //   );
+  // };
+
   const handleChange = (value: string) => {
     search.current = value;
-    setOption(
-      option?.filter((item) =>
-        item.label?.toLowerCase()?.includes(value?.toLowerCase())
-      )
-    );
+
+    if (value.trim() === "") {
+      setFilteredOptions(options);
+    } else {
+      setFilteredOptions(
+        options.filter((item) =>
+          item.label.toLowerCase().includes(value.toLowerCase())
+        )
+      );
+    }
   };
 
   const defaultClasses = `${
@@ -67,7 +83,10 @@ export const SelectBox = ({
     (field && getLabelByValue(field?.value, option)) ||
     getLabelByValue(defaultValue, option);
 
-  const displayedOptions = isLocalCustomer ? [...option].reverse() : option;
+  const displayedOptions = isLocalCustomer
+    ? [...filteredOptions].reverse()
+    : filteredOptions;
+
   return (
     <div id={id} ref={selectBoxRef} className="relative focus:border-primary">
       <button
@@ -118,20 +137,29 @@ export const SelectBox = ({
                   className="w-full ps-6 focus:outline-primary focus:outline rounded-md p-2 placeholder:text-sm bg-[#f6f6f7]"
                 />
               </div>
+
               {isLocalCustomer && displayedOptions?.length === 0 ? (
-                <p className="text-center text-gray-500">
+                <p className="text-sm text-center text-[#BB060B]">
                   {translate("common.no_customer_found")}
                 </p>
+              ) : !isLocalCustomer && displayedOptions?.length === 0 ? (
+                <p className="text-sm text-center text-[#BB060B]">
+                  {translate("common.no_matched_data")}
+                </p>
               ) : (
-                displayedOptions?.map(({ value, label }) => (
-                  <li
-                    key={value}
-                    onClick={() => selectedOptionHandler(value)}
-                    className="p-2 hover:bg-[#eaebec] cursor-pointer rounded-sm hoverTransetion"
-                  >
-                    {label}
-                  </li>
-                ))
+                displayedOptions?.map(({ value, label }) => {
+                  console.log(label, "label");
+
+                  return (
+                    <li
+                      key={value}
+                      onClick={() => selectedOptionHandler(value)}
+                      className="p-2 hover:bg-[#eaebec] cursor-pointer rounded-sm hoverTransetion"
+                    >
+                      {label}
+                    </li>
+                  );
+                })
               )}
             </motion.ul>
           </motion.div>

@@ -1283,6 +1283,7 @@
       "task_updated_successfully": "Task updated successfully",
       "task_deleted_successfully": "Task deleted successfully"
     },
+    "no_matched_data": "No data found",
     "noQueryMsg": "Try searching for titles and descriptions.",
     "noQueryDataMsg": "Please try again with different keywords.",
     "scroll_down": "Scroll down for more",

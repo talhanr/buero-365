@@ -10,17 +10,8 @@ const ServiceEditDetails = ({
   handleNext: (currentComponent: EditComponentsType) => void;
 }) => {
   const router = useRouter();
-  const defaultClassName = "";
-  const {
-    fields,
-    control,
-    onSubmit,
-    handleSubmit,
-    errors,
-    error,
-    translate,
-    offerDetails,
-  } = useServiceOfferEditDetail({ handleNext });
+  const { fields, onSubmit, handleSubmit, errors, translate, offerDetails } =
+    useServiceOfferEditDetail({ handleNext });
 
   return (
     <>
@@ -42,7 +33,6 @@ const ServiceEditDetails = ({
         handleSubmit={handleSubmit}
         onSubmit={onSubmit}
         errors={errors}
-        className={`${defaultClassName}`}
       />
 
       {errors?.taxAmount && (
