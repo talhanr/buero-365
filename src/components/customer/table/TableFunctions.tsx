@@ -3,15 +3,17 @@ import React, { SetStateAction } from "react";
 import CustomerFilter from "./customer-filter";
 import { useTranslation } from "next-i18next";
 
+export interface TableFunctionsProps {
+  filter: FilterType;
+  setFilter: SetStateAction<any>;
+  handleFilterChange: (query: FilterType) => void;
+}
+
 const TableFunctions = ({
   filter,
   setFilter,
   handleFilterChange,
-}: {
-  filter: FilterType;
-  setFilter: SetStateAction<any>;
-  handleFilterChange: (query: FilterType) => void;
-}) => {
+}: TableFunctionsProps) => {
   const { t: translate } = useTranslation();
 
   return (

@@ -1,11 +1,6 @@
 import InputField from "@/base-components/filter/fields/input-field";
 import SelectField from "@/base-components/filter/fields/select-field";
-import {
-  AppointmentTableFunction,
-  CheckBoxType,
-  FilterType,
-  FiltersComponentProps,
-} from "@/types";
+import { AppointmentTableFunction, CheckBoxType, FilterType } from "@/types";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 import React, { useEffect, useRef, useState } from "react";
@@ -18,7 +13,6 @@ import { setLeadDetails } from "@/api/slices/lead/leadSlice";
 import CheckField from "@/base-components/filter/fields/check-field";
 import BooleanSelectField from "@/base-components/filter/fields/boolean-select-field";
 import { CustomDatePciker } from "@/base-components/ui/custom-date-picker";
-import { getCurrentUtcDate } from "@/utils/utility";
 import LeadsFilters from "@/base-components/filter/leads-filter";
 
 export default function TabletLeadsFilter({
@@ -29,7 +23,6 @@ export default function TabletLeadsFilter({
   onDateChange,
 }: AppointmentTableFunction) {
   const router = useRouter();
-
   const dispatch = useAppDispatch();
   const { sort } = router.query as any;
   const { t: translate } = useTranslation();
@@ -64,42 +57,70 @@ export default function TabletLeadsFilter({
 
   const handleInputChange = (value: string) => {
     setInputValue(value);
-  };
 
-  const onEnterPress = () => {
-    let inputValue = inputRef?.current?.value;
-    // if (!inputValue) {
-    //   router.query.today = getCurrentUtcDate();
-    // }
-    if (inputValue && router?.query?.today) {
-      delete router?.query?.today;
+    const updatedQuery: Record<string, any> = { ...router.query, page: 1 };
+
+    if (value) {
+      updatedQuery.text = value;
+    } else {
+      delete updatedQuery.text;
+      delete updatedQuery.page;
     }
-    if (router?.query?.sort) {
-      delete router?.query?.sort;
-    }
+
     router.push(
       {
         pathname: router.pathname,
-        query: {
-          ...router.query,
-          page: 1,
-          text: inputValue,
-        },
+        query: updatedQuery,
       },
       undefined,
-      { shallow: false }
+      { shallow: true }
     );
 
-    if (inputValue === "") {
-      inputValue = FiltersDefaultValues.None;
-    }
+    const updatedFilter: FilterType = {
+      ...filter,
+      text: value || FiltersDefaultValues.None,
+    };
 
-    setFilter((prev: FilterType) => {
-      const updatedValue = { ...prev, ["text"]: inputValue };
-      handleFilterChange(updatedValue);
-      return updatedValue;
-    });
+    setFilter(updatedFilter);
+    handleFilterChange(updatedFilter);
   };
+
+  // const handleInputChange = (value: string) => {
+  //   setInputValue(value);
+  // };
+
+  // const onEnterPress = () => {
+  //   let inputValue = inputRef?.current?.value;
+
+  //   if (inputValue && router?.query?.today) {
+  //     delete router?.query?.today;
+  //   }
+  //   if (router?.query?.sort) {
+  //     delete router?.query?.sort;
+  //   }
+  //   router.push(
+  //     {
+  //       pathname: router.pathname,
+  //       query: {
+  //         ...router.query,
+  //         page: 1,
+  //         text: inputValue,
+  //       },
+  //     },
+  //     undefined,
+  //     { shallow: false }
+  //   );
+
+  //   if (inputValue === "") {
+  //     inputValue = FiltersDefaultValues.None;
+  //   }
+
+  //   setFilter((prev: FilterType) => {
+  //     const updatedValue = { ...prev, ["text"]: inputValue };
+  //     handleFilterChange(updatedValue);
+  //     return updatedValue;
+  //   });
+  // };
 
   const hanldeSortChange = (value?: string) => {
     const updatedQuery = { ...router.query };
@@ -265,7 +286,7 @@ export default function TabletLeadsFilter({
             ref={inputRef}
             value={inputValue}
             iconDisplay={true}
-            onEnterPress={onEnterPress}
+            // onEnterPress={onEnterPress}
             textClassName="w-[177px]"
           />
 

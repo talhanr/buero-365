@@ -36,8 +36,38 @@ export default function AppointmentsFilter({
     setInputValue(textValue || "");
   }, [router.query.text, router.query.today]);
 
+  // const handleInputChange = (value: string) => {
+  //   setInputValue(value);
+  // };
+
   const handleInputChange = (value: string) => {
     setInputValue(value);
+
+    const updatedQuery: Record<string, any> = { ...router.query, page: 1 };
+
+    if (value) {
+      updatedQuery.text = value;
+    } else {
+      delete updatedQuery.text;
+      delete updatedQuery.page;
+    }
+
+    router.push(
+      {
+        pathname: router.pathname,
+        query: updatedQuery,
+      },
+      undefined,
+      { shallow: true }
+    );
+
+    const updatedFilter: FilterType = {
+      ...filter,
+      text: value || FiltersDefaultValues.None,
+    };
+
+    setFilter(updatedFilter);
+    handleFilterChange(updatedFilter);
   };
 
   const checkbox: CheckBoxType[] = [
@@ -108,34 +138,34 @@ export default function AppointmentsFilter({
     });
   };
 
-  const onEnterPress = () => {
-    let inputValue = inputRef?.current?.value;
-    if (router?.query?.today) {
-      delete router?.query?.today;
-    }
-    router.push(
-      {
-        pathname: router.pathname,
-        query: {
-          ...router.query,
-          page: 1,
-          text: inputValue,
-        },
-      },
-      undefined,
-      { shallow: false }
-    );
+  // const onEnterPress = () => {
+  //   let inputValue = inputRef?.current?.value;
+  //   if (router?.query?.today) {
+  //     delete router?.query?.today;
+  //   }
+  //   router.push(
+  //     {
+  //       pathname: router.pathname,
+  //       query: {
+  //         ...router.query,
+  //         page: 1,
+  //         text: inputValue,
+  //       },
+  //     },
+  //     undefined,
+  //     { shallow: false }
+  //   );
 
-    if (inputValue === "") {
-      inputValue = FiltersDefaultValues.None;
-    }
+  //   if (inputValue === "") {
+  //     inputValue = FiltersDefaultValues.None;
+  //   }
 
-    setFilter((prev: FilterType) => {
-      const updatedValue = { ...prev, ["text"]: inputValue };
-      handleFilterChange(updatedValue);
-      return updatedValue;
-    });
-  };
+  //   setFilter((prev: FilterType) => {
+  //     const updatedValue = { ...prev, ["text"]: inputValue };
+  //     handleFilterChange(updatedValue);
+  //     return updatedValue;
+  //   });
+  // };
 
   const hanldeSortChange = (value?: string) => {
     const updatedQuery = { ...router.query };
@@ -245,7 +275,7 @@ export default function AppointmentsFilter({
             ref={inputRef}
             value={inputValue}
             iconDisplay={true}
-            onEnterPress={onEnterPress}
+            // onEnterPress={onEnterPress}
             textClassName="w-[177px]"
           />
 

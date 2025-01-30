@@ -65,8 +65,8 @@ export const SelectBox = ({
       setFilteredOptions(options);
     } else {
       setFilteredOptions(
-        options.filter((item) =>
-          item.label.toLowerCase().includes(value.toLowerCase())
+        options?.filter((item) =>
+          item?.label?.toLowerCase().includes(value.toLowerCase())
         )
       );
     }
@@ -148,8 +148,6 @@ export const SelectBox = ({
                 </p>
               ) : (
                 displayedOptions?.map(({ value, label }) => {
-                  console.log(label, "label");
-
                   return (
                     <li
                       key={value}
