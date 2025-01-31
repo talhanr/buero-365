@@ -20,7 +20,6 @@ export interface DayViewProps {
 export const DayView = ({
   borderColour,
   containerClassName,
-  backrgoundColour,
   time,
   title,
   isMonthView,

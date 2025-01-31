@@ -1,8 +1,8 @@
-import { BaseModal } from "@/base-components/ui/modals/base-modal";
-import Image, { StaticImageData } from "next/image";
 import React from "react";
-import createdIcon from "@/assets/svgs/created_icon.svg";
 import { useTranslation } from "next-i18next";
+import Image, { StaticImageData } from "next/image";
+import createdIcon from "@/assets/svgs/created_icon.svg";
+import { BaseModal } from "@/base-components/ui/modals/base-modal";
 
 export interface SuccessCreationModalProps {
   onClose: () => void;
@@ -31,7 +31,7 @@ const CreationCreated = ({
           alt="delete_icon"
           className="mt-10 md:mt-[82px] w-[70px] h-[70px] md:w-fit md:h-fit"
         />
-        <p className="font-medium mt-5 text-base md:text-2xl md:mt-10 text-center">
+        <p className="font-medium mt-5 text-base lg:text-2xl md:mt-10 text-center max-w-[350px] lg:max-w-[500px]">
           {heading}
         </p>
 

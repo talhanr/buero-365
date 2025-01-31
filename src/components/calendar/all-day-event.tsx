@@ -17,7 +17,6 @@ export interface AllDayEventsProps {
 export const AllDayEvent = ({
   title,
   containerClassName,
-  backrgoundColour,
   dotClassName,
   dotColour,
   showEndTime,
@@ -62,7 +61,7 @@ export const AllDayEvent = ({
       className={`${containerClasses}`}
       style={{ backgroundColor: finalBackgroundColour }}
     >
-      <div className="flex items-center ">
+      <div className="flex items-center">
         <span
           className={dotDefaultClasses}
           style={{ backgroundColor: dotColour || "#ccc" }}

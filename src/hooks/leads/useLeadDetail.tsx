@@ -1,8 +1,9 @@
-import { updateModalType } from "@/api/slices/globalSlice/global";
-import { ModalConfigType, ModalType } from "@/enums/ui";
-import React, { useEffect, useState } from "react";
-import { useAppDispatch, useAppSelector } from "../useRedux";
 import { useRouter } from "next/router";
+import { staticEnums } from "@/utils/static";
+import React, { useEffect, useState } from "react";
+import { ModalConfigType, ModalType } from "@/enums/ui";
+import { useAppDispatch, useAppSelector } from "../useRedux";
+import { updateModalType } from "@/api/slices/globalSlice/global";
 import DeleteConfirmation_1 from "@/base-components/ui/modals1/DeleteConfirmation_1";
 import DeleteConfirmation_2 from "@/base-components/ui/modals1/DeleteConfirmation_2";
 import {
@@ -15,7 +16,6 @@ import {
 import { CustomerPromiseActionType } from "@/types/customer";
 import { readImage } from "@/api/slices/imageSlice/image";
 import { readContent } from "@/api/slices/content/contentSlice";
-import { staticEnums } from "@/utils/static";
 import CreationCreated from "@/base-components/ui/modals1/CreationCreated";
 import ImagesUploadOffer from "@/base-components/ui/modals1/ImageUploadOffer";
 import { ShareImages } from "@/base-components/ui/modals1/ShareImages";
@@ -319,7 +319,7 @@ export default function useLeadDetail() {
       <CreationCreated
         onClose={onClose}
         heading={translate("appointments.successs_modal.heading")}
-        subHeading={translate("appointments.successs_modal.sub_heading")}
+        subHeading=""
         route={onClose}
         imgSrc={reschudleIcon}
       />
