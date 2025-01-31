@@ -105,7 +105,7 @@ export const GoogleCustomSearch = ({
         );
     }
 
-    setQuery(task.title);
+    // setQuery(task.title);
     setIsFocused(false);
   };
 
@@ -247,10 +247,14 @@ export const GoogleCustomSearch = ({
                   className="min-h-[550px] max-h-[550px] overflow-y-auto overflow-x-hidden dashboard_scrollbar"
                 >
                   {sortedDates &&
-                    sortedDates?.map((date) => {
+                    sortedDates?.map((date, index) => {
                       return (
                         <div key={date}>
-                          <p className="bg-[#f3f3f3] p-3 text-sm font-semibold">
+                          <p
+                            className={`bg-[#f3f3f3] p-3 text-sm font-semibold mx-2 rounded-lg ${
+                              index === 0 && "mt-1"
+                            }`}
+                          >
                             {date}
                           </p>
 
