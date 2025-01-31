@@ -349,22 +349,7 @@ export const useCalendar = () => {
         route={onClose}
       />
     ),
-    // [ModalType.ADD_CONTRACT_TASK]: (
-    //   <AddContractTask
-    //     onClose={onClose}
-    //     isUpdate={false}
-    //     onSuccess={handleTaskSuccess}
-    //     onUpdateSuccess={handleTaskUpdateSuccess}
-    //   />
-    // ),
-    // [ModalType.UPDATE_ADD_CONTRACT_TASK]: (
-    //   <AddContractTask
-    //     onClose={onClose}
-    //     isUpdate={true}
-    //     onSuccess={handleTaskSuccess}
-    //     onUpdateSuccess={handleTaskUpdateSuccess}
-    //   />
-    // ),
+
     [ModalType.READ_CONTRACT_TASK_DETAIL]: (
       <ContractTaskDetail
         onClose={onClose}

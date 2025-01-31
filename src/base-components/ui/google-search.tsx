@@ -1,11 +1,11 @@
+import moment from "moment";
 import { Task } from "@/types/contract";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useOutsideClick } from "@/utils/hooks";
 import { combineClasses } from "@/utils/utility";
 import { CompanyLogoLoader } from "./loader/company-logo-loader";
 import { SearchIcon } from "@/assets/svgs/components/search-icon";
 import { SearchStateIcon } from "@/assets/svgs/components/search-state-icon";
-import moment from "moment";
 
 export interface GoogleCustomSearchProps {
   containerClassName?: string;
@@ -25,7 +25,6 @@ export const GoogleCustomSearch = ({
   containerClassName,
   placeholder,
   taskQuery,
-  onTaskQuery,
   onSearchQueryChange,
   onContractTaskDetail,
   loading,
@@ -35,16 +34,31 @@ export const GoogleCustomSearch = ({
   const [activeIndex, setActiveIndex] = useState(0);
 
   const ref = useOutsideClick<HTMLDivElement>(() => {
-    setQuery("");
+    // setQuery("");
     setIsFocused(false);
     setActiveIndex(0);
   });
+
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (onSearchQueryChange) {
       onSearchQueryChange(query);
     }
   }, [query, onSearchQueryChange]);
+
+  useEffect(() => {
+    const handleClearSearch = () => {
+      setQuery("");
+      setIsFocused(false);
+    };
+
+    window.addEventListener("clearSearchQuery", handleClearSearch);
+
+    return () => {
+      window.removeEventListener("clearSearchQuery", handleClearSearch);
+    };
+  }, []);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (!taskQuery || taskQuery.length === 0) return;
@@ -93,8 +107,6 @@ export const GoogleCustomSearch = ({
 
     setQuery(task.title);
     setIsFocused(false);
-    setActiveIndex(0);
-    onTaskQuery && onTaskQuery([]);
   };
 
   const dotDefaultClasses = combineClasses(
@@ -110,6 +122,13 @@ export const GoogleCustomSearch = ({
       }
 
       acc[taskDate]?.push(task);
+
+      acc[taskDate]?.sort(
+        (a, b) =>
+          moment(a?.date[0]?.startDate).valueOf() -
+          moment(b?.date[0]?.startDate).valueOf()
+      );
+
       return acc;
     }, {});
   };
@@ -118,8 +137,20 @@ export const GoogleCustomSearch = ({
   const sortedDates =
     groupedTasks &&
     Object?.keys(groupedTasks)?.sort(
-      (a, b) => new Date(b)?.getTime() - new Date(a)?.getTime()
+      (a, b) =>
+        moment(b, "MMMM D, YYYY").valueOf() -
+        moment(a, "MMMM D, YYYY").valueOf()
     );
+
+  const handleClearInput = (event: React.MouseEvent) => {
+    event.stopPropagation();
+    setQuery("");
+    setIsFocused(true);
+
+    setTimeout(() => {
+      inputRef.current?.focus();
+    }, 0);
+  };
 
   return (
     <div
@@ -132,6 +163,7 @@ export const GoogleCustomSearch = ({
           size={25}
         />
         <input
+          ref={inputRef}
           id="googleSearchInput"
           type="text"
           value={query}
@@ -139,12 +171,50 @@ export const GoogleCustomSearch = ({
           placeholder={placeholder ? placeholder : translate("common.search")}
           onKeyDown={handleKeyDown}
           onFocus={() => setIsFocused(true)}
-          onBlur={() => setTimeout(() => setIsFocused(false), 200)}
+          onBlur={(e) => {
+            setTimeout(() => {
+              if (!ref.current?.contains(e.relatedTarget)) {
+                setIsFocused(false);
+              }
+            }, 200);
+          }}
           className={`w-full pl-10 pr-4 py-[6px] text-lg rounded-t-[24px] rounded-b-[24px] shadow-lg outline-none
     focus:shadow-lg active:shadow-lg focus:rounded-b-none active:rounded-b-none ${
       query?.length > 0 && "rounded-b-none"
     }`}
         />
+
+        {query && (
+          <div
+            className={`absolute top-1/2 right-5 transform -translate-y-1/2 cursor-pointer`}
+            onClick={handleClearInput}
+            title={translate("pdf.clear")}
+          >
+            <svg
+              id="cancel-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                id="Ellipse_269"
+                data-name="Ellipse 269"
+                cx="12"
+                cy="12"
+                r="12"
+                fill="#F00"
+              />
+              <path
+                id="Path_19960"
+                data-name="Path 19960"
+                d="M128.622,128.622a1.177,1.177,0,0,1-1.65,0l-3.825-3.825-3.825,3.825a1.167,1.167,0,0,1-1.65-1.65l3.825-3.825-3.825-3.825a1.167,1.167,0,0,1,1.65-1.65l3.825,3.825,3.825-3.825a1.167,1.167,0,0,1,1.65,1.65l-3.825,3.825,3.825,3.825A1.177,1.177,0,0,1,128.622,128.622Z"
+                transform="translate(-111.146 -111.146)"
+                fill="#FFF"
+              />
+            </svg>
+          </div>
+        )}
 
         {isFocused && loading ? (
           <div className="absolute w-full h-[400px] flex items-center justify-center flex-col bg-white rounded-b-lg z-10 shadow-lg">
@@ -184,7 +254,7 @@ export const GoogleCustomSearch = ({
                             {date}
                           </p>
 
-                          {groupedTasks[date]?.map((item, index) => {
+                          {groupedTasks[date]?.map((item) => {
                             const startMoment = moment(
                               item?.date[0]?.startDate
                             );
@@ -208,7 +278,7 @@ export const GoogleCustomSearch = ({
 
                                 <div className="w-full">
                                   <p
-                                    className={`-mt-1 text-[#393939] font-semibold text-[10px] xMini:text-sm truncate whitespace-nowrap overflow-hidden text-ellipsis w-[450px]`}
+                                    className={`-mt-1 text-[#393939] font-semibold text-[10px] xMini:text-sm whitespace-nowrap overflow-hidden text-ellipsis w-[450px]`}
                                   >
                                     {item?.title}
                                   </p>
