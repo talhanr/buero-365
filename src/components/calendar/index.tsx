@@ -15,7 +15,6 @@ import { extendMoment } from "moment-range";
 import { AllDayEvent } from "./all-day-event";
 import { useCalendar } from "@/hooks/calendar/useCalendar";
 import { DayHeaderContent } from "./day-header-content";
-import { CalendarFilters } from "./calendar-filters";
 import { useIsSmallScreen, useIsSmallWeekScreen } from "@/utils/functions";
 import {
   calendarDayDateFormat,
@@ -25,6 +24,7 @@ import {
 import { useAppSelector } from "@/hooks/useRedux";
 import { Task } from "@/types/contract";
 import { AddContractTask } from "@/base-components/ui/modals1/AddTask";
+import { GoogleCustomSearch } from "@/base-components/ui/google-search";
 
 const Moment = extendMoment(moment as any);
 type ViewType = "timeGridDay" | "timeGridWeek" | "dayGridMonth" | "dayGridWeek";
@@ -79,9 +79,6 @@ export const Calendar = () => {
     renderModal,
     tabs,
     router,
-    filter,
-    setFilter,
-    handleFilterChange,
     handleMoreTasks,
     handleTaskUpdateSuccess,
     handleTaskSuccess,
@@ -92,10 +89,12 @@ export const Calendar = () => {
     setIsModal,
     isContractId,
     handleClickedOutSide,
+    taskQuery,
+    setSearchQuery,
+    isLoading,
   } = useCalendar();
 
   const events = prepareEvents(rawEvents);
-
   const isEditTask = router.query.isUpdateTask;
 
   useEffect(() => {
@@ -134,14 +133,15 @@ export const Calendar = () => {
         router.locale as string
       );
     }
+
     setCurrentDate(formattedDate);
 
     const currentDate = calendarDayDateFormat(
       date.toString(),
       router.locale as string
     );
-    formattedDate = currentDate;
 
+    formattedDate = currentDate;
     setMoreModalDate(formattedDate);
   };
 
@@ -266,18 +266,25 @@ export const Calendar = () => {
           {translate("calendar.main_heading")}
         </h1>
 
-        <div className="flex items-center gap-x-4 xMini:mt-6">
-          <div className="hidden xMini:block">
-            <CalendarFilters
+        <div className="hidden md:block md:mt-6">
+          {/* <CalendarFilters
               filter={filter}
               setFilter={setFilter}
               handleFilterChange={handleFilterChange}
-            />
-          </div>
+            /> */}
 
+          <GoogleCustomSearch
+            loading={isLoading}
+            taskQuery={taskQuery}
+            onSearchQueryChange={setSearchQuery}
+            onContractTaskDetail={handleContractTaskDetail}
+          />
+        </div>
+
+        <div className="flex items-center gap-x-4 xMini:mt-6">
           <Button
             onClick={handleAddContractTask}
-            className="!h-fit py-2 px-4 xMini:px-[34px] flex items-center text-sm font-semibold bg-primary text-white rounded-md whitespace-nowrap"
+            className="!h-[42px] py-2 px-4 mlg:px-[34px] flex items-center text-sm font-semibold bg-primary text-white rounded-md whitespace-nowrap"
             text={translate("calendar.add_task")}
             id="add task"
             inputType="button"
@@ -285,11 +292,12 @@ export const Calendar = () => {
           />
         </div>
       </div>
-      <div className="block my-4 w-full xMini:hidden">
-        <CalendarFilters
-          filter={filter}
-          setFilter={setFilter}
-          handleFilterChange={handleFilterChange}
+      <div className="block my-4 w-full md:hidden">
+        <GoogleCustomSearch
+          loading={isLoading}
+          taskQuery={taskQuery}
+          onSearchQueryChange={setSearchQuery}
+          onContractTaskDetail={handleContractTaskDetail}
         />
       </div>
 

@@ -1,8 +1,8 @@
 import { InputFieldProps } from "@/types/global";
-import { combineClasses, getCurrentUtcDate } from "@/utils/utility";
+import { combineClasses } from "@/utils/utility";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
-import React, { forwardRef, useState } from "react";
+import React, { forwardRef } from "react";
 
 const InputField = forwardRef(
   (
@@ -58,8 +58,6 @@ const InputField = forwardRef(
       if (query?.text) {
         delete query.text;
       }
-
-      // router.query.today = getCurrentUtcDate();
 
       router.push({
         pathname,

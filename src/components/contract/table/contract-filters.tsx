@@ -97,34 +97,64 @@ export default function ContractFilters({
 
   const handleInputChange = (value: string) => {
     setInputValue(value);
-  };
 
-  const onEnterPress = () => {
-    let inputValue = inputRef?.current?.value;
+    const updatedQuery: Record<string, any> = { ...router.query, page: 1 };
+
+    if (value) {
+      updatedQuery.text = value;
+    } else {
+      delete updatedQuery.text;
+      delete updatedQuery.page;
+    }
 
     router.push(
       {
         pathname: router.pathname,
-        query: {
-          ...router.query,
-          page: 1,
-          text: inputValue,
-        },
+        query: updatedQuery,
       },
       undefined,
-      { shallow: false }
+      { shallow: true }
     );
 
-    if (inputValue === "") {
-      inputValue = FiltersDefaultValues.None;
-    }
+    const updatedFilter: FilterType = {
+      ...filter,
+      text: value || FiltersDefaultValues.None,
+    };
 
-    setFilter((prev: FilterType) => {
-      const updatedValue = { ...prev, ["text"]: inputValue };
-      handleFilterChange(updatedValue);
-      return updatedValue;
-    });
+    setFilter(updatedFilter);
+    handleFilterChange(updatedFilter);
   };
+
+  // const handleInputChange = (value: string) => {
+  //   setInputValue(value);
+  // };
+
+  // const onEnterPress = () => {
+  //   let inputValue = inputRef?.current?.value;
+
+  //   router.push(
+  //     {
+  //       pathname: router.pathname,
+  //       query: {
+  //         ...router.query,
+  //         page: 1,
+  //         text: inputValue,
+  //       },
+  //     },
+  //     undefined,
+  //     { shallow: false }
+  //   );
+
+  //   if (inputValue === "") {
+  //     inputValue = FiltersDefaultValues.None;
+  //   }
+
+  //   setFilter((prev: FilterType) => {
+  //     const updatedValue = { ...prev, ["text"]: inputValue };
+  //     handleFilterChange(updatedValue);
+  //     return updatedValue;
+  //   });
+  // };
 
   const hanldeSortChange = (value?: string) => {
     const updatedQuery = { ...router.query };
@@ -281,7 +311,7 @@ export default function ContractFilters({
             ref={inputRef}
             value={inputValue}
             iconDisplay={true}
-            onEnterPress={onEnterPress}
+            // onEnterPress={onEnterPress}
             textClassName="w-[177px]"
           />
           <SelectField

@@ -1,6 +1,9 @@
 import moment from "moment";
+import { Button } from "../button/button";
+import { useTranslation } from "next-i18next";
 import { useAppSelector } from "@/hooks/useRedux";
 import React, { useEffect, useState } from "react";
+import { TaskWithSelectedDates } from "@/types/contract";
 import { BaseModal } from "@/base-components/ui/modals/base-modal";
 import {
   calendarTaskformatDate,
@@ -11,9 +14,6 @@ import {
 import { CalendarAlertIcon } from "@/assets/svgs/components/calendar-alert-icon";
 import { CalendarNoteIcon } from "@/assets/svgs/components/calendar-note-icon";
 import { CalendarDeleteIcon } from "@/assets/svgs/components/calendar-delete-icon";
-import { useTranslation } from "next-i18next";
-import { Button } from "../button/button";
-import { TaskWithSelectedDates } from "@/types/contract";
 import { LocationIcon } from "@/assets/svgs/components/location-icon";
 import { AddImageIcon } from "@/assets/svgs/components/add-image-icon";
 import { CompanyLogoLoader } from "../loader/company-logo-loader";
@@ -91,12 +91,6 @@ export const ContractTaskDetail = ({
             overflowX: "hidden",
           }}
         >
-          {/* <Image
-            src={crossIcon}
-            alt="crossIcon"
-            className="absolute right-5 top-5 cursor-pointer"
-            onClick={onClose}
-          /> */}
           <div className="flex items-start gap-x-[8px]">
             <span
               className={`w-3 h-3 rounded-full`}
@@ -259,13 +253,14 @@ export const ContractTaskDetail = ({
 
           <div className="pt-[17px] pb-[5px] flex items-center justify-between">
             <div
-              onClick={() =>
+              onClick={() => {
                 onEditTask(
                   taskDetail?.id,
                   taskDetail?.selectedStartDate,
                   taskDetail?.selectedEndDate
-                )
-              }
+                );
+                window.dispatchEvent(new Event("clearSearchQuery"));
+              }}
               className="py-[6px] px-4 rounded-md cursor-pointer bg-primary hover:bg-buttonHover"
             >
               <span className="text-sm font-normal text-white">

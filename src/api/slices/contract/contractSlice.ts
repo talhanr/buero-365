@@ -277,11 +277,16 @@ export const updateContractTask: AsyncThunk<boolean, object, object> | any =
 
 export const readContractTasks: AsyncThunk<boolean, object, object> | any =
   createAsyncThunk("contract-task/read", async (args, thunkApi) => {
-    const { params } = args as any;
+    const { params, shouldUpdate = true } = args as any;
 
     try {
       const res = await apiServices.readContractTask(params);
-      return res.data;
+      const data = {
+        ...res.data,
+        shouldUpdate,
+      };
+
+      return data;
     } catch (e: any) {
       thunkApi.dispatch(setErrorMessage(e?.data?.message));
       return false;
@@ -486,6 +491,10 @@ const ContractSlice = createSlice({
       state.isLoading = true;
     });
     builder.addCase(readContractTasks.fulfilled, (state, action) => {
+      if (!action.payload.shouldUpdate) {
+        state.isLoading = false;
+        return;
+      }
       const tasks = action?.payload?.data?.Task || [];
       const lastPage = action?.payload?.data?.lastPage || 1;
       const totalCount = action?.payload?.data?.totalCount || 0;

@@ -1171,7 +1171,7 @@
       "Cancelled": "Cancelled"
     },
     "successs_modal": {
-      "heading": "Appointment create successfully",
+      "heading": "Your appointment has been created, and an email notification has been sent to the customer.",
       "sub_heading": "Thanks for creating Appointments we are happy to have you."
     },
     "appointments_field_label": {
@@ -1283,6 +1283,9 @@
       "task_updated_successfully": "Task updated successfully",
       "task_deleted_successfully": "Task deleted successfully"
     },
+    "no_matched_data": "No data found",
+    "noQueryMsg": "Try searching for titles and descriptions.",
+    "noQueryDataMsg": "Please try again with different keywords.",
     "scroll_down": "Scroll down for more",
     "start_time": "Select start time",
     "end_time": "Select end time",

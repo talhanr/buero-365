@@ -1164,7 +1164,7 @@
       "Cancelled": "Abgebrochen"
     },
     "successs_modal": {
-      "heading": "Besichtigung erfolgreich erstellt",
+      "heading": "Ihr Termin wurde erstellt und eine E-Mail-Benachrichtigung an den Kunden gesendet.",
       "sub_heading": "Vielen Dank für die Vereinbarung von Terminen. Wir freuen uns, Sie bei uns zu haben"
     },
     "appointments_field_label": {
@@ -1277,6 +1277,9 @@
       "task_updated_successfully": "Aufgabe erfolgreich aktualisiert",
       "task_deleted_successfully": "Aufgabe erfolgreich gelöscht"
     },
+    "no_matched_data": "Keine Daten gefunden",
+    "noQueryMsg": "Suchen Sie nach Titeln und Beschreibungen.",
+    "noQueryDataMsg": "Bitte versuchen Sie es noch einmal mit anderen Stichworten.",
     "scroll_down": "Scrollen Sie nach unten, um mehr zu erfahren",
     "start_time": "Wählen Sie die Startzeit",
     "end_time": "Wählen Sie die Endzeit",

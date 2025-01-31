@@ -50,7 +50,7 @@ export const CalendarFilters = ({
       value={inputValue}
       iconDisplay={true}
       onEnterPress={onEnterPress}
-      textClassName="w-full rounded-full xMini:rounded-lg"
+      textClassName="w-full rounded-full md:rounded-lg"
       containerClassName="w-full"
       inputDivClassName="w-full"
     />
