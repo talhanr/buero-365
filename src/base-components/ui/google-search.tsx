@@ -115,6 +115,9 @@ export const GoogleCustomSearch = ({
 
   const groupTasksByDate = (tasks: Task[]) => {
     return tasks?.reduce((acc: Record<string, Task[]>, task) => {
+      // if task has no start date, skip
+      if (!task?.date?.length || !task.date[0]?.startDate) return acc;
+
       const taskDate = moment(task?.date[0]?.startDate)?.format("MMMM D, YYYY");
 
       if (!acc[taskDate]) {
@@ -258,10 +261,11 @@ export const GoogleCustomSearch = ({
                             {date}
                           </p>
 
-                          {groupedTasks[date]?.map((item) => {
+                          {groupedTasks[date]?.map((item, index) => {
                             const startMoment = moment(
                               item?.date[0]?.startDate
                             );
+
                             const formattedStartTime =
                               startMoment.format("HH:mm");
 
