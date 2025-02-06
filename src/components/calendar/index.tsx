@@ -259,6 +259,13 @@ export const Calendar = () => {
     return { clickedStartDate, clickedEndDate };
   };
 
+  const getEventClassNames = (eventInfo: any) => {
+    const eventMonth = moment(eventInfo.event.start).month();
+    const currentMonth = moment().month();
+
+    return eventMonth === currentMonth ? "" : "dimmed-event";
+  };
+
   return (
     <div className="mb-5">
       <div className="flex item-center justify-between xMini:mb-[28px]">
@@ -370,6 +377,7 @@ export const Calendar = () => {
         events={events}
         slotEventOverlap={false}
         headerToolbar={false}
+        eventClassNames={getEventClassNames}
         dayHeaderContent={(arg) =>
           DayHeaderContent(arg, isSmallScreen, isSmallWeekScreen)
         }

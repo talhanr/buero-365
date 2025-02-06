@@ -9,7 +9,6 @@ import { AppointmentTableFunctions } from "./table/appointment-table-functions";
 import { AppointmentTableHeadings } from "./table/apppointment-table-headings";
 import { AppointmentTableRecordCard } from "./mobile/table-record-card";
 import NoDataEmptyState from "@/base-components/loadingEffect/no-data-empty-state";
-import CustomLoader from "@/base-components/ui/loader/customer-loader";
 
 export default function AgentAppointments() {
   const {
@@ -46,26 +45,22 @@ export default function AgentAppointments() {
     loading
   );
 
-  if (loading) {
-    return <CustomLoader />;
-  }
+  // if (loading) {
+  //   return <CustomLoader />;
+  // }
 
   return (
     <>
-      {/* {loading ? (
-        <CustomLoader />
-      ) : (
-        <> */}
       <AppointmentTableFunctions
+        isAgent={true}
         filter={filter}
         setFilter={setFilter}
-        handleFilterChange={handleFilterChange}
-        isAgent={true}
         onDateChange={handleCurrentDateChange}
+        handleFilterChange={handleFilterChange}
       />
 
       <div className="block xMini:hidden">
-        {currentPageRows && currentPageRows.length > 0 ? (
+        {currentPageRows && currentPageRows?.length > 0 ? (
           <AppointmentTableRecordCard dataToAdd={currentPageRows} />
         ) : (
           <div className="xMini:bg-white mt-6 xMini:flex items-center justify-center">
@@ -88,7 +83,7 @@ export default function AgentAppointments() {
         </TableCardLayout>
       </div>
 
-      {currentPageRows && (
+      {currentPageRows?.length > 0 && (
         <Pagination
           totalItems={totalItems}
           itemsPerPage={itemsPerPage}
@@ -96,8 +91,6 @@ export default function AgentAppointments() {
           currentPage={currentPage}
         />
       )}
-      {/* </>
-      )} */}
 
       {renderModal()}
     </>

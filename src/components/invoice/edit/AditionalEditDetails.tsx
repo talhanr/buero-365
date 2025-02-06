@@ -13,17 +13,8 @@ const AditionalEditDetails = ({
   handleBack: (currentComponent: EditComponentsType) => void;
 }) => {
   const router = useRouter();
-  const defaultClassName = "";
-  const {
-    fields,
-    control,
-    onSubmit,
-    handleSubmit,
-    errors,
-    error,
-    translate,
-    invoiceDetails,
-  } = useInoviceEditAdditionalDetails({ handleNext, handleBack });
+  const { fields, onSubmit, handleSubmit, errors, translate, invoiceDetails } =
+    useInoviceEditAdditionalDetails({ handleNext, handleBack });
 
   return (
     <FormCard containerClassName="pb-6">
@@ -45,7 +36,6 @@ const AditionalEditDetails = ({
           handleSubmit={handleSubmit}
           onSubmit={onSubmit}
           errors={errors}
-          className={`${defaultClassName}`}
         />
       </div>
     </FormCard>
