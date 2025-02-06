@@ -9,6 +9,7 @@ import { LeadsTableHeadings } from "@/components/leads/table/leads-table-heading
 import { LeadsTableRows } from "@/components/leads/table/leads-table-rows";
 import { LeadTableRecordCard } from "./mobile/leads-table-records";
 import CustomLoader from "@/base-components/ui/loader/customer-loader";
+import NoDataEmptyState from "@/base-components/loadingEffect/no-data-empty-state";
 
 export default function AgentLeads() {
   const {
@@ -57,11 +58,20 @@ export default function AgentLeads() {
 
       {isLoading && <CustomLoader />}
 
-      {!isLoading && (
+      {!isLoading && currentPageRows && currentPageRows?.length > 0 ? (
         <div className="block xMini:hidden">
           <LeadTableRecordCard isAgent={true} dataToAdd={currentPageRows} />
         </div>
+      ) : (
+        <div className="xMini:hidden">
+          <NoDataEmptyState
+            imgClassName="w-14 h-14"
+            textClassName="text-lg"
+            className="py-5 px-3 w-full"
+          />
+        </div>
       )}
+
       {!isLoading && (
         <div className="hidden xMini:block">
           <TableCardLayout>
@@ -72,7 +82,8 @@ export default function AgentLeads() {
           </TableCardLayout>
         </div>
       )}
-      {!isLoading && (
+
+      {!isLoading && currentPageRows?.length > 0 && (
         <Pagination
           totalItems={totalItems}
           itemsPerPage={itemsPerPage}

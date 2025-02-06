@@ -31,40 +31,85 @@ export default function AppointmentsTabletFilters({
     setInputValue(textValue || "");
   }, [router.query.text, router.query.today, router?.query?.sort]);
 
+  const checkbox: CheckBoxType[] = [
+    {
+      label: translate("sidebar.customer.appointments.pending"),
+      type: `${staticEnums.AppointmentStatus.Pending}`,
+    },
+    {
+      label: translate("sidebar.customer.appointments.completed"),
+      type: `${staticEnums.AppointmentStatus.Completed}`,
+    },
+    {
+      label: translate("sidebar.customer.appointments.cancelled"),
+      type: `${staticEnums.AppointmentStatus.Cancelled}`,
+    },
+  ];
+
+  // const handleInputChange = (value: string) => {
+  //   setInputValue(value);
+  // };
+
+  // const onEnterPress = () => {
+  //   let inputValue = inputRef?.current?.value;
+  //   if (router?.query?.today) {
+  //     delete router?.query?.today;
+  //   }
+  //   if (router?.query?.sort) {
+  //     delete router?.query?.sort;
+  //   }
+  //   router.push(
+  //     {
+  //       pathname: router.pathname,
+  //       query: {
+  //         ...router.query,
+  //         page: 1,
+  //         text: inputValue,
+  //       },
+  //     },
+  //     undefined,
+  //     { shallow: false }
+  //   );
+
+  //   if (inputValue === "") {
+  //     inputValue = FiltersDefaultValues.None;
+  //   }
+
+  //   setFilter((prev: FilterType) => {
+  //     const updatedValue = { ...prev, ["text"]: inputValue };
+  //     handleFilterChange(updatedValue);
+  //     return updatedValue;
+  //   });
+  // };
+
   const handleInputChange = (value: string) => {
     setInputValue(value);
-  };
 
-  const onEnterPress = () => {
-    let inputValue = inputRef?.current?.value;
-    if (router?.query?.today) {
-      delete router?.query?.today;
+    const updatedQuery: Record<string, any> = { ...router.query, page: 1 };
+
+    if (value) {
+      updatedQuery.text = value;
+    } else {
+      delete updatedQuery.text;
+      delete updatedQuery.page;
     }
-    if (router?.query?.sort) {
-      delete router?.query?.sort;
-    }
+
     router.push(
       {
         pathname: router.pathname,
-        query: {
-          ...router.query,
-          page: 1,
-          text: inputValue,
-        },
+        query: updatedQuery,
       },
       undefined,
-      { shallow: false }
+      { shallow: true }
     );
 
-    if (inputValue === "") {
-      inputValue = FiltersDefaultValues.None;
-    }
+    const updatedFilter: FilterType = {
+      ...filter,
+      text: value || FiltersDefaultValues.None,
+    };
 
-    setFilter((prev: FilterType) => {
-      const updatedValue = { ...prev, ["text"]: inputValue };
-      handleFilterChange(updatedValue);
-      return updatedValue;
-    });
+    setFilter(updatedFilter);
+    handleFilterChange(updatedFilter);
   };
 
   const hanldeSortChange = (value?: string) => {
@@ -97,21 +142,6 @@ export default function AppointmentsTabletFilters({
       return updatedFilter;
     });
   };
-
-  const checkbox: CheckBoxType[] = [
-    {
-      label: translate("sidebar.customer.appointments.pending"),
-      type: `${staticEnums.AppointmentStatus.Pending}`,
-    },
-    {
-      label: translate("sidebar.customer.appointments.completed"),
-      type: `${staticEnums.AppointmentStatus.Completed}`,
-    },
-    {
-      label: translate("sidebar.customer.appointments.cancelled"),
-      type: `${staticEnums.AppointmentStatus.Cancelled}`,
-    },
-  ];
 
   const handleStatusChange = (value: string, isChecked: boolean) => {
     setFilter((prev: FilterType) => {
@@ -158,7 +188,7 @@ export default function AppointmentsTabletFilters({
       }
 
       const status =
-        updatedStatus.length > 0 ? updatedStatus : FiltersDefaultValues.None;
+        updatedStatus?.length > 0 ? updatedStatus : FiltersDefaultValues.None;
       const updatedFilter = { ...prev, status: status };
 
       handleFilterChange(updatedFilter);
@@ -240,7 +270,7 @@ export default function AppointmentsTabletFilters({
           ref={inputRef}
           value={inputValue}
           iconDisplay={true}
-          onEnterPress={onEnterPress}
+          // onEnterPress={onEnterPress}
           textClassName="w-[177px]"
         />
         <SelectField

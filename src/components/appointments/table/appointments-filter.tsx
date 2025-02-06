@@ -2,12 +2,7 @@ import LeadsFilters from "@/base-components/filter/leads-filter";
 import CheckField from "@/base-components/filter/fields/check-field";
 import InputField from "@/base-components/filter/fields/input-field";
 import SelectField from "@/base-components/filter/fields/select-field";
-import {
-  AppointmentTableFunction,
-  CheckBoxType,
-  FilterType,
-  FiltersComponentProps,
-} from "@/types";
+import { AppointmentTableFunction, CheckBoxType, FilterType } from "@/types";
 import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
 import React, { useEffect, useRef, useState } from "react";
