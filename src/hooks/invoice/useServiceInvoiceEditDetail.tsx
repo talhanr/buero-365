@@ -58,8 +58,8 @@ export const useServiceInvoiceEditDetail = ({
     ) || [ServiceType.EXISTING_SERVICE]
   );
 
-  const { service, serviceDetails } = useAppSelector((state) => state.service);
   const { tax } = useAppSelector((state) => state.settings);
+  const { service, serviceDetails } = useAppSelector((state) => state.service);
 
   useEffect(() => {
     dispatch(readService({ params: { filter: {}, paginate: 0 } }));
@@ -81,7 +81,6 @@ export const useServiceInvoiceEditDetail = ({
     reset,
     watch,
     getValues,
-    trigger,
   } = useForm<FieldValues>({
     resolver: yupResolver<FieldValues>(schema),
   });
@@ -95,7 +94,7 @@ export const useServiceInvoiceEditDetail = ({
 
   const onServiceSelect = (id: string, index: number) => {
     if (!id) return;
-    const selectedService: Service[] = service.filter(
+    const selectedService: Service[] = service?.filter(
       (item) => item.serviceName === id
     );
 
@@ -227,7 +226,7 @@ export const useServiceInvoiceEditDetail = ({
   }, [discountAmount, discountType, taxType, isTax, isDiscount, taxPercentage]);
 
   useMemo(() => {
-    if (invoiceDetails.id) {
+    if (invoiceDetails?.id) {
       reset({
         serviceDetail: invoiceDetails?.serviceDetail?.serviceDetail || [
           {
@@ -284,7 +283,6 @@ export const useServiceInvoiceEditDetail = ({
     );
     setServiceType(updatedService);
 
-    const fieldNamePrefix = "serviceDetail";
     if (
       newServiceType === ServiceType.NEW_SERVICE &&
       invoiceDetails?.serviceDetail?.serviceDetail[index]?.serviceType ==
