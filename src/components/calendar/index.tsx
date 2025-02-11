@@ -446,6 +446,7 @@ export const Calendar = () => {
 
           handleContractTaskDetail(taskID, clickedStartDate, clickedEndDate);
         }}
+        fixedWeekCount={false}
         editable={false}
         selectable={true}
         dayMaxEvents={getDayMaxEvents()}
