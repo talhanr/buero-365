@@ -35,9 +35,9 @@ const TableRow = ({
 
   return (
     <div
-      className={`overflow-y-visible ${
-        currentPageRows && currentPageRows?.length <= 4 ? "h-[550px]" : ""
-      }`}
+      // className={`overflow-y-visible ${
+      //   currentPageRows && currentPageRows?.length <= 4 ? "h-[550px]" : ""
+      // }`}
     >
       {currentPageRows?.map((item, index) => {
         return (

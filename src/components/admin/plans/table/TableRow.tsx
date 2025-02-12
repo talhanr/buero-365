@@ -44,16 +44,17 @@ const TableRow = ({ currentPageRows }: AdminPlansProps) => {
               </div>
             </div>
 
-            <div className="gap-x-2 grid grid-cols-[minmax(50px,_50px)_minmax(50px,_50px)]">
-              <div className="flex justify-center items-center">
-                <div className="border border-[#ED2F2F] rounded-lg w-[34px] h-[34px] flex items-center justify-center cursor-pointer">
-                  <Image
-                    src={deleteIcon}
-                    alt="delete record"
-                    width={16}
-                    height={16}
-                  />
-                </div>
+            <div className="gap-x-2 grid grid-cols-[minmax(50px,_50px)_minmax(50px,_50px)] items-center">
+              <div
+                title={translate("admin.plans_management.delete")}
+                className="border border-[#ED2F2F] rounded-lg w-[34px] h-[34px] flex items-center justify-center cursor-pointer"
+              >
+                <Image
+                  src={deleteIcon}
+                  alt="delete record"
+                  width={16}
+                  height={16}
+                />
               </div>
               {/* <div
                 className="flex justify-center items-center"
