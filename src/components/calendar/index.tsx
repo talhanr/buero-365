@@ -260,10 +260,16 @@ export const Calendar = () => {
   };
 
   const getEventClassNames = (eventInfo: any) => {
-    const eventMonth = moment(eventInfo.event.start).month();
-    const currentMonth = moment().month();
+    const eventStart = moment(eventInfo.event.start);
+    const eventMonth = eventStart.month();
+    const eventYear = eventStart.year();
 
-    return eventMonth === currentMonth ? "" : "dimmed-event";
+    const calendarMonth = moment(eventInfo.view.currentStart).month();
+    const calendarYear = moment(eventInfo.view.currentStart).year();
+
+    return eventMonth !== calendarMonth || eventYear !== calendarYear
+      ? "dimmed-event"
+      : "";
   };
 
   return (
