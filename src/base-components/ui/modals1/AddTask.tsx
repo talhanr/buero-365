@@ -31,7 +31,7 @@ export const AddContractTask = ({
   });
 
   const rightValue =
-    locale === "en" ? "xMini:right-[170px]" : "xMini:right-[280px]";
+    locale === "en" ? "xMini:right-[225px]" : "xMini:right-[230px]";
 
   const [isWideScreen, setIsWideScreen] = useState(window.innerWidth > 730);
 

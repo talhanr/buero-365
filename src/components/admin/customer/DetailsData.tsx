@@ -1,5 +1,5 @@
-import Image from "next/image";
 import React from "react";
+import Image from "next/image";
 import { CustomersAdmin } from "@/types/admin/customer";
 import { DropDown } from "@/base-components/ui/dropDown/drop-down";
 import { germanDateFormat } from "@/utils/utility";
@@ -51,7 +51,7 @@ const DetailsData = ({
 
   return (
     <>
-      <div className="flex flex-col lg:flex-row gap-4 justify-between lg:items-center pb-5">
+      <div className="flex flex-col xMini:flex-row gap-4 justify-between xMini:items-center pb-5">
         <div className="flex items-center">
           <div onClick={handleBack} className="cursor-pointer">
             <svg
@@ -150,7 +150,8 @@ const DetailsData = ({
                 )}`}
           </button>
           <span
-            className="border-primary border w-10 h-10 rounded-lg flex items-center justify-center"
+            title={translate("admin.plans_management.delete")}
+            className="border-primary border w-10 h-10 rounded-lg flex items-center justify-center cursor-pointer"
             onClick={() =>
               onDeleteCompany(
                 customerDetail?.id,
@@ -161,7 +162,6 @@ const DetailsData = ({
             <Image
               src={deleteIcon}
               alt="deleteIcon"
-              className="cursor-pointer"
               onClick={() => {}}
               width={16}
               height={20}
@@ -173,7 +173,7 @@ const DetailsData = ({
       <div className="border-t border-t-[#000] border-opacity-10 pt-5">
         <div className="grid gap-x-5 grid-cols-2 xLarge:grid-cols-[minmax(150px,_100%)_minmax(150px,_100%)_minmax(250px,_100%)_minmax(150px,_100%)_minmax(250px,_100%)] gap-y-2">
           <div className="flex items-center gap-x-3">
-            <span className="text-[#4D4D4D] ">
+            <span className="text-[#4D4D4D]">
               {translate("admin.customers_details.card_content.customer_id")}:
             </span>
 
@@ -182,7 +182,7 @@ const DetailsData = ({
             </span>
           </div>
           <div className="flex items-center gap-x-3">
-            <span className="text-[#4D4D4D] ">
+            <span className="text-[#4D4D4D]">
               {translate("admin.customers_details.card_content.role")}:
             </span>
 
@@ -236,7 +236,7 @@ const DetailsData = ({
                 `customer_status.${customerDetail.status}`
               )}
               onItemSelected={onStatusChange}
-              dropDownClassName={`w-fit border ${
+              dropDownClassName={`w-[100px] border ${
                 customerDetail?.status === "Block"
                   ? "border-[#F00]"
                   : "border-primary"
@@ -251,7 +251,7 @@ const DetailsData = ({
                   ? "text-[#F00]"
                   : "text-primary"
               }`}
-              dropDownItemsContainerClassName={`border w-fit ${
+              dropDownItemsContainerClassName={`border min-w-[100px] ${
                 customerDetail?.status === "Block"
                   ? "border-[#F00]"
                   : "border-primary"
@@ -275,7 +275,7 @@ const DetailsData = ({
             </span>
           </div>
           <div className="flex items-center gap-x-3">
-            <span className="text-[#4D4D4D] flex items-center">
+            <span className="text-[#4D4D4D] flex items-center min-w-[180px]">
               {translate("admin.customers_details.card_content.appointment")}:
             </span>
             <ToggleButton

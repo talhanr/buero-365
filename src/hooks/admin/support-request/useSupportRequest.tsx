@@ -3,9 +3,9 @@ import {
   readContactSupport,
   updateContactSupport,
 } from "@/api/slices/contactSupport/contactSupportSlice";
+import { FilterType } from "@/types";
 import { FiltersDefaultValues } from "@/enums/static";
 import { useAppDispatch, useAppSelector } from "@/hooks/useRedux";
-import { FilterType } from "@/types";
 import { DEFAULT_CONTACT_SUPPORT, staticEnums } from "@/utils/static";
 import { useEffect, useState } from "react";
 import { updateModalType } from "@/api/slices/globalSlice/global";
@@ -14,13 +14,9 @@ import CreationCreated from "@/base-components/ui/modals1/CreationCreated";
 import { ModalConfigType, ModalType } from "@/enums/ui";
 
 export default function useSupportRequest() {
-  const {
-    contactSupport,
-    contactSupportDetails,
-    lastPage,
-    totalCount,
-    loading,
-  } = useAppSelector((state) => state.contactSupport);
+  const { contactSupport, totalCount, loading } = useAppSelector(
+    (state) => state.contactSupport
+  );
 
   const [filter, setFilter] = useState<FilterType>({
     sort: FiltersDefaultValues.None,
@@ -29,12 +25,54 @@ export default function useSupportRequest() {
 
   const { query } = useRouter();
   const page = query?.page as unknown as number;
-  const [currentPage, setCurrentPage] = useState<number>(page || 1);
   const [currentPageRows, setCurrentPageRows] =
     useState<ContactSupport[]>(contactSupport);
+  const [currentPage, setCurrentPage] = useState<number>(page || 1);
 
   const dispatch = useAppDispatch();
   const { modal } = useAppSelector((state) => state.global);
+
+  useEffect(() => {
+    const parsedPage = parseInt(query.page as string, 10);
+    let resetPage = null;
+    if (!isNaN(parsedPage)) {
+      setCurrentPage(parsedPage);
+    } else {
+      resetPage = 1;
+      setCurrentPage(1);
+    }
+
+    const queryText = query?.text as string;
+    const querySort = query?.sort as string;
+
+    let updatedFilter: {
+      text?: string;
+      sort?: string;
+    } = {
+      text: queryText,
+    };
+
+    if (queryText || querySort) {
+      updatedFilter.text = queryText;
+      updatedFilter.sort = querySort;
+    }
+
+    setFilter(updatedFilter);
+    dispatch(readContactSupport(DEFAULT_CONTACT_SUPPORT));
+    dispatch(
+      readContactSupport({
+        params: {
+          filter: updatedFilter,
+          page: (Number(parsedPage) || resetPage) ?? currentPage,
+          size: 15,
+        },
+      })
+    ).then((res: any) => {
+      if (res?.payload) {
+        setCurrentPageRows(res?.payload?.ContactSupport);
+      }
+    });
+  }, [query]);
 
   const totalItems = totalCount;
   const itemsPerPage = 15;
@@ -53,21 +91,6 @@ export default function useSupportRequest() {
 
   const onClose = () => {
     dispatch(updateModalType({ type: ModalType.NONE }));
-  };
-
-  const MODAL_CONFIG: ModalConfigType = {
-    [ModalType.CREATION]: (
-      <CreationCreated
-        heading={translate("common.modals.offer_created")}
-        subHeading={translate("common.modals.record_update_des")}
-        onClose={onClose}
-        route={onClose}
-      />
-    ),
-  };
-
-  const renderModal = () => {
-    return MODAL_CONFIG[modal.type] || null;
   };
 
   const handleStatusChange = async (
@@ -103,47 +126,20 @@ export default function useSupportRequest() {
     }
   };
 
-  useEffect(() => {
-    const parsedPage = parseInt(query.page as string, 10);
-    let resetPage = null;
-    if (!isNaN(parsedPage)) {
-      setCurrentPage(parsedPage);
-    } else {
-      resetPage = 1;
-      setCurrentPage(1);
-    }
+  const MODAL_CONFIG: ModalConfigType = {
+    [ModalType.CREATION]: (
+      <CreationCreated
+        heading={translate("common.modals.offer_created")}
+        subHeading={translate("common.modals.record_update_des")}
+        onClose={onClose}
+        route={onClose}
+      />
+    ),
+  };
 
-    const queryText = query?.text as string;
-    const querySort = query?.sort as string;
-
-    let updatedFilter: {
-      text?: string;
-      sort?: string;
-    } = {
-      text: queryText || "",
-    };
-
-    if (queryText || querySort) {
-      updatedFilter.text = queryText;
-      updatedFilter.sort = querySort;
-    }
-
-    setFilter(updatedFilter);
-    dispatch(readContactSupport(DEFAULT_CONTACT_SUPPORT));
-    dispatch(
-      readContactSupport({
-        params: {
-          filter: updatedFilter,
-          page: (Number(parsedPage) || resetPage) ?? currentPage,
-          size: 15,
-        },
-      })
-    ).then((res: any) => {
-      if (res?.payload) {
-        setCurrentPageRows(res?.payload?.ContactSupport);
-      }
-    });
-  }, [query]);
+  const renderModal = () => {
+    return MODAL_CONFIG[modal.type] || null;
+  };
 
   return {
     currentPageRows,
