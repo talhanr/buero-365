@@ -1,4 +1,3 @@
-// import { ModalType } from "@/enums";
 import { ModalType } from "@/enums/ui";
 import { BASEURL } from "@/services/HttpProvider";
 import { GlobalState } from "@/types/global";

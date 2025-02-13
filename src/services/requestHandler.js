@@ -1,13 +1,4 @@
-import {
-  del,
-  get,
-  patch,
-  post,
-  put,
-  independentRequest,
-  deleteRequestWithBody,
-  delWithReqBody,
-} from "./HttpProvider";
+import { del, get, patch, post, put, delWithReqBody } from "./HttpProvider";
 import featureConstants from "./features-constants";
 
 const SERVICE_URLS = {

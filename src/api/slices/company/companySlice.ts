@@ -7,7 +7,6 @@ import { updateModalType } from "../globalSlice/global";
 import { ModalType } from "@/enums/ui";
 import { CustomersAdmin } from "@/types/admin/customer";
 import { Plan } from "@/types/admin/plans";
-import { getKeyByValue } from "@/utils/auth.util";
 
 interface CompanyState {
   company: CustomersAdmin[];

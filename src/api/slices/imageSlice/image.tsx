@@ -1,5 +1,4 @@
 import apiServices from "@/services/requestHandler";
-import { User } from "@/types";
 import { setErrors } from "@/utils/utility";
 import { AsyncThunk, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 interface Image {
