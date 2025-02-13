@@ -16,7 +16,7 @@ export const DownloadIcon = ({ onClick, isCalendar }: DownloadIconProps) => {
       height="41"
       viewBox="0 0 41 41"
       fill="none"
-      className="cursor-pointer w-6 h-6 xMini:w-[41px] xMini:h-[41px]"
+      className="cursor-pointer min-w-6 min-h-6 xMini:min-w-[41px] xMini:min-h-[41px]"
     >
       <rect
         x="1.14062"
