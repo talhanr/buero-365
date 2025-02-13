@@ -2,9 +2,6 @@ import apiServices from "@/services/requestHandler";
 import { setErrors } from "@/utils/utility";
 import { AsyncThunk, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { CustomersAdmin } from "@/types/admin/customer";
-import { getKeyByValue } from "@/utils/auth.util";
-import { DEFAULT_CONTACT_SUPPORT, staticEnums } from "@/utils/static";
-// import { ContactSupportTableRowTypes } from "@/types/ContactSupport";
 
 interface ContactSupportState {
   contactSupport: ContactSupport[];

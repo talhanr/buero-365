@@ -31,7 +31,7 @@ export const LanguageSelector = ({ className }: LanguageName) => {
   );
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 730px)"); // xMini breakpoint is 640px
+    const mediaQuery = window.matchMedia("(min-width: 730px)");
     setIsXMini(mediaQuery.matches);
 
     const handleResize = (event: MediaQueryListEvent) => {

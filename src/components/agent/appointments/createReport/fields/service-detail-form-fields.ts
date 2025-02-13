@@ -12,13 +12,12 @@ import {
   UseFormSetValue,
 } from "react-hook-form";
 import { Total } from "@/types/offers";
-import { ServiceType } from "@/enums/offers";
 import { TAX_PERCENTAGE } from "@/services/HttpProvider";
 import { useTranslation } from "next-i18next";
 import { TaxSetting } from "@/api/slices/settingSlice/settings";
 import { Report } from "@/types/appointments";
 import { AppointmentReportsFormStages } from "@/enums/agent/appointments-report";
-import { Service } from "@/types/service";
+
 const serviceObject = {
   serviceTitle: "",
   price: "",
