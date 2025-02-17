@@ -1,13 +1,19 @@
 import Image from "next/image";
-import { SetStateAction, useState } from "react";
+import { SetStateAction } from "react";
 import { ControllerRenderProps, FieldValues } from "react-hook-form";
-import fileUploadIcon from "@/assets/svgs/file_uplaod.svg";
-import pdfIcon from "@/assets/svgs/PDF_file_icon.svg";
 import deletePdfIcon from "@/assets/svgs/delete_file.svg";
 import { useRouter } from "next/router";
 import { uploadFileToFirebase } from "@/api/slices/globalSlice/global";
 import { useAppDispatch } from "@/hooks/useRedux";
 import { Attachement } from "@/types/global";
+import pdfIcon from "@/assets/svgs/PDF_file_icon.svg";
+import docIcon from "@/assets/pngs/doc-icon.png";
+import xxlIcon from "@/assets/pngs/xlx.png";
+import ppIcon from "@/assets/pngs/ppt-icon.png";
+import rtfIcon from "@/assets/pngs/rtf-icon.png";
+import txtIcon from "@/assets/pngs/txt-icon.png";
+import csvIcon from "@/assets/pngs/csv-icon.png";
+import imgIcon from "@/assets/svgs/edit_image.svg";
 
 export const PdfFileUpload = ({
   id,
@@ -47,7 +53,6 @@ export const PdfFileUpload = ({
     if (file) {
       formdata.append("file", file);
 
-      // Store the file name locally
       const response = await dispatch(uploadFileToFirebase(formdata));
       if (response?.payload) {
         setAttachements &&
@@ -66,14 +71,47 @@ export const PdfFileUpload = ({
     const list = attachements && [...attachements];
     list?.splice(index, 1);
     setAttachements && setAttachements(list);
-    // field.onChange();
+  };
+
+  const getFileTypeIcon = (fileName: string) => {
+    const fileExtension = fileName.split(".").pop()?.toLowerCase();
+
+    switch (fileExtension) {
+      case "pdf":
+        return pdfIcon;
+      case "doc":
+      case "docx":
+        return docIcon;
+      case "xls":
+      case "xlsx":
+        return xxlIcon;
+      case "ppt":
+      case "pptx":
+        return ppIcon;
+      case "rtf":
+        return rtfIcon;
+      case "txt":
+        return txtIcon;
+      case "csv":
+        return csvIcon;
+      case "jpeg":
+      case "jpg":
+      case "png":
+      case "webp":
+      case "tiff":
+      case "bmp":
+      case "heic":
+        return imgIcon;
+      default:
+        return pdfIcon;
+    }
   };
 
   return (
     <div className="grid grid-cols-3 gap-x-3">
       <label htmlFor={id} onDragOver={handleFileInput} onDrop={handleFileInput}>
-        <div className="flex gap-3 bg-white">
-          <div className="flex flex-col items-center border border-[#8F8F8F] border-dashed rounded-lg w-full h-auto cursor-pointer px-[25px] pt-6 pb-3">
+        <div className="flex gap-3 bg-white rounded-lg">
+          <div className="flex flex-col items-center rounded-lg border border-[#8F8F8F] border-dashed w-full h-auto cursor-pointer px-[25px] pt-6 pb-3">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="48"
@@ -134,7 +172,7 @@ export const PdfFileUpload = ({
                       } `}
                       onClick={() => handleDeleteFile(index)}
                     />
-                    <Image src={pdfIcon} alt="pdfIcon" />
+                    <Image src={getFileTypeIcon(item.value)} alt="pdfIcon" />
                     <span className="truncate text-[#4B4B4B] font-normal text-sm">
                       {item?.name}
                     </span>
