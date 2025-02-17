@@ -259,9 +259,22 @@ export const Calendar = () => {
     return { clickedStartDate, clickedEndDate };
   };
 
+  const getEventClassNames = (eventInfo: any) => {
+    const eventStart = moment(eventInfo.event.start);
+    const eventMonth = eventStart.month();
+    const eventYear = eventStart.year();
+
+    const calendarMonth = moment(eventInfo.view.currentStart).month();
+    const calendarYear = moment(eventInfo.view.currentStart).year();
+
+    return eventMonth !== calendarMonth || eventYear !== calendarYear
+      ? "dimmed-event"
+      : "";
+  };
+
   return (
     <div className="mb-5">
-      <div className="flex item-center justify-between xMini:mb-[28px]">
+      <div className="flex items-start justify-between xMini:mb-[28px]">
         <h1 className="text-[#202020] font-semibold text-xl xMini:text-2xl xlg:text-[36px] xMini:mt-6">
           {translate("calendar.main_heading")}
         </h1>
@@ -281,16 +294,14 @@ export const Calendar = () => {
           />
         </div>
 
-        <div className="flex items-center gap-x-4 xMini:mt-6">
-          <Button
-            onClick={handleAddContractTask}
-            className="!h-[42px] py-2 px-4 mlg:px-[34px] flex items-center text-sm font-semibold bg-primary text-white rounded-md whitespace-nowrap"
-            text={translate("calendar.add_task")}
-            id="add task"
-            inputType="button"
-            iconAlt="button"
-          />
-        </div>
+        <Button
+          onClick={handleAddContractTask}
+          className="xMini:mt-6 !h-[42px] py-2 px-4 mlg:px-[34px] flex items-center text-sm font-semibold bg-primary text-white rounded-md whitespace-nowrap"
+          text={translate("calendar.add_task")}
+          id="add task"
+          inputType="button"
+          iconAlt="button"
+        />
       </div>
       <div className="block my-4 w-full md:hidden">
         <GoogleCustomSearch
@@ -370,6 +381,7 @@ export const Calendar = () => {
         events={events}
         slotEventOverlap={false}
         headerToolbar={false}
+        eventClassNames={getEventClassNames}
         dayHeaderContent={(arg) =>
           DayHeaderContent(arg, isSmallScreen, isSmallWeekScreen)
         }
@@ -438,6 +450,7 @@ export const Calendar = () => {
 
           handleContractTaskDetail(taskID, clickedStartDate, clickedEndDate);
         }}
+        fixedWeekCount={false}
         editable={false}
         selectable={true}
         dayMaxEvents={getDayMaxEvents()}

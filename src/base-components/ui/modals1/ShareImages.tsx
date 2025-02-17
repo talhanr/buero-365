@@ -152,9 +152,9 @@ export const ShareImages = ({ onClose, id, type }: ShareImagesProps) => {
   return (
     <BaseModal
       onClose={onClose}
-      containerClassName="max-w-[480px] xl:max-w-[624px] min-h-[500px]"
+      containerClassName="max-w-[480px] xl:max-w-[624px] min-h-fit"
     >
-      <div className="relative flex flex-col px-[26px] pt-5 pb-[36px]">
+      <div className="relative flex flex-col px-[26px] py-8">
         <Image
           src={crossIcon}
           alt="cross_icon"

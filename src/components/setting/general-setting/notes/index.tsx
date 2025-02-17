@@ -35,7 +35,6 @@ export const NotesDetailCard = ({
     setOpenNoteIndex(openNoteIndex === index ? null : index);
   };
 
-
   return (
     <div className="p-6 bg-white rounded-md">
       <div className="flex items-center justify-between pb-6 border-b border-b-[#000] border-opacity-10">
@@ -114,16 +113,21 @@ export const NotesDetailCard = ({
                     </div>
                   </div>
 
-                  {openNoteIndex === index && (
-                    <div className="bg-[#EDF4FF] rounded-lg py-3 px-4">
-                      <p
-                        className="text-base font-normal text-[#4B4B4B]"
-                        dangerouslySetInnerHTML={{
-                          __html: item?.notes?.description,
-                        }}
-                      />
-                    </div>
-                  )}
+                  {openNoteIndex === index &&
+                    (item?.notes?.description ? (
+                      <div className="bg-[#EDF4FF] rounded-lg py-3 px-4">
+                        <p
+                          className="text-base font-normal text-[#4B4B4B]"
+                          dangerouslySetInnerHTML={{
+                            __html: item?.notes?.description,
+                          }}
+                        />
+                      </div>
+                    ) : (
+                      <span className="flex items-center justify-center py-4 text-base font-medium text-red">
+                        {translate("common.no_matched_data")}
+                      </span>
+                    ))}
                 </div>
               ))}
             </div>

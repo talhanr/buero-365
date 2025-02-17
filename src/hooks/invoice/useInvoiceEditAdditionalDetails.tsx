@@ -1,8 +1,8 @@
 import { yupResolver } from "@hookform/resolvers/yup";
-import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
-import { useTranslation } from "next-i18next";
 import { useRouter } from "next/router";
+import { useTranslation } from "next-i18next";
 import { useAppDispatch, useAppSelector } from "../useRedux";
+import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
 import { generateOfferAdditionalDetailsValidation } from "@/validation/offersSchema";
 import { EditComponentsType } from "@/components/offers/edit/EditOffersDetailsData";
 import { useEffect, useMemo } from "react";
@@ -20,19 +20,18 @@ export const useInoviceEditAdditionalDetails = ({
   handleNext: (currentComponent: EditComponentsType) => void;
   handleBack: (currentComponent: EditComponentsType) => void;
 }) => {
-  const { t: translate } = useTranslation();
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const { t: translate } = useTranslation();
+  const { content, contentDetails } = useAppSelector((state) => state.content);
   const { loading, error, invoiceDetails } = useAppSelector(
     (state) => state.invoice
   );
-  const { content, contentDetails } = useAppSelector((state) => state.content);
 
   useEffect(() => {
-    setValue("additionalDetails", invoiceDetails?.additionalDetails);
     setValue("content", invoiceDetails?.content?.id);
-
     dispatch(readContent({ params: { filter: {}, paginate: 0 } }));
+    setValue("additionalDetails", invoiceDetails?.additionalDetails);
   }, []);
 
   const schema = generateOfferAdditionalDetailsValidation(translate);
@@ -45,10 +44,10 @@ export const useInoviceEditAdditionalDetails = ({
     watch,
     setValue,
     trigger,
-    reset,
   } = useForm<FieldValues>({
     resolver: yupResolver<FieldValues>(schema),
   });
+
   useMemo(() => {
     setValue(
       "additionalDetails",
@@ -90,6 +89,7 @@ export const useInoviceEditAdditionalDetails = ({
     setValue,
     trigger
   );
+
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     const apiData = {
       ...data,
@@ -102,6 +102,7 @@ export const useInoviceEditAdditionalDetails = ({
     );
     if (response?.payload) handleNext(EditComponentsType.additionalEdit);
   };
+
   return {
     fields,
     onSubmit,

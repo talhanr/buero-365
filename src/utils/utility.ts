@@ -2254,20 +2254,60 @@ export const getCurrentMonth = () => {
   return currentDate.getMonth() + 1;
 };
 
-export const downloadFile = (url: string) => {
-  fetch(url)
-    .then((response) => response.blob())
-    .then((blob) => {
-      const blobUrl = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = getFileNameFromUrl(url);
-      link.click();
-      URL.revokeObjectURL(blobUrl);
-    })
-    .catch((error) => {
-      console.error("Error downloading file:", error);
-    });
-};
+// export const downloadFile = (url: string) => {
+//   fetch(url)
+//     .then((response) => response.blob())
+//     .then((blob) => {
+//       const blobUrl = URL.createObjectURL(blob);
+//       const link = document.createElement("a");
+//       link.href = blobUrl;
+//       link.download = getFileNameFromUrl(url);
+//       link.click();
+//       URL.revokeObjectURL(blobUrl);
+//     })
+//     .catch((error) => {
+//       console.error("Error downloading file:", error);
+//     });
+// };
 
 export const calenderFormattedDate = moment().format("dddd, DD MMMM");
+
+export const downloadFile = async (url: string) => {
+  try {
+    const response = await fetch(url);
+    const blob = await response.blob();
+
+    // ✅ Extract original file extension from URL
+    const fileExtension = url.split(".").pop()?.split("?")[0] || "unknown";
+
+    // ✅ Determine MIME type from Blob
+    const mimeType = blob.type || `application/octet-stream`;
+
+    // ✅ Create a blob URL with correct MIME type
+    const blobUrl = URL.createObjectURL(new Blob([blob], { type: mimeType }));
+
+    // ✅ Extract filename while keeping the original extension
+    const fileName = getFileNameFrom(url, fileExtension.toString());
+
+    // ✅ Create and trigger download link
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(blobUrl);
+  } catch (error) {
+    console.error("Error downloading file:", error);
+  }
+};
+const getFileNameFrom = (url: string, extension: string) => {
+  const urlParts = url.split("/");
+  const originalFileName = urlParts[urlParts.length - 1].split("?")[0];
+
+  // ✅ Ensure filename keeps the original extension
+  return originalFileName.includes(".")
+    ? originalFileName
+    : `download.${extension}`;
+};

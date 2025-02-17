@@ -1,8 +1,8 @@
-import { WatchIcon } from "@/assets/svgs/components/watch-icon";
-import { DatePickerProps } from "@/types";
-import { formatDateString } from "@/utils/functions";
-import { combineClasses } from "@/utils/utility";
 import { useState } from "react";
+import { DatePickerProps } from "@/types";
+import { combineClasses } from "@/utils/utility";
+import { formatDateString } from "@/utils/functions";
+import { WatchIcon } from "@/assets/svgs/components/watch-icon";
 
 export const DatePicker = ({
   id,
@@ -30,7 +30,7 @@ export const DatePicker = ({
     <div className={`relative w-full flex items-center`}>
       {remove && (
         <div
-          className="cursor-pointer -top-[28px] md:-top-8 absolute right-2 bg-red px-1 text-sm md:px-3 py-[2px] md:py-1 mt-1 text-white rounded-t-md"
+          className="cursor-pointer -top-[28px] md:-top-8 absolute right-2 bg-red hover:bg-white hover:text-red hover:border hover:border-red px-1 text-sm md:px-3 py-[2px] md:py-1 mt-1 text-white rounded-t-md"
           onClick={onRemove}
         >
           {remove}

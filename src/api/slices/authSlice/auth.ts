@@ -35,7 +35,7 @@ const initialState: AuthState = {
 
 export const loginUser: AsyncThunk<boolean, object, object> | any =
   createAsyncThunk("login/user", async (args, thunkApi) => {
-    const { data, router, setError, translate } = args as any; //SignUpPayload
+    const { data, router, setError, translate } = args as any;
 
     try {
       const response: ApiResponseType = await apiServices.login(data);

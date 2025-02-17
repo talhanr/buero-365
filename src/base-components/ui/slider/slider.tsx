@@ -3,7 +3,6 @@ import { SliderImagesDataProps } from "@/types";
 import { MainImageSlider } from "./main-image-slider";
 import { combineClasses, downloadFile } from "@/utils/utility";
 import { DownloadIcon } from "@/assets/svgs/components/download-icon";
-import { CrossIcon } from "@/assets/svgs/components/cross-icon";
 
 export const Slider = ({
   images,
@@ -15,10 +14,8 @@ export const Slider = ({
 }: SliderImagesDataProps) => {
   const {
     selectedImage,
-    thumbnailStartIndex,
     goToNext,
     goToPrev,
-    selectImage,
     handleMouseLeave,
     handleMouseMove,
     isFirst,
