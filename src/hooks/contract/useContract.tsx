@@ -703,11 +703,11 @@ const useContract = () => {
                   ${translate("services.service_detail_tab")}
                 </span>
               
-                <div style="display: flex; flex-direction: column; gap: 12px;">
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-top:8px">
                   ${serviceItem
                     ?.map(
                       (item: any, index: number) => `
-                      <div key=${index} style="display: flex; flex-direction: column;">
+                      <div key=${index} style="display: flex; flex-direction: column; background-color:#F6F7F8; padding:8px">
       <div style="display: flex; gap: 8px;">
         <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
           ${translate("common.title")}:
@@ -731,7 +731,7 @@ const useContract = () => {
           : ""
       }
     
-      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px;">
+     <div style="display: flex; justify-content: space-between; align-items: center; gap: 4px;">
         ${
           item?.count
             ? `<div style="display: flex; gap: 8px;">
@@ -784,7 +784,7 @@ const useContract = () => {
           item?.totalPrice
             ? `<div style="display: flex; gap: 4px;">
           <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
-            ${translate("contracts.service_details.total_price")}:
+            ${translate("pdf.total")}:
           </span>
           <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
             ${item?.totalPrice}
@@ -805,10 +805,10 @@ const useContract = () => {
               <br />
               ${
                 subTotal != null && subTotal !== 0
-                  ? `<div style="display: flex; flex-direction: column; gap: 8px;">
+                  ? `<div style="display: flex; flex-direction: column;">
                   ${
                     subTotal
-                      ? `<div style="display: flex; align-items: center; gap:4px">
+                      ? `<div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #ccc; padding:4px 0">
                       <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
                           ${translate("pdf.sub_total")}: 
                       </span>
@@ -822,7 +822,7 @@ const useContract = () => {
                   }
                   ${
                     discount && discount !== 0 && discountValue
-                      ? `<div style="display: flex; align-items: center; gap:4px">
+                      ? `<div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #ccc; padding:4px 0">
                       <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
                           ${translate("pdf.discount")} ${
                           discountType &&
@@ -840,7 +840,7 @@ const useContract = () => {
                   }
                  ${
                    totalAfterDiscount
-                     ? `<div style="display: flex; align-items: center; gap:4px">
+                     ? `<div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #ccc; padding:4px 0">
                       <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
                           ${translate("pdf.total_after_discount")}: 
                       </span>
@@ -854,7 +854,7 @@ const useContract = () => {
                  }
                   ${
                     tax && calculatedTax
-                      ? `<div style="display: flex; align-items: center; gap:4px">
+                      ? `<div style="display: flex; align-items: center; justify-content: space-between; padding:4px 0">
                       <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
                           Mwst (${tax}%): 
                       </span>
@@ -869,11 +869,11 @@ const useContract = () => {
                   }
                   ${
                     grandTotal
-                      ? `<div style="display: flex; align-items: center; gap:4px">
-                      <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
+                      ? `<div style="display: flex; align-items: center; justify-content: space-between; padding: 8px; background-color: #404F6A; border-radius: 4px;">
+                      <span style="font-size: 14px; font-weight: 600; color: #fff;">
                           ${translate("pdf.grand_total")}: 
                       </span>
-                      <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
+                      <span style="font-size: 14px; font-weight: 400; color: #fff;">
                           ${Number(grandTotal).toFixed(2)} ${
                           systemSettings?.currency
                         }
@@ -910,10 +910,6 @@ const useContract = () => {
         }
       );
     }
-  };
-
-  const defaultSuccessModal = () => {
-    dispatch(updateModalType({ type: ModalType.CREATION }));
   };
 
   const MODAL_CONFIG: ModalConfigType = {
