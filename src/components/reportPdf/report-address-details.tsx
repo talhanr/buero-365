@@ -44,7 +44,7 @@ export const ReportAddressDetails = ({
                   style={{
                     fontSize: 8,
                     fontWeight: 500,
-                    fontStyle: "medium",
+                    fontStyle: "normal",
                     color: "#000",
                   }}
                 >
@@ -78,7 +78,7 @@ export const ReportAddressDetails = ({
               style={{
                 fontSize: 7,
                 fontWeight: 500,
-                fontStyle: "medium",
+                fontStyle: "normal",
                 color: "#000",
               }}
             >

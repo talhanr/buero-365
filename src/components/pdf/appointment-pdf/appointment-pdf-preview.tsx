@@ -122,7 +122,6 @@ const AppointmentPdfPreview = <T,>({
         <Footer
           {...pdfData?.footerDetails}
           columnSettings={templateSettings}
-          // totalPages={totalPages}
           currPage={undefined}
           emailTemplateSettings={emailTemplateSettings}
         />

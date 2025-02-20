@@ -15,7 +15,6 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    // justifyContent: "space-between",
     rowGap: 10,
   },
   column: {
@@ -24,7 +23,7 @@ const styles = StyleSheet.create({
   },
   mainHeading: {
     fontSize: 10,
-    fontStyle: "semibold",
+    fontStyle: "normal",
     fontWeight: 700,
     color: "#4A13E7",
     marginBottom: 5,
@@ -36,7 +35,7 @@ const styles = StyleSheet.create({
   },
   remarksHeading: {
     fontSize: 8,
-    fontStyle: "medium",
+    fontStyle: "normal",
     fontWeight: 500,
     color: "#1C1F35",
   },

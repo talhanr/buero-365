@@ -10,7 +10,6 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     flexDirection: "column",
-    // justifyContent: "space-between",
     rowGap: 20,
   },
   bottomRow: {
@@ -18,32 +17,25 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   topRow: {
-    // flexDirection: "row",
     width: "100%",
   },
   totalSection: {
     backgroundColor: "#404F6A",
     borderRadius: 4,
     padding: 8,
-    // marginTop: 10,
-    // columnGap: 16,
     flexDirection: "row",
     justifyContent: "space-between",
-    // borderBottom: "1px",
-    // borderBottomColor: "#ccc",
-    // paddingBottom: 5,
-    // marginBottom: 5,
   },
   grandTotalText: {
     fontSize: 8,
-    fontStyle: "bold",
     fontWeight: 600,
+    fontStyle: "normal",
     color: "#404F6A",
   },
   text: {
     fontSize: 8,
     fontWeight: 500,
-    fontStyle: "medium",
+    fontStyle: "normal",
     color: "#1E1E1E",
   },
   paidText: {
@@ -61,7 +53,7 @@ const styles = StyleSheet.create({
   whiteText: {
     fontSize: 8,
     fontWeight: 600,
-    fontStyle: "bold",
+    fontStyle: "normal",
     color: "#FFFFFF",
   },
   subSection: {
@@ -126,7 +118,6 @@ export const OfferServicesTotalAmount = ({
   grandTotal,
   subTotal,
   tax,
-  invoiceCreatedAmount,
   invoicePaidAmount,
   isShowExtraAmount,
   systemSettings,
@@ -402,7 +393,7 @@ export const OfferServicesTotalAmount = ({
                 style={{
                   fontSize: 10,
                   fontWeight: 500,
-                  fontStyle: "medium",
+                  fontStyle: "normal",
                   color: "#000",
                 }}
               >

@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
   infoTitleText: {
     fontSize: 12,
     fontWeight: 500,
-    fontStyle: "medium",
+    fontStyle: "normal",
     marginBottom: 4,
   },
   infoText: {
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   currencyHeading: {
     fontSize: 10,
     fontWeight: 500,
-    fontStyle: "medium",
+    fontStyle: "normal",
   },
 });
 
@@ -105,14 +105,7 @@ export const QRCode = ({ acknowledgementSlip, payableTo }: Partial<qrCode>) => {
             <Text style={styles.infoText}>
               {acknowledgementSlip?.accountDetails?.street}
             </Text>
-            {/* <View style={styles.additionalInfo}>
-              <Text style={styles.additionalInfoText}>
-                Zusätzliche Informationen
-              </Text>
-              <Text style={styles.additionalInfoText}>
-                {bank.referenceNumber}
-              </Text>
-            </View> */}
+
             <View style={{ marginTop: 36 }}>
               <Text style={styles.infoTitleText}>Zahlbar durch</Text>
               <Text style={styles.infoText}>

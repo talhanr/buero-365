@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
   header: {
     fontSize: 12,
     fontWeight: 600,
-    fontStyle: "semibold",
+    fontStyle: "normal",
     color: "#000",
     paddingBottom: 3,
     borderBottomWidth: 2,
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
   },
   dateText: {
     fontSize: 7,
-    fontWeight: "medium",
+    fontWeight: 500,
     color: "#000",
   },
   datesColumn: {
@@ -55,7 +55,6 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "column",
   },
-  dateBlock: {},
 });
 
 export const AddressDetails = ({
@@ -63,7 +62,6 @@ export const AddressDetails = ({
   header,
   workDates,
   time,
-  isReverseAddress,
   language,
 }: Partial<MovingDetailsProps>) => {
   let MaxLength = 0;
@@ -89,35 +87,6 @@ export const AddressDetails = ({
   return (
     <View style={styles.container}>
       <Text style={styles.header}>{header}</Text>
-      {/* {address?.map((address, index) => (
-      <View style={styles.addressRow} key={index}>
-        <View style={styles.addressText}>
-          <Text
-            style={{
-              fontSize: 10,
-              fontWeight: 500,
-              fontStyle: "medium",
-              color: "#000",
-              width: '20%',
-            }}
-          >
-            {address?.label}:
-          </Text>
-          <Text
-            style={{
-              fontSize: 10,
-              fontWeight: 400,
-              fontStyle: "normal",
-              color: "#000",
-              width: '80%'
-            }}
-          >
-            {` ${address.streetNumber}, ${address.postalCode}, ${address.country}`}
-            {address.description && ` - ${address.description}`}
-          </Text>
-        </View>
-      </View>
-    ))} */}
 
       {
         <View style={{ flexDirection: "column" }}>
@@ -128,7 +97,7 @@ export const AddressDetails = ({
                   style={{
                     fontSize: 8,
                     fontWeight: 500,
-                    fontStyle: "medium",
+                    fontStyle: "normal",
                     color: "#000",
                   }}
                 >
@@ -145,10 +114,6 @@ export const AddressDetails = ({
                     paddingRight: 30,
                   }}
                 >
-                  {/* {`${address.streetNumber}, ${address.postalCode}, ${
-                    [address.country as keyof typeof Country] || ""
-                  }`} */}
-
                   {`${address.streetNumber}, ${address.postalCode}, ${
                     address.country &&
                     Country[address.country as keyof typeof Country]
@@ -164,25 +129,13 @@ export const AddressDetails = ({
         </View>
       }
 
-      {/* <View style={styles.dateRow}> */}
-      {/* <Text
-          style={{
-            fontSize: 10,
-            fontWeight: 500,
-            fontStyle: "medium",
-            color: "#000",
-            width: "25%",
-          }}
-        >
-          Arbeitstermine:
-        </Text> */}
       <DateRow>
         <GridItem width={labelWidth}>
           <Text
             style={{
               fontSize: 7,
               fontWeight: 500,
-              fontStyle: "medium",
+              fontStyle: "normal",
               color: "#000",
             }}
           >
@@ -195,7 +148,6 @@ export const AddressDetails = ({
           </Text>
         </GridItem>
 
-        {/* <View style={styles.datesColumn}> */}
         <GridItem width={valueWidth}>
           <Text style={{ ...styles.dateText, paddingRight: 30 }}>
             {workDates?.map(
@@ -211,9 +163,7 @@ export const AddressDetails = ({
             {time && ` Um ` + time + " Uhr"}
           </Text>
         </GridItem>
-        {/* </View> */}
       </DateRow>
-      {/* </View> */}
     </View>
   );
 };

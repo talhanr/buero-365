@@ -26,14 +26,14 @@ const styles = StyleSheet.create({
   },
   grandTotalText: {
     fontSize: 8,
-    fontStyle: "bold",
+    fontStyle: "normal",
     fontWeight: 600,
     color: "#404F6A",
   },
   text: {
     fontSize: 8,
     fontWeight: 500,
-    fontStyle: "medium",
+    fontStyle: "normal",
     color: "#1E1E1E",
   },
   paidText: {
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
   paidValue: {
     fontSize: 8,
     fontWeight: 600,
-    fontStyle: "semibold",
+    fontStyle: "normal",
     color: "#565656",
   },
   discountDescriptionText: {
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   whiteText: {
     fontSize: 8,
     fontWeight: 600,
-    fontStyle: "bold",
+    fontStyle: "normal",
     color: "#FFFFFF",
   },
   subSection: {
@@ -74,7 +74,6 @@ const styles = StyleSheet.create({
     borderBottom: "1px",
     borderBottomColor: "#ccc",
     paddingBottom: 5,
-    // marginBottom: 5,
     paddingTop: 5,
     borderTop: "1px",
     borderTopColor: "#ccc",
@@ -171,9 +170,6 @@ export const ServicesTotalAmount = ({
   isBreakPage,
   payments,
 }: Partial<ProductItemFooterProps>) => {
-  // const isPaid =
-  //   invoiceStatus && staticEnums["InvoiceStatus"][invoiceStatus] === 2;
-
   const unPaidAmount = Number(grandTotal) - Number(invoicePaidAmount);
 
   const calculatedDiscount =
@@ -188,12 +184,6 @@ export const ServicesTotalAmount = ({
         Number(Number(subTotal) - Number(isDiscount ? calculatedDiscount : 0))
       )) ||
     0;
-
-  // const totalDiscount = !isDiscount
-  //   ? serviceDiscountSum
-  //   : (serviceDiscountSum &&
-  //       (serviceDiscountSum + Number(calculatedDiscount)).toFixed(2)) ||
-  //     Number(calculatedDiscount).toFixed(2);
 
   const discountAmount = (Number(discount) / 100) * Number(subTotal);
   const totalAfterDiscount =
@@ -307,7 +297,7 @@ export const ServicesTotalAmount = ({
               <View
                 style={{
                   ...styles.totalSection,
-                  // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
+
                   backgroundColor: "#404F6A",
                 }}
               >
@@ -352,7 +342,7 @@ export const ServicesTotalAmount = ({
                 <View
                   style={{
                     ...styles.totalSection,
-                    // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
+
                     backgroundColor: "#404F6A",
                   }}
                 >
@@ -404,7 +394,6 @@ export const ServicesTotalAmount = ({
                                 :
                               </Text>
                               <Text style={styles.paidValue}>
-                                {/* {pdfDateFormat(item.paidDate, language || "de")} */}
                                 {item.paidDate
                                   ? germanDateFormat(item.paidDate)
                                   : ""}
@@ -426,7 +415,7 @@ export const ServicesTotalAmount = ({
                   <View
                     style={{
                       ...styles.totalSection,
-                      // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
+
                       backgroundColor: "#404F6A",
                     }}
                   >
@@ -462,7 +451,6 @@ export const ServicesTotalAmount = ({
               <View
                 style={{
                   ...styles.totalSection,
-                  // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
                   backgroundColor: "#404F6A",
                 }}
               >
@@ -504,7 +492,6 @@ export const ServicesTotalAmount = ({
                     <View
                       style={{
                         ...styles.totalSection,
-                        // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
                         backgroundColor: "#404F6A",
                       }}
                     >
@@ -578,7 +565,6 @@ export const ServicesTotalAmount = ({
                     <View
                       style={{
                         ...styles.totalSection,
-                        // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
                         backgroundColor: "#404F6A",
                       }}
                     >
@@ -614,7 +600,6 @@ export const ServicesTotalAmount = ({
               <View
                 style={{
                   ...styles.totalSection,
-                  // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
                   backgroundColor: "#404F6A",
                 }}
               >
@@ -680,7 +665,6 @@ export const ServicesTotalAmount = ({
                   <View
                     style={{
                       ...styles.totalSection,
-                      // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
                       backgroundColor: "#404F6A",
                     }}
                   >
@@ -693,19 +677,7 @@ export const ServicesTotalAmount = ({
                       {Number(grandTotal).toFixed(2)} {systemSettings?.currency}
                     </Text>
                   </View>
-                  {/* {Number(invoiceAmount) > 0 && (
-                    <View style={styles.paidAmountSection}>
-                      <Text style={styles.text}>
-                        {langContent[language as keyof typeof langContent]
-                          ?.total_paid_amount || "Bezahlter Gesamtbetrag"}
-                        :
-                      </Text>
-                      <Text style={styles.text}>
-                        -{Number(invoiceAmount).toFixed(2)}
-                        {systemSettings?.currency}
-                      </Text>
-                    </View>
-                  )} */}
+
                   {Number(unPaidAmount) > 0 && (
                     <View style={styles.paidAmountSection}>
                       <Text style={styles.text}>
@@ -730,7 +702,7 @@ export const ServicesTotalAmount = ({
                 style={{
                   fontSize: 10,
                   fontWeight: 500,
-                  fontStyle: "medium",
+                  fontStyle: "normal",
                   color: "#000",
                 }}
               >

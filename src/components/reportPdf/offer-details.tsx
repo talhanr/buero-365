@@ -7,13 +7,13 @@ const styles = StyleSheet.create({
   },
   headingText: {
     fontSize: 10,
-    fontStyle: "medium",
+    fontStyle: "normal",
     fontWeight: 500,
     color: "#4A13E7",
   },
   columHeading: {
     fontSize: 8,
-    fontStyle: "medium",
+    fontStyle: "normal",
     fontWeight: 500,
     color: "#000",
   },
@@ -114,16 +114,6 @@ export const ReportPDFOfferDetails = ({
       <View
         style={{ ...styles.innerContainer, marginTop: 10, marginBottom: 5 }}
       >
-        {/* <View style={styles.grid}>
-          {details.map(({ label, value }, index) => (
-            <View key={index} style={styles.column}>
-              <Text style={styles.columHeading}>{label}</Text>
-              <Text style={styles.textBase}>{value}</Text>
-            </View>
-          ))}
-        </View> */}
-
-        {/* <View style={{ ...styles.column, paddingTop: 10 }}> */}
         <View style={{ ...styles.column }}>
           <Text style={styles.columHeading}>
             {langContent[language as keyof typeof langContent]?.remarks}

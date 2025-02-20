@@ -1,4 +1,3 @@
-import { Country } from "@/components/reactPdf/address-details";
 import { ContactDetailsProps } from "@/types/types";
 import { GenderLabel } from "@/utils/static";
 import { useTranslation } from "next-i18next";
@@ -28,10 +27,10 @@ export const ContactDetails = ({
   isReverseInfo,
 }: Partial<ContactDetailsProps>) => {
   const { t: translate } = useTranslation();
-  const locale = useRouter().locale || "de"
+  const locale = useRouter().locale || "de";
   const { city, name, postalCode, streetWithNumber, companyName } =
     address || {};
-  
+
   return (
     <div className="grid grid-cols-4 items-center mt-5 mb-[37px]">
       {isReverseInfo ? (
