@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
   },
   header: {
     fontSize: 12,
-    fontWeight: 700,
+    fontWeight: 600,
     fontStyle: "semibold",
     color: "#000",
     paddingBottom: 3,
