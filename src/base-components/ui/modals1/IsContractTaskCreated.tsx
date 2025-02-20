@@ -437,7 +437,7 @@ export const IsContractTaskCreated = ({
                             <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
                                 ${translate("pdf.sub_total")}: 
                             </span>
-                            <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
+                            <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
                                 ${Number(subTotal).toFixed(2)} ${
                                 systemSettings?.currency
                               }
@@ -449,15 +449,15 @@ export const IsContractTaskCreated = ({
                           discount && discount !== 0 && discountValue
                             ? `<div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #ccc; padding:4px 0">
                             <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
-                                ${translate("pdf.discount")} ${
+                                ${translate("pdf.discount")}: 
+                            </span>
+                            <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
+                                - ${Number(discountValue).toFixed(2)} ${
+                                systemSettings?.currency
+                              }  ${
                                 discountType &&
                                 discountType === "Percent" &&
                                 `(${discount}%)`
-                              }: 
-                            </span>
-                            <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
-                                - ${Number(discountValue).toFixed(2)} ${
-                                systemSettings?.currency
                               }
                             </span>
                         </div>`
@@ -469,7 +469,7 @@ export const IsContractTaskCreated = ({
                             <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
                                 ${translate("pdf.total_after_discount")}: 
                             </span>
-                            <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
+                            <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
                                  ${Number(totalAfterDiscount).toFixed(2)} ${
                                systemSettings?.currency
                              }
@@ -484,7 +484,7 @@ export const IsContractTaskCreated = ({
                                 Mwst (${tax}%): 
                             </span>
                            
-                            <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
+                            <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
                                 ${Number(calculatedTax).toFixed(2)} ${
                                 systemSettings?.currency
                               }
