@@ -11,7 +11,6 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    // justifyContent: "space-between",
   },
   column: {
     width: "30%",
@@ -19,7 +18,7 @@ const styles = StyleSheet.create({
   },
   textbase: {
     fontSize: 8,
-    fontStyle: "medium",
+    fontStyle: "normal",
     fontWeight: 500,
     color: "#1C1F35",
   },

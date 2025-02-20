@@ -59,7 +59,6 @@ const styles = StyleSheet.create({
 });
 
 export const Footer = ({
-  documentDetails,
   emailTemplateSettings,
   templateSettings,
 }: PdfPreviewFooterProps) => {

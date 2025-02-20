@@ -12,7 +12,6 @@ export const useMergedPdfDownload = ({
   data,
   remoteFileBlob,
   fileName,
-  companyName,
   isOfferPdf,
   showContractSign,
 }: PdfPreviewProps) => {

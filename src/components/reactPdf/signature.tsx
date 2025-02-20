@@ -1,4 +1,3 @@
-import { FooterProps } from "@/types/pdf";
 import { Text, View, StyleSheet } from "@react-pdf/renderer";
 
 const styles = StyleSheet.create({
@@ -25,7 +24,7 @@ const styles = StyleSheet.create({
   footerText: {
     fontSize: 14,
     color: "#000",
-    fontWeight: "normal",
+    fontWeight: 400,
     marginBottom: 2,
   },
   pageNumberContainer: {
@@ -37,7 +36,7 @@ const styles = StyleSheet.create({
   },
   pageNumberText: {
     fontSize: 14,
-    fontWeight: "medium",
+    fontWeight: 500,
     color: "#000",
   },
 });

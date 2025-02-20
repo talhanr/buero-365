@@ -23,7 +23,6 @@ export const Pdf = <T,>({
 }) => {
   return (
     <Container>
-      {/* <PreviewCard /> */}
       <div className="flex flex-col gap-y-[30px]">
         {newPageData.length > 0 && (
           <ProductPurchasedItemsDetails
@@ -33,7 +32,6 @@ export const Pdf = <T,>({
             templateSettings={templateSettings}
             totalPages={totalPages}
             isOffer={pdfData.isOffer}
-            // emailTemplateSettings={emailTemplateSettings}pdf
           />
         )}
         {newPageData.slice(1).map((pageItems, index) => (
@@ -50,41 +48,14 @@ export const Pdf = <T,>({
             emailTemplateSettings={emailTemplateSettings}
           />
         ))}
-        {/* <Aggrement
-          contactAddress={pdfData?.contactAddress}
-          headerDetails={pdfData?.headerDetails}
-          footerDetails={pdfData?.footerDetails}
-          aggrementDetails={pdfData?.aggrementDetails}
-          templateSettings={templateSettings}
-          totalPages={totalPages}
-          currPage={totalPages}
-          isOffer={pdfData.isOffer}
-          handleDescriptionUpdate={
-            pdfData.movingDetails?.handleDescriptionUpdate
-          }
-          signature={pdfData?.signature}
-          isCanvas={pdfData?.isCanvas}
-          emailTemplateSettings={emailTemplateSettings}
-          pdfData={pdfData}
-          setComponentMounted={() =>console.log()
-          }
-          setOfferSignature={() =>console.log()
-          }
-          systemSettings={SystemSetting}
 
-        /> */}
         {isQr && (
           <PaymentQRCodeDetails
             contactAddress={pdfData.contactAddress}
             headerDetails={pdfData.headerDetails}
-            // qrCode={pdfData.qrCode}
           />
         )}
       </div>
-
-      {/* <button className="mt-[55px] w-full bg-[#45C769] rounded-[4px] shadow-md py-[10px] text-center text-white">
-        Accepted
-      </button> */}
     </Container>
   );
 };

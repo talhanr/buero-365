@@ -106,14 +106,7 @@ export const SignPdf = <T,>({
         routeHandler={handleOfferReject}
       />
     ),
-    [ModalType.REJECT_OFFER]: (
-      <RejectOffer
-        onClose={onClose}
-        // modelHeading={translate("common.modals.offer_update")}
-        // modelSubHeading={translate("common.modals.admin_setting_des")}
-        // onReject={handleOfferReject}
-      />
-    ),
+    [ModalType.REJECT_OFFER]: <RejectOffer onClose={onClose} />,
     [ModalType.CREATION]: (
       <CreationCreated
         onClose={onClose}
@@ -193,17 +186,6 @@ export const SignPdf = <T,>({
           setComponentMounted={() => setComponentMounted(true)}
         />
       </div>
-      {/* <OfferSignedPdf
-        {...{
-          emailTemplateSettings,
-          signature: offerSignature,
-          systemSettings,
-          templateSettings,
-          offerData: pdfData,
-          showContractSign: !!offerSignature,
-          onComponentMounted: () => setComponentMounted(true),
-        }}
-      /> */}
 
       {renderModal()}
     </div>

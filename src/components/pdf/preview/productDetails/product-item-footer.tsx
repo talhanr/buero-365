@@ -8,7 +8,6 @@ export const ProductItemFooter = ({
   grandTotal,
   tax,
   systemSettings,
-  serviceDiscountSum,
   discountType,
   taxType,
   isDiscount,
@@ -88,14 +87,6 @@ export const ProductItemFooter = ({
                 0}{" "}
             </span>
           </div>
-          {/* <div className="flex justify-between">
-            <span className="text-[#1E1E1E] text-sm font-medium">
-              {translate("pdf.discount")}:
-            </span>
-            <span className="text-[#1E1E1E] text-sm font-medium">
-            {!isDiscount ? serviceDiscountSum : serviceDiscountSum && (serviceDiscountSum + Number(calculatedDiscount)).toFixed(2) || Number(calculatedDiscount).toFixed(2)}
-            </span>
-          </div> */}
         </div>
         <div className="flex justify-between w-full p-2 bg-[#404F6A] rounded-[4px]">
           <span className="text-sm font-bold text-[#fff]">

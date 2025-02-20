@@ -1,4 +1,3 @@
-import { useAppSelector } from "@/hooks/useRedux";
 import { ServiceList } from "@/types/offers";
 import { staticEnums } from "@/utils/static";
 
@@ -7,12 +6,10 @@ export const ProductDiscountItem = ({
   description,
   price,
   serviceTitle,
-  totalPrice,
   unit,
   discount,
   isDiscount,
   totalDiscount,
-  pagebreak,
   isGlobalDiscount,
   discountPercentage,
   discountType,
@@ -52,12 +49,6 @@ export const ProductDiscountItem = ({
               {!isGlobalDiscount ? discount : totalDiscount || "-"}{" "}
             </span>
           )}
-
-          {/* <span className="text-sm font-semibold min-w-[70px] break-all"> */}
-          {/* {isGlobalDiscount
-              ? Number(discount || 0) + Number(totalDiscount || 0)
-              : totalDiscount}{" "}
-            ({discountPercentage?.toFixed(1)}%) */}
 
           {staticEnums["DiscountType"][
             discountType as keyof (typeof staticEnums)["DiscountType"]
@@ -101,7 +92,6 @@ export const ProductDiscountItem = ({
               </span>
             </span>
           )}
-          {/* </span> */}
         </div>
       </div>
     </div>
