@@ -5,10 +5,10 @@ import dynamic from "next/dynamic";
 import PdfHeader from "../PdfHeader";
 import PdfFooter from "../PdfFooter";
 
-const CustomCKEditor = dynamic(
-  () => import("@/base-components/ui/editor/ck-editor"),
-  { ssr: false }
-);
+// const CustomCKEditor = dynamic(
+//   () => import("@/base-components/ui/editor/ck-editor"),
+//   { ssr: false }
+// );
 
 const Page2 = () => {
   const [isEditing, setIsEditing] = useState(false);
@@ -181,13 +181,13 @@ const Page2 = () => {
 
         {isEditing ? (
           <div className="mb-4">
-            <CustomCKEditor
+            {/* <CustomCKEditor
               // editor={ClassicEditor}
               data={editedText}
               onChange={(event, editor) => {
                 setEditedText(editor.getData());
               }}
-            />
+            /> */}
           </div>
         ) : (
           <div dangerouslySetInnerHTML={{ __html: editedText }}></div>

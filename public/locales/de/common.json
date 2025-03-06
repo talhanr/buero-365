@@ -1,6 +1,6 @@
 {
   "register": {
-    "main_heading": "Anmeldung bei Büro 365",
+    "main_heading": "Einloggen bei Büro 365",
     "sub_heading": "Verwalten Sie Ihr Unternehmen mit uns",
     "full_name": "Vollständiger Name",
     "email_label": "E-Mail",
@@ -14,7 +14,7 @@
     "terms_policy": "Datenschutzbestimmungen",
     "button": "Registrieren",
     "have_an_account": "Bereits einen Account?",
-    "sign_in": "Anmelden",
+    "sign_in": "Einloggen",
     "or_login": "oder einloggen mit"
   },
   "login": {
@@ -24,13 +24,13 @@
     "password_label": "Passwort",
     "email_placeholder": "Bitte geben Sie eine E-Mail-Adresse ein",
     "password_placeholder": "Geben Sie Ihr Passwort ein",
-    "button": "Anmelden",
+    "button": "Einloggen",
     "sign_up_button": "Registrieren",
     "dont_have_an_account": "Noch kein Konto?",
     "create": "Konto erstellen",
     "or_login": "Oder einloggen mit",
     "remember_me": "Erinnere dich an mich",
-    "forgot_password": "Passwort vergessen",
+    "forgot_password": "Passwort vergessen?",
     "companyName": "Firmenname ist erforderlich"
   },
   "login_detail": {
@@ -127,9 +127,9 @@
     "title": "Bestätigen Ihre E-Mail-Adresse",
     "first_sub_heading": "Eine E-Mail wurde gesendet an",
     "end_sub_heading": "Klicken Sie auf den Link in der E-Mail, um Ihre E-Mail-Adresse zu bestätigen",
-    "description": "Vielen Dank für die Registrierung! Bitte geben Sie den OTP ein, den wir an Ihre E-Mail-Adresse gesendet haben, um die Registrierung abzuschließen. Überprüfen Sie Ihren Spam-Ordner oder kontaktieren Sie den Unterstützung, wenn Sie die E-Mail nicht erhalten haben.",
+    "description": "Vielen Dank für die Registrierung! Bitte geben Sie den OTP ein, den wir an Ihre E-Mail-Adresse gesendet haben, um die Registrierung abzuschließen. Überprüfen Sie Ihren Spam-Ordner oder kontaktieren Sie den Support, wenn Sie die E-Mail nicht erhalten haben.",
     "label": "OTP eingeben",
-    "login": "Anmelden",
+    "login": "Einloggen",
     "notrecieve": "Nicht erhalten?",
     "sendagain": "Link erneut senden?"
   },
@@ -397,15 +397,15 @@
     "button": "Erledigt"
   },
   "contact_support": {
-    "heading": "Kontakt & Unterstützung",
-    "main_heading": "Ihre Anfrage einreichen",
+    "heading": "Kontakt & Support",
+    "main_heading": "Reichen Sie Ihr Anliegen ein",
     "form_fields": {
       "full_name": "Vollständiger Name",
       "email_address": "E-Mail Adresse",
       "phone_number": "Nummer",
       "reason": "Grund für den Kontakt",
       "message": "Ihre Nachricht",
-      "request_button": "Anfrage einreichen"
+      "request_button": "Anliegen senden"
     }
   },
   "email_tracker": {
@@ -528,7 +528,7 @@
     },
     "link_send_modal": {
       "main_heading": "Link an Mitarbeiter-E-Mail gesendet",
-      "sub_heading": "Danke für Ihre Anmeldung bei Buro. Wir freuen uns, Sie zu haben. Bitte nehmen Sie sich einen Moment Zeit, um sicherzustellen, dass wir Ihre korrekte E-Mail-Adresse haben.",
+      "sub_heading": "Danke für Ihre Einloggen bei Buro. Wir freuen uns, Sie zu haben. Bitte nehmen Sie sich einen Moment Zeit, um sicherzustellen, dass wir Ihre korrekte E-Mail-Adresse haben.",
       "button": "Fertig"
     },
     "create_new_password_modal": {
@@ -1251,7 +1251,7 @@
       "offer_delete": "Bitte Bestätigen die Angebots-ID",
       "offer_ID": "Angebots-ID eingeben",
       "are_you_delete": "Sind Sie sicher, dass Sie dieses Angebot löschen möchten?",
-      "delete_note": "Sind Sie sicher, dass Sie diese Notiz löschen wollen?",
+      "delete_note": "Sind Sie sicher, dass Sie diese Termin löschen wollen?",
       "offer_created": "Operation erfolgreich",
       "record_update_des": "Danke, dass Sie uns auf dem Laufenden halten, wir sind froh, Sie zu haben.",
       "offer_created_des": "Vielen Dank für die Aktualisierung des Angebot. Wir freuen uns, Sie als Kunden zu haben.",
@@ -1394,7 +1394,7 @@
     "content_name": "Titel für Offerte",
     "content_text": "Text für Offerte",
     "general_inquery": "Allgemeine Anfrage",
-    "account_assist": "Account Unterstützung ",
+    "account_assist": "Account Support ",
     "payment_issues": "Rechnungs oder Bezahlungs Schwierigkeiten",
     "Technical_support": "Technical Support ",
     "feedback_suggestion": "Anmerkungen oder Vorschläge ",
@@ -1402,7 +1402,7 @@
     "website_feedback": "Website Feedback",
     "complaint": "Beschwerde",
     "other": "Weiteres",
-    "type_message": "Schreiben Sie Ihre Nachricht hier.",
+    "type_message": "Beschreiben Sie Ihr Anliegen",
     "mark_invoice": "Rechnungen automatisch als überfällig markieren",
     "discount": "Rabatt",
     "update": "Update",
@@ -1485,7 +1485,7 @@
       "button": "Speichern"
     },
     "images_modal": {
-      "heading": "Unterstützende Dokumente",
+      "heading": "Zusätzliche Dokumente",
       "img_tab": "Bilder",
       "link_tab": "Links",
       "title": "20 Bilder können hochgeladen werden",
@@ -1828,7 +1828,7 @@
         "email": "E-Mail",
         "plans": "Pläne",
         "status": "Status",
-        "login": "Anmelden"
+        "login": "Einloggen"
       },
       "card_content": {
         "main_heading": "Kundendetails",
@@ -1909,7 +1909,7 @@
       }
     },
     "support_requests": {
-      "heading": "Unterstützunganfragen",
+      "heading": "Supportanfragen",
       "table_headings": {
         "id": "ID",
         "customer_name": "Kundenname",
