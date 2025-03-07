@@ -2,7 +2,7 @@ import { CKEditorProps } from "@/types";
 import dynamic from "next/dynamic";
 import { Controller } from "react-hook-form";
 
-const CustomCKEditor = dynamic(() => import("./custom-ck-editor-field"), {
+const CustomeCKEditorCalendar = dynamic(() => import("./custom-ck-editor-field-calendar"), {
   ssr: false,
 });
 
@@ -13,6 +13,7 @@ export const CkEditor = ({
   name,
   trigger,
   isTaskEditor,
+  allowEmojis
 }: CKEditorProps) => {
   return (
     <Controller
@@ -21,14 +22,15 @@ export const CkEditor = ({
       defaultValue={defaultValue}
       render={({ field, fieldState: { error } }) => {
         return (
-          <CustomCKEditor
+          <CustomeCKEditorCalendar
+            data={defaultValue}
             field={field}
-            trigger={trigger}
-            name={name}
             id={id}
             type="Editor"
-            data={defaultValue}
             isTaskEditor={isTaskEditor}
+            name={"editor"}
+            trigger={trigger}
+            allowEmojis={allowEmojis}
           />
         );
       }}

@@ -44,7 +44,8 @@ import {
 	TableToolbar,
 	TextTransformation,
 	TodoList,
-	Underline
+	Underline,
+	FontColor
 } from 'ckeditor5';
 
 import 'ckeditor5/ckeditor5.css';
@@ -53,28 +54,27 @@ import 'ckeditor5/ckeditor5.css';
 import { CKEditorBoxProps } from '@/types';
 
 const LICENSE_KEY =
-	'eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3NDI1MTUxOTksImp0aSI6ImRhMmVjNWIzLTc4ODctNDExMy04NzJiLTI2OTc5NDVhNzc2NCIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiLCJzaCJdLCJ3aGl0ZUxhYmVsIjp0cnVlLCJsaWNlbnNlVHlwZSI6InRyaWFsIiwiZmVhdHVyZXMiOlsiKiJdLCJ2YyI6ImQzMjY4OWMwIn0.nec6rN6dfhWJmC1QoOiE_GKVdhI2PyYX2mZ4YqK2cMoT0fHksvP_wNHyBy88nh52G_h204U-nkHKSKzW5lJYKg';
+	'eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3NDI2MDE1OTksImp0aSI6IjRmZDc5MTIzLWRjYTItNDMwNi1iZWNmLTJlMDdjN2ExNzg3MiIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiLCJzaCJdLCJ3aGl0ZUxhYmVsIjp0cnVlLCJsaWNlbnNlVHlwZSI6InRyaWFsIiwiZmVhdHVyZXMiOlsiKiJdLCJ2YyI6ImQwOTE4MjNiIn0.fWS2eI0d985uFgEr-j4y3Md7hldi1FrYX6XkuPxeooOpV5hl6z33codHVhZHs0Gu2utEwlDg03Pvs_NGKKT8zQ';
 
 const CLOUD_SERVICES_TOKEN_URL =
-	'https://lhfbrszl_wkq.cke-cs.com/token/dev/79134eeaf724877048c1e527e8f4ed450d2679233d602eafc267b4b244c6?limit=10';
+	'https://05t55_322dpc.cke-cs.com/token/dev/705625d301de375eea987e590ec04ce70bfaa027a0ebd9d65fac64b6aa2c?limit=10';
 
-export default function CustomeCKEditorNew({
+export default function CustomeCKEditorCalendar({
 	id,
 	field,
 	trigger,
 	data,
 	isTaskEditor,
+	allowEmojis
 }: CKEditorBoxProps) {
 	const editorContainerRef = useRef(null);
 	const editorRef = useRef(null);
 	const [isLayoutReady, setIsLayoutReady] = useState(false);
-
 	useEffect(() => {
 		setIsLayoutReady(true);
 
 		return () => setIsLayoutReady(false);
 	}, []);
-
 	const { editorConfig } = useMemo(() => {
 		if (!isLayoutReady) {
 			return {};
@@ -84,25 +84,28 @@ export default function CustomeCKEditorNew({
 			editorConfig: {
 				toolbar: {
 					items: [
+						"undo",
+						"redo",
 						'heading',
 						'|',
 						'fontSize',
+						// 'fontColor',
 						'|',
 						'bold',
 						'italic',
-						'underline',
+						// 'underline',
 						'|',
-						'emoji',
 						'link',
-						'insertImage',
-						'ckbox',
-						'mediaEmbed',
-						'insertTable',
+						allowEmojis && 'emoji' || '|',
+						// 'insertImage',
+						// 'ckbox',
+						// 'mediaEmbed',
+						// 'insertTable',
 						'blockQuote',
 						'|',
 						'bulletedList',
 						'numberedList',
-						'todoList',
+						// 'todoList',
 						'outdent',
 						'indent'
 					],
@@ -120,6 +123,7 @@ export default function CustomeCKEditorNew({
 					Emoji,
 					Essentials,
 					FontSize,
+					FontColor,
 					Heading,
 					ImageBlock,
 					ImageCaption,
@@ -157,7 +161,7 @@ export default function CustomeCKEditorNew({
 					tokenUrl: CLOUD_SERVICES_TOKEN_URL
 				},
 				fontSize: {
-					options: [10, 12, 14, 'default', 18, 20, 22],
+					options: [7, 8, 10, 12, 14, 16, 18, 20, 22],
 					supportAllValues: true
 				},
 				heading: {
@@ -220,10 +224,7 @@ export default function CustomeCKEditorNew({
 					]
 				},
 				initialData:
-					field.value,
-
-				// initialData:
-				// 	'<h2>Congratulations on setting up CKEditor 5! 🎉</h2>\n<p>\n\tYou\'ve successfully created a CKEditor 5 project. This powerful text editor\n\twill enhance your application, enabling rich text editing capabilities that\n\tare customizable and easy to use.\n</p>\n<h3>What\'s next?</h3>\n<ol>\n\t<li>\n\t\t<strong>Integrate into your app</strong>: time to bring the editing into\n\t\tyour application. Take the code you created and add to your application.\n\t</li>\n\t<li>\n\t\t<strong>Explore features:</strong> Experiment with different plugins and\n\t\ttoolbar options to discover what works best for your needs.\n\t</li>\n\t<li>\n\t\t<strong>Customize your editor:</strong> Tailor the editor\'s\n\t\tconfiguration to match your application\'s style and requirements. Or\n\t\teven write your plugin!\n\t</li>\n</ol>\n<p>\n\tKeep experimenting, and don\'t hesitate to push the boundaries of what you\n\tcan achieve with CKEditor 5. Your feedback is invaluable to us as we strive\n\tto improve and evolve. Happy editing!\n</p>\n<h3>Helpful resources</h3>\n<ul>\n\t<li>📝 <a href="https://portal.ckeditor.com/checkout?plan=free">Trial sign up</a>,</li>\n\t<li>📕 <a href="https://ckeditor.com/docs/ckeditor5/latest/installation/index.html">Documentation</a>,</li>\n\t<li>⭐️ <a href="https://github.com/ckeditor/ckeditor5">GitHub</a> (star us if you can!),</li>\n\t<li>🏠 <a href="https://ckeditor.com">CKEditor Homepage</a>,</li>\n\t<li>🧑‍💻 <a href="https://ckeditor.com/ckeditor-5/demo/">CKEditor 5 Demos</a>,</li>\n</ul>\n<h3>Need help?</h3>\n<p>\n\tSee this text, but the editor is not starting up? Check the browser\'s\n\tconsole for clues and guidance. It may be related to an incorrect license\n\tkey if you use premium features or another feature-related requirement. If\n\tyou cannot make it work, file a GitHub issue, and we will help as soon as\n\tpossible!\n</p>\n',
+					field.value || data || "",
 				licenseKey: LICENSE_KEY,
 				link: {
 					addTargetToExternalLinks: true,
@@ -255,7 +256,8 @@ export default function CustomeCKEditorNew({
 						}
 					]
 				},
-				placeholder: 'Type or paste your content here!',
+				placeholder: translate("common.editor_placeholder"),
+
 				table: {
 					contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties']
 				}
@@ -263,17 +265,72 @@ export default function CustomeCKEditorNew({
 		};
 	}, [isLayoutReady]);
 
-	useEffect(() => {
-		if (editorConfig) {
-			configUpdateAlert(editorConfig);
-		}
-	}, [editorConfig]);
+	// useEffect(() => {
+	// 	if (editorConfig) {
+	// 		configUpdateAlert(editorConfig);
+	// 	}
+	// }, [editorConfig]);
+
+
 
 	return (
 		<div className="main-container-editor">
-			<div className="editor-container editor-container_classic-editor" ref={editorContainerRef}>
-				<div className="editor-container__editor">
-					<div ref={editorRef}>{editorConfig && <CKEditor editor={ClassicEditor} config={editorConfig as any} />}</div>
+			<div className="" ref={editorContainerRef}>
+				<div className="h-full">
+					<div ref={editorRef}>{editorConfig && <CKEditor editor={ClassicEditor} config={editorConfig as any}
+						data={field.value || data || ""}
+
+						onChange={(event, editor) => {
+							field.onChange(editor.getData());
+						}}
+						onReady={(editor) => {
+							if (!editor) {
+								console.error("laoding instance")
+								return;
+							}
+							field.onChange(field.value);
+
+							const ckContent = editor.ui.getEditableElement();
+
+							if (isTaskEditor && ckContent) {
+								// Apply the custom class initially
+								ckContent.classList.add("custom-task-content");
+
+								// Ensure the class persists with a MutationObserver
+								const observer = new MutationObserver(() => {
+									if (!ckContent.classList.contains("custom-task-content")) {
+										ckContent.classList.add("custom-task-content");
+									}
+								});
+
+								observer.observe(ckContent, {
+									attributes: true, // Watch for attribute changes
+									attributeFilter: ["class"], // Specifically monitor the "class" attribute
+								});
+
+								// Reapply class on specific CKEditor events
+								editor.model.document.on("change:data", () => {
+									ckContent.classList.add("custom-task-content");
+								});
+
+								editor.editing.view.document.on("blur", () => {
+									ckContent.classList.add("custom-task-content");
+								});
+
+								editor.editing.view.document.on("focus", () => {
+									ckContent.classList.add("custom-task-content");
+								});
+
+								// Cleanup the observer when the editor is destroyed
+								editor.on("destroy", () => {
+									observer.disconnect();
+								});
+							}
+						}}
+						onError={(error, errorDetails) => {
+							trigger?.(field.name);
+						}}
+					/>}</div>
 				</div>
 			</div>
 		</div>
@@ -284,41 +341,41 @@ export default function CustomeCKEditorNew({
  * This function exists to remind you to update the config needed for premium features.
  * The function can be safely removed. Make sure to also remove call to this function when doing so.
  */
-function configUpdateAlert(config: any) {
-	//@ts-expect-error
-	if (configUpdateAlert.configUpdateAlertShown) {
-		return;
-	}
+// function configUpdateAlert(config: any) {
+// 	//@ts-expect-error
+// 	if (configUpdateAlert.configUpdateAlertShown) {
+// 		return;
+// 	}
 
-	const isModifiedByUser = (currentValue: any, forbiddenValue: any) => {
-		if (currentValue === forbiddenValue) {
-			return false;
-		}
+// 	const isModifiedByUser = (currentValue: any, forbiddenValue: any) => {
+// 		if (currentValue === forbiddenValue) {
+// 			return false;
+// 		}
 
-		if (currentValue === undefined) {
-			return false;
-		}
+// 		if (currentValue === undefined) {
+// 			return false;
+// 		}
 
-		return true;
-	};
+// 		return true;
+// 	};
 
-	const valuesToUpdate = [];
+// 	const valuesToUpdate = [];
 
-	//@ts-expect-error
-	configUpdateAlert.configUpdateAlertShown = true;
+// 	//@ts-expect-error
+// 	configUpdateAlert.configUpdateAlertShown = true;
 
-	if (!isModifiedByUser(config.cloudServices?.tokenUrl, '<YOUR_CLOUD_SERVICES_TOKEN_URL>')) {
-		valuesToUpdate.push('CLOUD_SERVICES_TOKEN_URL');
-	}
+// 	if (!isModifiedByUser(config.cloudServices?.tokenUrl, '<YOUR_CLOUD_SERVICES_TOKEN_URL>')) {
+// 		valuesToUpdate.push('CLOUD_SERVICES_TOKEN_URL');
+// 	}
 
-	if (valuesToUpdate.length) {
-		window.alert(
-			[
-				'Please update the following values in your editor config',
-				'to receive full access to Premium Features:',
-				'',
-				...valuesToUpdate.map(value => ` - ${value}`)
-			].join('\n')
-		);
-	}
-}
+// 	if (valuesToUpdate.length) {
+// 		window.alert(
+// 			[
+// 				'Please update the following values in your editor config',
+// 				'to receive full access to Premium Features:',
+// 				'',
+// 				...valuesToUpdate.map(value => ` - ${value}`)
+// 			].join('\n')
+// 		);
+// 	}
+// }

@@ -93,6 +93,7 @@ export interface CKEditorProps extends BaseFieldProps<Field.ckEditor> {
   isTaskEditor?: boolean;
   control: Control<FieldValues>;
   trigger?: UseFormTrigger<FieldValues>;
+  allowEmojis?: boolean
 }
 
 // CKEditorBoxProps added
@@ -104,6 +105,7 @@ export interface CKEditorBoxProps {
   name?: string;
   type: string;
   isTaskEditor?: boolean;
+  allowEmojis?: boolean
 }
 
 export interface CreditCardInputProps

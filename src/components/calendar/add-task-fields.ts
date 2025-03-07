@@ -335,6 +335,7 @@ export const addTaskFormField: GenerateAddTaskFormField = (
         name: "note",
         isTaskEditor: true,
         control,
+        allowEmojis: true
       },
     },
 

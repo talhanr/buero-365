@@ -818,12 +818,12 @@ input[type="date"] {
 
 
 .main-container-editor {
-	width: fit-content;
+	width: 100%;
 	margin-left: auto;
 	margin-right: auto;
 }
 
-.ck-content {
+/* .ck-content {
 	line-height: 1.6;
 	word-break: break-word;
 }
@@ -831,4 +831,4 @@ input[type="date"] {
 .editor-container_classic-editor .editor-container__editor {
 	min-width: 795px;
 	max-width: 795px;
-}
+} */

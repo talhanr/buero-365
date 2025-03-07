@@ -69,7 +69,7 @@ Font.register({
     },
     {
       src: "/assets/fonts/Poppins-Black.ttf",
-      fontStyle: "black",
+      // fontStyle: "black",
       fontWeight: 800,
     },
   ],

@@ -1,7 +1,7 @@
 import { Form } from "@/base-components/form/form";
 import useAddTask from "@/hooks/calendar/useAddTask";
 import { useRouter } from "next/router";
-import { useOutsideClick } from "@/utils/hooks";
+import { useClickOutsideWithViewportCheck, useOutsideClick } from "@/utils/hooks";
 import { useEffect, useState } from "react";
 
 export interface AddTaskModalProps {
@@ -21,7 +21,7 @@ export const AddContractTask = ({
 }: AddTaskModalProps) => {
   const { locale } = useRouter();
   const handleOutsideClick = onClose ?? (() => {});
-  const ref = useOutsideClick<HTMLDivElement>(handleOutsideClick);
+  const ref = useClickOutsideWithViewportCheck<HTMLDivElement>(handleOutsideClick);
 
   const { fields, onSubmit, handleSubmit, errors } = useAddTask({
     isUpdate,
