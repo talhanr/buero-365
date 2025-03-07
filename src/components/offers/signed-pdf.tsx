@@ -34,7 +34,7 @@ Font.register({
   fonts: [
     {
       src: "/assets/fonts/Poppins-Thin.ttf",
-      fontStyle: "thin",
+      fontStyle: "normal",
       fontWeight: 100,
     },
     {
@@ -44,27 +44,27 @@ Font.register({
     },
     {
       src: "/assets/fonts/Poppins-Medium.ttf",
-      fontStyle: "medium",
+      fontStyle: "normal",
       fontWeight: 500,
     },
     {
       src: "/assets/fonts/Poppins-Light.ttf",
-      fontStyle: "light",
+      fontStyle: "normal",
       fontWeight: 300,
     },
     {
       src: "/assets/fonts/Poppins-SemiBold.ttf",
-      fontStyle: "semibold",
+      fontStyle: "normal",
       fontWeight: 600,
     },
     {
       src: "/assets/fonts/Poppins-Bold.ttf",
-      fontStyle: "bold",
+      fontStyle: "normal",
       fontWeight: 700,
     },
     {
       src: "/assets/fonts/Poppins-Black.ttf",
-      fontStyle: "black",
+      fontStyle: "normal",
       fontWeight: 800,
     },
   ],

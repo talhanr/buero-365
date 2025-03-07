@@ -18,11 +18,8 @@ export const SignatureSubmittedSuccessFully = () => {
         />
       </svg>
       <span className="text-[32px] font-semibold text-[#393939]">
-      Eingereicht
+        Eingereicht
       </span>
-      {/* <span className="text-[16px] font-bold text-[#393939]">
-        Now accept this offer!
-      </span> */}
     </div>
   );
 };

@@ -165,22 +165,6 @@ export const DocumentHeader = ({
                 {createdBy}
               </span>
             </div>
-            {/* {desireDate && (
-              <div className="flex gap-[5px]">
-                <span
-                  className={`text-[${textColor}] text-sm font-medium`}
-                  style={{ color: textColor }}
-                >
-                  {translate("agent.report_contact_fields.desire_date")}:
-                </span>
-                <span
-                  className={`text-[${textColor}] text-sm font-medium`}
-                  style={{ color: textColor }}
-                >
-                  {convertUTCToLocalDate(desireDate)}
-                </span>
-              </div>
-            )} */}
           </div>
         </>
       )}

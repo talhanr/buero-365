@@ -9,12 +9,12 @@ const styles: any = StyleSheet.create({
   h1: {
     fontSize: 11.5,
     fontWeight: 600,
-    fontStyle: "semibold",
+    fontStyle: "normal",
   },
   h2: {
     fontSize: 9.5,
     fontWeight: 600,
-    fontStyle: "semibold",
+    fontStyle: "normal",
   },
   h3: {
     fontSize: 8.5,
@@ -40,7 +40,7 @@ const styles: any = StyleSheet.create({
   },
   strong: {
     fontWeight: 600,
-    fontStyle: "semibold",
+    fontStyle: "normal",
   },
   li: {
     fontSize: 9.5,

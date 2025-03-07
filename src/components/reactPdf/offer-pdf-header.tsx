@@ -7,7 +7,6 @@ export const OfferPdfHeader = ({
   emailTemplateSettings,
   offerDate,
   offerNo,
-  fileType,
   isReverseLogo,
 }: Partial<DocumentHeaderDetailsProps>) => {
   const { logo } = emailTemplateSettings ?? {};
@@ -18,7 +17,6 @@ export const OfferPdfHeader = ({
         display: "flex",
         flexDirection: isReverseLogo ? "row-reverse" : "row",
         alignItems: "center",
-        // backgroundColor: `#${FooterColour}`,
         padding: 20,
         fontFamily: "Poppins",
       }}
@@ -50,11 +48,8 @@ export const OfferPdfHeader = ({
               fontWeight: 400,
               fontStyle: "normal",
               marginRight: 1,
-              // color: `#${textColour}`,
             }}
           >
-            {/* {fileType &&
-              translate(HeaderLabelNr[fileType as keyof typeof HeaderLabel])} */}
             {translate("pdf.label_nr_offer")}
             {translate("pdf.no")}:{" "}
           </Text>
@@ -62,8 +57,7 @@ export const OfferPdfHeader = ({
             style={{
               fontSize: 8,
               fontWeight: 500,
-              fontStyle: "medium",
-              // color: `#${textColour}`,
+              fontStyle: "normal",
             }}
           >
             {offerNo}
@@ -82,20 +76,16 @@ export const OfferPdfHeader = ({
               fontWeight: 400,
               fontStyle: "normal",
               marginRight: 1,
-              // color: `#${textColour}`,
             }}
           >
-            {/* {(fileType &&
-              translate(HeaderLabel[fileType as keyof typeof HeaderLabel])) || */}
             {translate("pdf.label_create")}
-            {/* } */} {translate("pdf.date")}:{" "}
+            {translate("pdf.date")}:{" "}
           </Text>
           <Text
             style={{
               fontSize: 8,
               fontWeight: 500,
-              fontStyle: "medium",
-              // color: `#${textColour}`,
+              fontStyle: "normal",
             }}
           >
             {pdfDateFormat(offerDate || "", "de")}
@@ -108,7 +98,6 @@ export const OfferPdfHeader = ({
               fontWeight: 400,
               fontStyle: "normal",
               marginRight: 1,
-              // color: `#${textColour}`,
             }}
           >
             {translate("pdf.created_by")}:{" "}
@@ -117,8 +106,7 @@ export const OfferPdfHeader = ({
             style={{
               fontSize: 8,
               fontWeight: 500,
-              fontStyle: "medium",
-              // color: `#${textColour}`,
+              fontStyle: "normal",
             }}
           >
             {createdBy}

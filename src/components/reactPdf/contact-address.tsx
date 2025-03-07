@@ -1,7 +1,6 @@
 import { Text, View } from "@react-pdf/renderer";
 import { textBase } from "./style-sheet";
 import { ContactDetailsProps } from "@/types";
-import { Country } from "./address-details";
 import { GenderLabel } from "@/utils/static";
 
 export const ContactAddress = ({

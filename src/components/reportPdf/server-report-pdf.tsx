@@ -28,7 +28,6 @@ export interface HouseDetailObjectProps {
   quantity?: number;
 }
 
-// const fontPath = path.resolve("./assets/fonts");
 const basePath = process.env.NEXT_PUBLIC_API_DOMAIN;
 
 Font.register({
@@ -36,37 +35,37 @@ Font.register({
   fonts: [
     {
       src: `${basePath}/assets/fonts/Poppins-Thin.ttf`,
-      fontStyle: "thin",
+      // fontStyle: "thin",
       fontWeight: 100,
     },
     {
       src: `${basePath}/assets/fonts/PoppinsRegular.ttf`,
-      fontStyle: "normal",
+      // fontStyle: "normal",
       fontWeight: 400,
     },
     {
       src: `${basePath}/assets/fonts/Poppins-Medium.ttf`,
-      fontStyle: "medium",
+      // fontStyle: "medium",
       fontWeight: 500,
     },
     {
       src: `${basePath}/assets/fonts/Poppins-Light.ttf`,
-      fontStyle: "light",
+      // fontStyle: "light",
       fontWeight: 300,
     },
     {
       src: `${basePath}/assets/fonts/Poppins-SemiBold.ttf`,
-      fontStyle: "semibold",
+      // fontStyle: "semibold",
       fontWeight: 600,
     },
     {
       src: `${basePath}/assets/fonts/Poppins-Bold.ttf`,
-      fontStyle: "bold",
+      // fontStyle: "bold",
       fontWeight: 700,
     },
     {
       src: `${basePath}/assets/fonts/Poppins-Black.ttf`,
-      fontStyle: "black",
+      // fontStyle: "black",
       fontWeight: 800,
     },
   ],
