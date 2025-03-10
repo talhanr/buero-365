@@ -90,14 +90,14 @@ export const updateFollowUp: AsyncThunk<boolean, object, object> | any =
     const { data, router, setError, translate } = args as any;
 
     try {
-      let apiData = { ...data };
-      apiData = {
-        ...apiData,
-        customerType: staticEnums["CustomerType"][data?.customerType],
-      };
-      if (staticEnums["CustomerType"][data.customerType] == 0)
-        delete apiData["companyName"];
-      await apiServices.updateFollowUp(apiData);
+      // let apiData = { ...data };
+      // apiData = {
+      //   ...apiData,
+      //   customerType: staticEnums["CustomerType"][data?.customerType],
+      // };
+      // if (staticEnums["CustomerType"][data.customerType] == 0)
+      //   delete apiData["companyName"];
+      await apiServices.updateFollowUp(data);
       return true;
     } catch (e: any) {
       thunkApi.dispatch(setErrorMessage(e?.data?.message));
