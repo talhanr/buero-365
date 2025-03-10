@@ -6,16 +6,20 @@ import { useRouter } from "next/router";
 import { useAppDispatch, useAppSelector } from "../useRedux";
 import { generateAddFollowUpValidation } from "@/validation/followUpSchema";
 import { AddFollowUpFormField } from "@/components/follow-up/fields/add-follow-up-fields";
-import { createFollowUp, readFollowUp } from "@/api/slices/followUp/followUp";
+import { createFollowUp, readFollowUp, readFollowUpDetail, updateFollowUp } from "@/api/slices/followUp/followUp";
 import { useEffect, useMemo } from "react";
 import { readFollowUpSettings } from "@/api/slices/settingSlice/settings";
 import { readLead } from "@/api/slices/lead/leadSlice";
 import { readCustomer } from "@/api/slices/customer/customerSlice";
+import { AddFollowUp } from "@/enums/follow-up";
+import { FollowUps } from "@/types/follow-up";
+import { formatDateToCustomFormat } from "@/utils/utility";
 
 export const useAddFollowUp = (
   handleFollowUps: Function,
   handleAllCustomers: Function,
-  handleAllLeads: Function
+  handleAllLeads: Function,
+  isUpdate?: boolean
 ) => {
   const { t: translate } = useTranslation();
   const router = useRouter();
@@ -24,6 +28,7 @@ export const useAddFollowUp = (
   const { lead } = useAppSelector((state) => state.lead);
   const { loading, error } = useAppSelector((state) => state.followUp);
   const { followUps } = useAppSelector((state) => state.settings);
+  const { modal: { data: id } } = useAppSelector((state) => state.global);
 
   useEffect(() => {
     dispatch(
@@ -31,6 +36,7 @@ export const useAddFollowUp = (
     );
     dispatch(readFollowUpSettings({}));
   }, []);
+
 
   const schema = generateAddFollowUpValidation(translate);
   const {
@@ -40,11 +46,31 @@ export const useAddFollowUp = (
     setError,
     watch,
     formState: { errors },
+    reset
   } = useForm<FieldValues>({
     resolver: yupResolver<FieldValues>(schema),
   });
+  useEffect(() => {
+    if (isUpdate && id) {
+      dispatch(readFollowUpDetail({ params: { filter: id } })).then((response: {
+        payload: boolean | FollowUps
+      }) => {
+        if (typeof response.payload !== "boolean") {
+          reset({
+            [AddFollowUp.selectCustomer]: response.payload.customer.id,
+            [AddFollowUp.title]: response.payload.title,
+            [AddFollowUp.selectLead]: response.payload.lead.id,
+            [AddFollowUp.dateAndTime]: formatDateToCustomFormat(response.payload.dateTime, "YYYY-MM-DD HH:mm"),
+            [AddFollowUp.followUpType]: response.payload.type,
+            [AddFollowUp.addititionalDetails]: response.payload.additionalDetails,
+          })
+        }
 
+      })
+    }
+  }, [isUpdate]);
   const customerID = watch("customer");
+
 
   useMemo(() => {
     if (customerID) {
@@ -63,14 +89,31 @@ export const useAddFollowUp = (
   });
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
-    const response = await dispatch(
-      createFollowUp({ data, router, setError, translate })
-    );
-    if (response?.payload) {
-      handleFollowUps();
-      dispatch(readFollowUp({ params: { filter: { status: "10" } } }));
-      if (router.pathname === "/dashboard")
-        dispatch(readDashboard({ params: { filter: { month: 1 } } }));
+    if (!isUpdate) {
+      const response = await dispatch(
+        createFollowUp({ data, router, setError, translate })
+      );
+      if (response?.payload) {
+        handleFollowUps();
+        dispatch(readFollowUp({ params: { filter: { status: "10" } } }));
+        if (router.pathname === "/dashboard")
+          dispatch(readDashboard({ params: { filter: { month: 1 } } }));
+      }
+    } else {
+      const apiData = {
+        ...data,
+        id: id,
+        [AddFollowUp.dateAndTime]: new Date(data[AddFollowUp.dateAndTime]).toISOString()
+      }
+      const response = await dispatch(
+        updateFollowUp({ data: apiData, router, setError, translate })
+      );
+      if (response?.payload) {
+        handleFollowUps();
+        dispatch(readFollowUp({ params: { filter: { status: "10" } } }));
+        if (router.pathname === "/dashboard")
+          dispatch(readDashboard({ params: { filter: { month: 1 } } }));
+      }
     }
   };
 

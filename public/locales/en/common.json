@@ -2065,6 +2065,7 @@
     },
     "add_follow_up": {
       "heading": "Add Follow up",
+      "update_followup_heading":"Update Follow up",
       "select_customer": "Select Customer",
       "title": "Enter Title",
       "select_lead": "Select Lead",
