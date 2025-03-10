@@ -8,6 +8,7 @@ import { FollowUpsProps } from "@/types/follow-up";
 const AllFollowUpsTable = ({
   onClose,
   handleFollowUpsDetails,
+  handleFollowUpUpdate
 }: FollowUpsProps) => {
   return (
     <BaseModal
@@ -21,7 +22,7 @@ const AllFollowUpsTable = ({
           className="absolute right-5 top-5 cursor-pointer"
           onClick={onClose}
         />
-        <FollowUpsTable handleFollowUpsDetails={handleFollowUpsDetails} />
+        <FollowUpsTable handleFollowUpsDetails={handleFollowUpsDetails} handleFollowUpUpdate={handleFollowUpUpdate}/>
       </div>
     </BaseModal>
   );

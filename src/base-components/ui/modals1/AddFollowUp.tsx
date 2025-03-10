@@ -12,9 +12,10 @@ const AddFollowUp = ({
   handleFollowUps,
   handleAllCustomers,
   handleAllLeads,
+  isUpdate
 }: AddFollowUpProps) => {
   const { fields, onSubmit, handleSubmit, errors, error, translate } =
-    useAddFollowUp(handleFollowUps, handleAllCustomers, handleAllLeads);
+    useAddFollowUp(handleFollowUps, handleAllCustomers, handleAllLeads, isUpdate);
 
   return (
     <BaseModal
@@ -31,7 +32,7 @@ const AddFollowUp = ({
           />
 
           <p className="text-2xl font-medium mb-5 border-b border-b-[#000] border-opacity-10 pb-5">
-            {translate("follow_up.add_follow_up.heading")}
+            {isUpdate ? translate("follow_up.add_follow_up.update_followup_heading") : translate("follow_up.add_follow_up.heading")}
           </p>
 
           <Form

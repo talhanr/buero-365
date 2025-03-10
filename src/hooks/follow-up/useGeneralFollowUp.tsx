@@ -71,7 +71,9 @@ const useGeneralFollowUp = () => {
     dispatch(readFollowUpDetail({ params: { filter: id } }));
     dispatch(updateModalType({ type: ModalType.FOLLOW_UPS_DETAILS, data: id }));
   };
-
+  const handleFollowUpUpdate = (id: string) => {
+    dispatch(updateModalType({ type: ModalType.UPDATE_FOLLOW_UP, data: id }));
+  };
   const handleAddPostPonedNote = () => {
     dispatch(updateModalType({ type: ModalType.ADD_POSTSPONED_NOTE }));
   };
@@ -138,6 +140,7 @@ const useGeneralFollowUp = () => {
       <AllFollowUpsTable
         onClose={onClose}
         handleFollowUpsDetails={handleFollowUpsDetails}
+        handleFollowUpUpdate={handleFollowUpUpdate}
       />
     ),
     [ModalType.FOLLOW_UPS_DETAILS]: (
@@ -147,6 +150,16 @@ const useGeneralFollowUp = () => {
         handleAddRemarks={handleAddRemarks}
         status={markUpStatus}
         followUpDetails={followUpDetails}
+      />
+    ),
+    [ModalType.UPDATE_FOLLOW_UP]: (
+      <AddFollowUp
+        onClose={onClose}
+        handleFollowUps={handleFollowUps}
+        handleAllCustomers={handleAllCustomers}
+        handleAllLeads={handleAllLeads}
+        isUpdate={true}
+
       />
     ),
     [ModalType.ADD_POSTSPONED_NOTE]: (
@@ -167,6 +180,8 @@ const useGeneralFollowUp = () => {
         handleFollowUps={handleFollowUps}
         handleAllCustomers={handleAllCustomers}
         handleAllLeads={handleAllLeads}
+        isUpdate={false}
+
       />
     ),
     [ModalType.ALL_CUSTOMERS_LIST]: (

@@ -1584,7 +1584,7 @@ export const getKitchenRoom = (lang: string, room?: KitchenDetailsProps) => {
     if (ln in lnContent && "kitchen_washingMachine" in lnContent[ln]) {
       const name =
         lnContent[ln][
-          "kitchen_washingMachine" as keyof (typeof lnContent)["en"]
+        "kitchen_washingMachine" as keyof (typeof lnContent)["en"]
         ];
       items.push({
         icon: "https://kaufes-dev-v2.s3.me-south-1.amazonaws.com/Abbruchfuchs-wash-machine.png",
@@ -1710,9 +1710,8 @@ export const formatTimeDifference = (minutes: number) => {
     if (hours > 0) {
       timeString += ` ${translate("common.and")} `;
     }
-    timeString += `${remainingMinutes} ${translate("common.minute")}${
-      remainingMinutes > 1 ? "s" : ""
-    }`;
+    timeString += `${remainingMinutes} ${translate("common.minute")}${remainingMinutes > 1 ? "s" : ""
+      }`;
   }
 
   return timeString;
@@ -1763,7 +1762,9 @@ export function formatDateTime(item: string) {
   };
   return date.toLocaleTimeString([], options);
 }
-
+export function formatDateToCustomFormat(date: string, format: string) {
+  return moment(date).format(format);
+}
 export function getStatusColor(status: string) {
   if (staticEnums["LeadStatus"][status] == staticEnums["LeadStatus"]["Open"])
     return "#4A13E7";

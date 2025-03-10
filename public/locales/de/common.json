@@ -325,7 +325,6 @@
       "contact_supports": "Support"
     }
   },
-
   "customers": {
     "title": "Kunden",
     "tab_heading": "Kunden Details",
@@ -1192,7 +1191,6 @@
       "additional_detail": "Zusätzliche Details"
     }
   },
-
   "common": {
     "modals": {
       "deactivate_company": "Möchten Sie dieses Unternehmen deaktivieren, ",
@@ -1784,7 +1782,6 @@
       "mar": "Mär",
       "apr": "Apr"
     },
-
     "overview": {
       "main_heading": "Übersicht",
       "subscriber": "Aktive Abonnenten",
@@ -1876,7 +1873,6 @@
       "detail_heading": "Pläne Details",
       "add_heading": "Neuen Pläne hinzufügen",
       "plans_name": "Planname",
-
       "pricing": "Preisgestaltung monatlich",
       "annually_discount": "Jährlicher Rabatt(%)",
       "number_of_employees": "Anzahl der Mitarbeiter",
@@ -1894,7 +1890,6 @@
       "enable_watermark": "Wasserzeichen aktivieren",
       "enable_api": "API aktivieren"
     },
-
     "payment_history": {
       "heading": "Zahlungshistorie",
       "table_headings": {
@@ -2062,6 +2057,7 @@
     },
     "add_follow_up": {
       "heading": "Follow-up erstellen",
+      "update_followup_heading": "Follow-up Bearbeiten",
       "select_customer": "Kunden auswählen",
       "title": "Titel eingeben",
       "select_lead": "Anfragen-ID wählen",
@@ -2646,7 +2642,6 @@
     "all_day": "Ganztägig",
     "all_day_event": "Ganztägige Veranstaltung",
     "is_contract_task_des": "Möchten Sie eine Aufgabe erstellen?",
-
     "tab_headings": {
       "day": "Tag",
       "week": "Woche",
