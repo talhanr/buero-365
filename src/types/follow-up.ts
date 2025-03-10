@@ -145,6 +145,7 @@ export interface FollowUpDetailsProps {
     neutral: boolean;
   };
   followUpDetails: FollowUps;
+  handleFollowUpUpdate: (id:string) => void;
 }
 
 export interface FollowUpsTableProps {

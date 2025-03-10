@@ -5,6 +5,7 @@ import crossIcon from "@/assets/svgs/cross_icon.svg";
 import { FollowUpDetailsProps } from "@/types/follow-up";
 import { formatAddress, formatDate } from "@/utils/utility";
 import { BaseModal } from "@/base-components/ui/modals/base-modal";
+import { EditIcon } from "@/assets/svgs/components/edit-icon";
 
 export interface details {
   label: string;
@@ -17,6 +18,7 @@ const FollowUpDetails = ({
   handleAddRemarks,
   status,
   followUpDetails,
+  handleFollowUpUpdate
 }: FollowUpDetailsProps) => {
   const { t: translate } = useTranslation();
 
@@ -165,6 +167,13 @@ const FollowUpDetails = ({
                 {translate("follow_up.mark_as_complete")}
               </span>
             )}
+            <span
+              onClick={() => handleFollowUpUpdate(followUpDetails?.id)}
+              className="border border-[#C7C7C7] rounded-lg flex items-center gap-x-3 pl-4 pr-2 py-[6px] cursor-pointer "
+            >
+              <EditIcon />
+              {translate("common.update")}
+            </span>
 
             {followUpDetails?.isCompleted && (
               <span className="border border-[#C7C7C7] rounded-lg flex items-center gap-x-3 pl-4 pr-2 py-[6px] cursor-default ">
