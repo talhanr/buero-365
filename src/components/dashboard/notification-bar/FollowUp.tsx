@@ -94,12 +94,15 @@ export const FollowUpNotificationBar = ({
   const handleLeadDetail = () => {
     dispatch(updateModalType(ModalType.SELECTED_LEADS_DETAIL));
   };
-
+  const handleFollowUpUpdate = (id: string) => {
+    dispatch(updateModalType({ type: ModalType.UPDATE_FOLLOW_UP, data: id }));
+  };
   const MODAL_CONFIG: ModalConfigType = {
     [ModalType.FOLLOW_UPS]: (
       <FollowUps
         onClose={onClose}
         handleFollowUpsDetails={handleFollowUpsDetails}
+        handleFollowUpUpdate={handleFollowUpUpdate}
       />
     ),
     [ModalType.FOLLOW_UPS_DETAILS]: (
@@ -109,6 +112,17 @@ export const FollowUpNotificationBar = ({
         handleAddRemarks={handleAddRemarks}
         status={status}
         followUpDetails={followUpDetails}
+        handleFollowUpUpdate={handleFollowUpUpdate}
+      />
+    ),
+    [ModalType.UPDATE_FOLLOW_UP]: (
+      <AddFollowUp
+        onClose={onClose}
+        handleFollowUps={handleFollowUps}
+        handleAllCustomers={handleAllCustomers}
+        handleAllLeads={handleAllLeads}
+        isUpdate={true}
+
       />
     ),
     [ModalType.ADD_POSTSPONED_NOTE]: (

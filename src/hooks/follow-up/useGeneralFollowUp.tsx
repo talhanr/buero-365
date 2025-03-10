@@ -150,6 +150,8 @@ const useGeneralFollowUp = () => {
         handleAddRemarks={handleAddRemarks}
         status={markUpStatus}
         followUpDetails={followUpDetails}
+        handleFollowUpUpdate={handleFollowUpUpdate}
+
       />
     ),
     [ModalType.UPDATE_FOLLOW_UP]: (
