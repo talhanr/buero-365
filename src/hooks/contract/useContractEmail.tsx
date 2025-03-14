@@ -36,7 +36,7 @@ export const useContractEmail = (backRouteHandler: Function) => {
         contractDetails?.offerID?.content?.confirmationContent
           ?.attachments as string[]
       )) ||
-      []
+    []
   );
 
   const schema = generateContractEmailValidationSchema(translate);
@@ -69,10 +69,10 @@ export const useContractEmail = (backRouteHandler: Function) => {
       subject:
         contractDetails?.title ||
         "" +
-          " " +
-          contractDetails?.contractNumber +
-          " " +
-          contractDetails?.offerID?.createdBy?.company?.companyName,
+        " " +
+        contractDetails?.contractNumber +
+        " " +
+        contractDetails?.createdBy?.company?.companyName || contractDetails?.offerID?.createdBy?.company?.companyName,
       description:
         contractDetails?.offerID?.content?.confirmationContent?.body || "",
       pdf: contractDetails?.offerID?.content?.confirmationContent?.attachments,
@@ -88,10 +88,10 @@ export const useContractEmail = (backRouteHandler: Function) => {
         subject:
           selectedContent?.confirmationContent?.title ||
           "" +
-            " " +
-            contractDetails?.contractNumber +
-            " " +
-            contractDetails?.offerID?.createdBy?.company?.companyName,
+          " " +
+          contractDetails?.contractNumber +
+          " " +
+          contractDetails?.createdBy?.company?.companyName || contractDetails?.offerID?.createdBy?.company?.companyName,
         description: selectedContent?.confirmationContent?.body || "",
         pdf: selectedContent?.confirmationContent?.attachments,
       });

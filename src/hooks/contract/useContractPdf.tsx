@@ -133,8 +133,8 @@ export const useContractPdf = () => {
           let discountPercentage;
           if (
             staticEnums["DiscountType"][
-              contractDetails?.offerID
-                ?.discountType as keyof (typeof staticEnums)["DiscountType"]
+            contractDetails?.offerID
+              ?.discountType as keyof (typeof staticEnums)["DiscountType"]
             ] === 1
           ) {
             discountPercentage =
@@ -155,18 +155,18 @@ export const useContractPdf = () => {
               offerNo: contractDetails?.contractNumber,
               emailStatus: contractDetails?.contractStatus,
               contractTitle: contractDetails?.title,
-              worker: contractDetails?.offerID?.createdBy?.fullName,
+              worker: contractDetails?.createdBy?.fullName || contractDetails?.offerID?.createdBy?.fullName,
             },
             headerDetails: {
               offerNo: contractDetails?.contractNumber,
               offerDate: contractDetails?.createdAt,
-              createdBy: contractDetails?.offerID?.createdBy?.fullName,
+              createdBy: contractDetails?.createdBy?.fullName || contractDetails?.offerID?.createdBy?.fullName,
               logo: emailTemplate?.payload?.logo,
               emailTemplateSettings: emailTemplate?.payload,
               fileType: "contract",
               isReverseLogo: template.payload.Template?.order,
               companyName:
-                contractDetails?.offerID?.createdBy?.company?.companyName,
+                contractDetails?.createdBy?.company?.companyName || contractDetails?.offerID?.createdBy?.company?.companyName,
             },
             contactAddress: {
               address: {
@@ -375,7 +375,7 @@ export const useContractPdf = () => {
               " " +
               contractDetails?.contractNumber +
               " " +
-              contractDetails?.offerID?.createdBy?.company?.companyName,
+              contractDetails?.createdBy?.company?.companyName || contractDetails?.offerID?.createdBy?.company?.companyName,
             description:
               contractDetails?.offerID?.content?.confirmationContent?.body,
             attachments:
@@ -408,11 +408,10 @@ export const useContractPdf = () => {
       const url = mergedPdfUrl;
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${
-        contractDetails?.offerID?.createdBy?.company?.companyName +
+      a.download = `${contractDetails?.createdBy?.company?.companyName || contractDetails?.offerID?.createdBy?.company?.companyName +
         "-" +
         contractDetails?.contractNumber
-      }.pdf`;
+        }.pdf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
