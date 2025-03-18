@@ -112,6 +112,7 @@ export const Calendar = () => {
   };
 
   const updateDateDisplay = (date: Date, viewType: ViewType) => {
+
     let formattedDate = "";
     if (viewType === "timeGridDay") {
       const currentDate = calendarDayDateFormat(
@@ -398,6 +399,10 @@ export const Calendar = () => {
         firstDay={1}
         moreLinkText={translate("calendar.more_text")}
         moreLinkClick={(info) => {
+          const currentDate = calendarDayDateFormat(
+            info.date.toString(),
+            router.locale as string
+          );
           info.jsEvent.preventDefault();
           info.jsEvent.stopPropagation();
 
@@ -438,7 +443,7 @@ export const Calendar = () => {
             };
           });
 
-          handleMoreTasks(moreTasks, moreModalDate);
+          handleMoreTasks(moreTasks, currentDate);
         }}
         eventClick={(info) => {
           setIsModalOpen(false);
