@@ -7,19 +7,19 @@ const styles = StyleSheet.create({
   },
   headingText: {
     fontSize: 10,
-    fontStyle: "medium",
+    // fontStyle: "medium",
     fontWeight: 500,
     color: "#4A13E7",
   },
   columHeading: {
     fontSize: 8,
-    fontStyle: "medium",
+    // fontStyle: "medium",
     fontWeight: 500,
     color: "#000",
   },
   textBase: {
     fontSize: 7,
-    fontStyle: "normal",
+    // fontStyle: "normal",
     fontWeight: 400,
     color: "#404040",
   },

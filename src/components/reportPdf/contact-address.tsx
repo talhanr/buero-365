@@ -36,13 +36,13 @@ const styles = StyleSheet.create({
   headingText: {
     fontSize: 8,
     fontWeight: 600,
-    fontStyle: "semibold",
+    // fontStyle: "semibold",
   },
   textBase: {
     color: "#000",
     fontSize: 8,
     fontWeight: 500,
-    fontStyle: "medium",
+    // fontStyle: "medium",
   },
 });
 

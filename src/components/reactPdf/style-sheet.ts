@@ -77,7 +77,7 @@ export const {
     color: "#000",
     fontSize: 8,
     fontWeight: 500,
-    fontStyle: "medium",
+    // fontStyle: "medium",
   },
   textSmall: {
     color: "#000",
