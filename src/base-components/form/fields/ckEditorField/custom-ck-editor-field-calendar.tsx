@@ -87,14 +87,14 @@ export default function CustomeCKEditorCalendar({
 						"undo",
 						"redo",
 						'heading',
-						'|',
+						// '|',
 						'fontSize',
-						// 'fontColor',
-						'|',
+						// '|',
 						'bold',
 						'italic',
 						// 'underline',
-						'|',
+						'fontColor',
+						// '|',
 						'link',
 						allowEmojis && 'emoji' || '|',
 						// 'insertImage',
@@ -102,14 +102,15 @@ export default function CustomeCKEditorCalendar({
 						// 'mediaEmbed',
 						// 'insertTable',
 						'blockQuote',
-						'|',
+						// '|',
 						'bulletedList',
 						'numberedList',
 						// 'todoList',
-						'outdent',
-						'indent'
+						// 'outdent',
+						// 'indent',
+						// 'table'
 					],
-					shouldNotGroupWhenFull: false
+					shouldNotGroupWhenFull: true
 				},
 				plugins: [
 					Autoformat,
