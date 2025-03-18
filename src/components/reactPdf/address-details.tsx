@@ -13,7 +13,7 @@ const styles = StyleSheet.create({
   header: {
     fontSize: 12,
     fontWeight: 700,
-    fontStyle: "semibold",
+    // fontStyle: "semibold",
     color: "#000",
     paddingBottom: 3,
     borderBottomWidth: 2,
@@ -96,7 +96,7 @@ export const AddressDetails = ({
             style={{
               fontSize: 10,
               fontWeight: 500,
-              fontStyle: "medium",
+              // fontStyle: "medium",
               color: "#000",
               width: '20%',
             }}
@@ -107,7 +107,7 @@ export const AddressDetails = ({
             style={{
               fontSize: 10,
               fontWeight: 400,
-              fontStyle: "normal",
+              // fontStyle: "normal",
               color: "#000",
               width: '80%'
             }}
@@ -128,7 +128,7 @@ export const AddressDetails = ({
                   style={{
                     fontSize: 8,
                     fontWeight: 500,
-                    fontStyle: "medium",
+                    // fontStyle: "medium",
                     color: "#000",
                   }}
                 >
@@ -140,7 +140,7 @@ export const AddressDetails = ({
                   style={{
                     fontSize: 8,
                     fontWeight: 400,
-                    fontStyle: "normal",
+                    // fontStyle: "normal",
                     color: "#000",
                     paddingRight: 30,
                   }}
@@ -169,7 +169,7 @@ export const AddressDetails = ({
           style={{
             fontSize: 10,
             fontWeight: 500,
-            fontStyle: "medium",
+            // fontStyle: "medium",
             color: "#000",
             width: "25%",
           }}
@@ -182,7 +182,7 @@ export const AddressDetails = ({
             style={{
               fontSize: 7,
               fontWeight: 500,
-              fontStyle: "medium",
+              // fontStyle: "medium",
               color: "#000",
             }}
           >

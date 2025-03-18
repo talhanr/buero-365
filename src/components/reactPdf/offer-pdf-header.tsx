@@ -48,7 +48,7 @@ export const OfferPdfHeader = ({
             style={{
               fontSize: 8,
               fontWeight: 400,
-              fontStyle: "normal",
+              // fontStyle: "normal",
               marginRight: 1,
               // color: `#${textColour}`,
             }}
@@ -62,7 +62,7 @@ export const OfferPdfHeader = ({
             style={{
               fontSize: 8,
               fontWeight: 500,
-              fontStyle: "medium",
+              // fontStyle: "medium",
               // color: `#${textColour}`,
             }}
           >
@@ -80,7 +80,7 @@ export const OfferPdfHeader = ({
             style={{
               fontSize: 8,
               fontWeight: 400,
-              fontStyle: "normal",
+              // fontStyle: "normal",
               marginRight: 1,
               // color: `#${textColour}`,
             }}
@@ -94,7 +94,7 @@ export const OfferPdfHeader = ({
             style={{
               fontSize: 8,
               fontWeight: 500,
-              fontStyle: "medium",
+              // fontStyle: "medium",
               // color: `#${textColour}`,
             }}
           >
@@ -106,7 +106,7 @@ export const OfferPdfHeader = ({
             style={{
               fontSize: 8,
               fontWeight: 400,
-              fontStyle: "normal",
+              // fontStyle: "normal",
               marginRight: 1,
               // color: `#${textColour}`,
             }}
@@ -117,7 +117,7 @@ export const OfferPdfHeader = ({
             style={{
               fontSize: 8,
               fontWeight: 500,
-              fontStyle: "medium",
+              // fontStyle: "medium",
               // color: `#${textColour}`,
             }}
           >
