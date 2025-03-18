@@ -24,4 +24,5 @@ export interface OfferTabsSectionTypes {
   icon: string;
   onScroll?: (id: number) => void;
   onItemSelected?: (id: string) => void;
+  isDisabled?:boolean
 }
