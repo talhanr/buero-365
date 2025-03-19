@@ -1,10 +1,14 @@
 import { CKEditorProps } from "@/types";
 import dynamic from "next/dynamic";
+import { useState } from "react";
 import { Controller } from "react-hook-form";
 
-const CustomeCKEditorCalendar = dynamic(() => import("./custom-ck-editor-field-calendar"), {
-  ssr: false,
-});
+const CustomeCKEditorCalendar = dynamic(
+  () => import("./custom-ck-editor-field-calendar"),
+  {
+    ssr: false,
+  }
+);
 
 export const CkEditor = ({
   id,
@@ -13,8 +17,9 @@ export const CkEditor = ({
   name,
   trigger,
   isTaskEditor,
-  allowEmojis
+  allowEmojis,
 }: CKEditorProps) => {
+  const [isEditorLoaded, setIsEditorLoaded] = useState(false);
   return (
     <Controller
       name={name}
@@ -22,16 +27,31 @@ export const CkEditor = ({
       defaultValue={defaultValue}
       render={({ field, fieldState: { error } }) => {
         return (
-          <CustomeCKEditorCalendar
-            data={defaultValue}
-            field={field}
-            id={id}
-            type="Editor"
-            isTaskEditor={isTaskEditor}
-            name={"editor"}
-            trigger={trigger}
-            allowEmojis={allowEmojis}
-          />
+          <>
+            {!isEditorLoaded && (
+              <div className="flex items-center justify-center h-40 bg-gray-100 rounded-md">
+                <span className="animate-spin border-4 border-gray-300 border-t-blue-500 rounded-full w-10 h-10"></span>
+                <p className="ml-2 text-gray-600">Loading Editor...</p>
+              </div>
+            )}
+
+            <CustomeCKEditorCalendar
+              data={defaultValue}
+              field={{
+                ...field,
+                onChange: (value: string) => {
+                  field.onChange(value);
+                  setIsEditorLoaded(true);
+                },
+              }}
+              id={id}
+              type="Editor"
+              isTaskEditor={isTaskEditor}
+              name={"editor"}
+              trigger={trigger}
+              allowEmojis={allowEmojis}
+            />
+          </>
         );
       }}
     />

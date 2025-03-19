@@ -713,13 +713,13 @@ const useContract = () => {
                               <br />
                               
                               ${
-                                serviceItem?.length > 0
+                                false && serviceItem?.length > 0
                                   ? `
                                 <span style="font-size: 16px; font-weight: 600; color: #4A13E7;">
                                   ${translate("services.service_detail_tab")}
                                 </span>
                               
-                                <div style="display: flex; flex-direction: column; gap: 12px; margin-top:8px">
+                                <div style="background-color: #ccc; margin-top:8px">
                                   ${serviceItem
                                     ?.map(
                                       (item: any, index: number) => `
@@ -817,91 +817,239 @@ const useContract = () => {
                               `
                                   : ""
                               }
-                    </div>
+
+                              ${
+                                serviceItem?.length > 0
+                                  ? `<span style="font-size: 16px; font-weight: 600; color: #4A13E7;">
+                                        ${translate(
+                                          "services.service_detail_tab"
+                                        )}
+                                     </span>
+                                     
+                                     <table style="width: 100%; border-collapse: separate; border-spacing: 0; border: 0px solid black; margin-top: 8px;">
+                                       <tbody>
+                                         ${serviceItem
+                                           ?.map(
+                                             (item: any, index: number) => `
+                                             <tr>
+                                               <td style="padding: 8px; background-color: #F6F7F8; border: 0px solid black;">
+                                                 <div key=${index} style="padding:8px; border-radius: 4px;">
+                                                   <div style="display: flex; gap: 8px;">
+                                                     <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
+                                                       ${translate(
+                                                         "common.title"
+                                                       )}:&nbsp;&nbsp;
+                                                     </span>
+                                                     <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
+                                                       ${item?.serviceTitle}
+                                                     </span>
+                                                   </div>
+                              
+                                                   ${
+                                                     item?.description
+                                                       ? `<div style="">
+                                                            <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
+                                                              ${translate(
+                                                                "pdf.description"
+                                                              )}:&nbsp;&nbsp;
+                                                            </span>
+                                                            <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
+                                                              ${
+                                                                item?.description
+                                                              }
+                                                            </span>
+                                                          </div>`
+                                                       : ""
+                                                   }
+                              
+                                                   <div style="">
+                                                      ${
+                                                        item?.count
+                                                          ? `<span style="">
+                                                              <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
+                                                                ${translate(
+                                                                  "contracts.service_details.count"
+                                                                )}:&nbsp;&nbsp;
+                                                              </span>
+                                                              <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
+                                                                ${item?.count}&nbsp;&nbsp;&nbsp;&nbsp;
+                                                              </span>
+                                                            </span>`
+                                                          : ""
+                                                      }
+                                                      ${
+                                                        item?.unit
+                                                          ? `<span>
+                                                              <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
+                                                                ${translate(
+                                                                  "contracts.service_details.unit"
+                                                                )}:&nbsp;&nbsp;
+                                                              </span>
+                                                              <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
+                                                                ${item?.unit}&nbsp;&nbsp;&nbsp;&nbsp;
+                                                              </span>
+                                                            </span>`
+                                                          : ""
+                                                      }
+                                                      ${
+                                                        item?.price
+                                                          ? `<span>
+                                                              <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
+                                                                ${translate(
+                                                                  "contracts.service_details.price"
+                                                                )}:&nbsp;&nbsp;
+                                                              </span>
+                                                              <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
+                                                                ${item?.price}&nbsp;&nbsp;&nbsp;&nbsp;
+                                                              </span>
+                                                            </span>`
+                                                          : ""
+                                                      }
+                                                      ${
+                                                        item?.discount
+                                                          ? `<span>
+                                                              <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
+                                                                ${translate(
+                                                                  "common.discount"
+                                                                )}:&nbsp;&nbsp;
+                                                              </span>
+                                                              <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
+                                                                ${
+                                                                  item?.discount
+                                                                }&nbsp;&nbsp;&nbsp;&nbsp;
+                                                              </span>
+                                                            </span>`
+                                                          : ""
+                                                      }
+                                                      ${
+                                                        item?.totalPrice
+                                                          ? `<span>
+                                                              <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
+                                                                ${translate(
+                                                                  "pdf.total"
+                                                                )}:&nbsp;&nbsp;
+                                                              </span>
+                                                              <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
+                                                                ${
+                                                                  item?.totalPrice
+                                                                }&nbsp;&nbsp;&nbsp;&nbsp;
+                                                              </span>
+                                                            </span>`
+                                                          : ""
+                                                      }
+                                                    </div>
+                                                 </div>
+                                               </td>
+                                             </tr>
+                                             
+                                             <tr><td style="height: 12px; border: 0px solid black;"></td></tr>`
+                                           )
+                                           .join("")}
+                                       </tbody>
+                                     </table>`
+                                  : ""
+                              }     
+                              </div>
                               <br />
                               ${
                                 subTotal != null && subTotal !== 0
-                                  ? `<div style="display: flex; flex-direction: column;">
-                                  ${
-                                    subTotal
-                                      ? `<div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #ccc; padding:4px 0">
-                                      <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
-                                          ${translate("pdf.sub_total")}: 
-                                      </span>
-                                      <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                          ${Number(subTotal).toFixed(2)} ${
-                                          systemSettings?.currency
+                                  ? `<table style="width: 100%; border-collapse: collapse; border: 0px solid black;">
+                                      <tbody>
+                                        ${
+                                          subTotal
+                                            ? `<tr>
+                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; width: 33.33%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                  ${translate("pdf.sub_total")}:
+                                                </td>
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; width: 66.66%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                  ${Number(subTotal).toFixed(
+                                                    2
+                                                  )} ${systemSettings?.currency}
+                                                </td>
+                                              </tr>`
+                                            : ""
                                         }
-                                      </span>
-                                  </div>`
-                                      : ""
-                                  }
-                                  ${
-                                    discount && discount !== 0 && discountValue
-                                      ? `<div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #ccc; padding:4px 0">
-                                      <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
-                                          ${translate("pdf.discount")}: 
-                                      </span>
-                                      <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                          - ${Number(discountValue).toFixed(
-                                            2
-                                          )} ${systemSettings?.currency}  ${
-                                          discountType &&
-                                          discountType === "Percent" &&
-                                          `(${discount}%)`
+                                        ${
+                                          discount &&
+                                          discount !== 0 &&
+                                          discountValue
+                                            ? `<tr>
+                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; width: 33.33%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                  ${translate("pdf.discount")}:
+                                                </td>
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; width: 66.66%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                  - ${Number(
+                                                    discountValue
+                                                  ).toFixed(2)} ${
+                                                systemSettings?.currency
+                                              }
+                                                  ${
+                                                    discountType &&
+                                                    discountType === "Percent"
+                                                      ? `(${discount}%)`
+                                                      : ""
+                                                  }
+                                                </td>
+                                              </tr>`
+                                            : ""
                                         }
-                                      </span>
-                                  </div>`
-                                      : ""
-                                  }
-                                 ${
-                                   totalAfterDiscount
-                                     ? `<div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #ccc; padding:4px 0">
-                                      <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
-                                          ${translate(
-                                            "pdf.total_after_discount"
-                                          )}: 
-                                      </span>
-                                      <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                           ${Number(totalAfterDiscount).toFixed(
-                                             2
-                                           )} ${systemSettings?.currency}
-                                      </span>
-                                  </div>`
-                                     : ""
-                                 }
-                                  ${
-                                    tax && calculatedTax
-                                      ? `<div style="display: flex; align-items: center; justify-content: space-between; padding:4px 0">
-                                      <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
-                                          Mwst (${tax}%): 
-                                      </span>
-                                     
-                                      <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                          ${Number(calculatedTax).toFixed(2)} ${
-                                          systemSettings?.currency
+                                        ${
+                                          totalAfterDiscount
+                                            ? `<tr>
+                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; width: 55%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                  ${translate(
+                                                    "pdf.total_after_discount"
+                                                  )}:
+                                                </td>
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; width: 45%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                  ${Number(
+                                                    totalAfterDiscount
+                                                  ).toFixed(2)} ${
+                                                systemSettings?.currency
+                                              }
+                                                </td>
+                                              </tr>`
+                                            : ""
                                         }
-                                      </span>
-                                  </div>`
-                                      : ""
-                                  }
-                                  ${
-                                    grandTotal
-                                      ? `<div style="display: flex; align-items: center; justify-content: space-between; padding: 8px;">
-                                      <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
-                                          ${translate("pdf.grand_total")}: 
-                                      </span>
-                                      <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                          ${Number(grandTotal).toFixed(2)} ${
-                                          systemSettings?.currency
+                                        ${
+                                          tax && calculatedTax
+                                            ? `<tr>
+                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; width: 33.33%; border: 0px solid black;">
+                                                  Mwst (${tax}%):
+                                                </td>
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; width: 66.66%; border: 0px solid black;">
+                                                  ${Number(
+                                                    calculatedTax
+                                                  ).toFixed(2)} ${
+                                                systemSettings?.currency
+                                              }
+                                                </td>
+                                              </tr>`
+                                            : ""
                                         }
-                                      </span>
-                                  </div>`
-                                      : ""
-                                  }
-                              </div>`
+                                        ${
+                                          grandTotal
+                                            ? `<tr>
+                                                <td style="padding: 8px; background-color: #404F6A; font-weight: 600; width: 33.33%; border: 0px solid black;">
+                                                  <span style="color: #fff">${translate(
+                                                    "pdf.grand_total"
+                                                  )}</span>: 
+                                                </td>
+                                                <td style="font-size: 14px; font-weight: 400; background-color: #404F6A;  text-align: right; width: 66.66%; border: 0px solid black;">
+                                                  <span style="color: #fff">${Number(
+                                                    grandTotal
+                                                  ).toFixed(2)} ${
+                                                systemSettings?.currency
+                                              }</span>
+                                                </td>
+                                              </tr>`
+                                            : ""
+                                        }
+                                      </tbody>
+                                    </table>`
                                   : ""
                               }
+                              
                               `;
 
           dispatch(

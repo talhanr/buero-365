@@ -832,3 +832,16 @@ input[type="date"] {
 	min-width: 795px;
 	max-width: 795px;
 } */
+
+/* .ck-content p:last-child > span {
+  display: flex;
+  justify-content: space-between;
+  background-color: #404F6A !important;
+  color: white !important;
+  font-weight: bold;
+  padding: 8px;
+  border-radius: 4px;
+} */
+.html-content figure > table {
+  width: 100% !important;
+}
