@@ -826,6 +826,7 @@ const useContract = () => {
                                         )}
                                      </span>
                                      
+                                     <figure class="table" style="width: 100%;">
                                      <table style="width: 100%; border-collapse: separate; border-spacing: 0; border: 0px solid black; margin-top: 8px;">
                                        <tbody>
                                          ${serviceItem
@@ -872,7 +873,9 @@ const useContract = () => {
                                                                 )}:&nbsp;&nbsp;
                                                               </span>
                                                               <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                                                ${item?.count}&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                ${
+                                                                  item?.count
+                                                                }&nbsp;&nbsp;&nbsp;&nbsp;
                                                               </span>
                                                             </span>`
                                                           : ""
@@ -886,7 +889,9 @@ const useContract = () => {
                                                                 )}:&nbsp;&nbsp;
                                                               </span>
                                                               <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                                                ${item?.unit}&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                ${
+                                                                  item?.unit
+                                                                }&nbsp;&nbsp;&nbsp;&nbsp;
                                                               </span>
                                                             </span>`
                                                           : ""
@@ -900,7 +905,9 @@ const useContract = () => {
                                                                 )}:&nbsp;&nbsp;
                                                               </span>
                                                               <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                                                ${item?.price}&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                ${
+                                                                  item?.price
+                                                                }&nbsp;&nbsp;&nbsp;&nbsp;
                                                               </span>
                                                             </span>`
                                                           : ""
@@ -946,22 +953,23 @@ const useContract = () => {
                                            )
                                            .join("")}
                                        </tbody>
-                                     </table>`
+                                     </table></figure>`
                                   : ""
                               }     
                               </div>
                               <br />
                               ${
                                 subTotal != null && subTotal !== 0
-                                  ? `<table style="width: 100%; border-collapse: collapse; border: 0px solid black;">
+                                  ? `<figure class="table" style="width: 100%; margin: 0; padding: 0;">
+                                  <table style="width: 100%; border-collapse: collapse; border: 0px solid black;">
                                       <tbody>
                                         ${
                                           subTotal
                                             ? `<tr>
-                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; width: 33.33%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
                                                   ${translate("pdf.sub_total")}:
                                                 </td>
-                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; width: 66.66%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
                                                   ${Number(subTotal).toFixed(
                                                     2
                                                   )} ${systemSettings?.currency}
@@ -974,10 +982,10 @@ const useContract = () => {
                                           discount !== 0 &&
                                           discountValue
                                             ? `<tr>
-                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; width: 33.33%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
                                                   ${translate("pdf.discount")}:
                                                 </td>
-                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; width: 66.66%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
                                                   - ${Number(
                                                     discountValue
                                                   ).toFixed(2)} ${
@@ -996,12 +1004,12 @@ const useContract = () => {
                                         ${
                                           totalAfterDiscount
                                             ? `<tr>
-                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; width: 55%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
                                                   ${translate(
                                                     "pdf.total_after_discount"
                                                   )}:
                                                 </td>
-                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; width: 45%; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
                                                   ${Number(
                                                     totalAfterDiscount
                                                   ).toFixed(2)} ${
@@ -1014,10 +1022,10 @@ const useContract = () => {
                                         ${
                                           tax && calculatedTax
                                             ? `<tr>
-                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; width: 33.33%; border: 0px solid black;">
+                                                <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; border: 0px solid black;">
                                                   Mwst (${tax}%):
                                                 </td>
-                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; width: 66.66%; border: 0px solid black;">
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 0; border: 0px solid black;">
                                                   ${Number(
                                                     calculatedTax
                                                   ).toFixed(2)} ${
@@ -1030,12 +1038,12 @@ const useContract = () => {
                                         ${
                                           grandTotal
                                             ? `<tr>
-                                                <td style="padding: 8px; background-color: #404F6A; font-weight: 600; width: 33.33%; border: 0px solid black;">
+                                                <td style="padding: 8px; background-color: #404F6A; font-weight: 600; border: 0px solid black;">
                                                   <span style="color: #fff">${translate(
                                                     "pdf.grand_total"
                                                   )}</span>: 
                                                 </td>
-                                                <td style="font-size: 14px; font-weight: 400; background-color: #404F6A;  text-align: right; width: 66.66%; border: 0px solid black;">
+                                                <td style="font-size: 14px; font-weight: 400; background-color: #404F6A;  text-align: right; padding: 4px 0; border: 0px solid black;">
                                                   <span style="color: #fff">${Number(
                                                     grandTotal
                                                   ).toFixed(2)} ${
@@ -1046,7 +1054,8 @@ const useContract = () => {
                                             : ""
                                         }
                                       </tbody>
-                                    </table>`
+                                    </table>
+                                    </figure>`
                                   : ""
                               }
                               
