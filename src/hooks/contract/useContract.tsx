@@ -711,113 +711,6 @@ const useContract = () => {
                               </div>
                               
                               <br />
-                              
-                              ${
-                                false && serviceItem?.length > 0
-                                  ? `
-                                <span style="font-size: 16px; font-weight: 600; color: #4A13E7;">
-                                  ${translate("services.service_detail_tab")}
-                                </span>
-                              
-                                <div style="background-color: #ccc; margin-top:8px">
-                                  ${serviceItem
-                                    ?.map(
-                                      (item: any, index: number) => `
-                                      <div key=${index} style="display: flex; flex-direction: column; background-color:#F6F7F8; padding:8px">
-                      <div style="display: flex; gap: 8px;">
-                        <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
-                          ${translate("common.title")}:
-                        </span>
-                        <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                          ${item?.serviceTitle}
-                        </span>
-                      </div>
-                    
-                      ${
-                        item?.description
-                          ? `<div style="display: flex; gap: 8px;">
-                        <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
-                          ${translate("pdf.description")}:
-                        </span>
-                    
-                        <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                          ${item?.description}
-                        </span>
-                      </div>`
-                          : ""
-                      }
-                    
-                     <div style="display: flex; justify-content: space-between; align-items: center; gap: 4px;">
-                        ${
-                          item?.count
-                            ? `<span style="display: flex;  gap: 8px;">
-                          <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
-                            ${translate("contracts.service_details.count")}:
-                          </span>
-                          <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                            ${item?.count}
-                          </span>
-                        </span>`
-                            : ""
-                        }
-                        ${
-                          item?.unit
-                            ? `<span style="display: flex;  gap: 8px;">
-                          <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
-                            ${translate("contracts.service_details.unit")}:
-                          </span>
-                          <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                            ${item?.unit}
-                          </span>
-                        </span>`
-                            : ""
-                        }
-                        ${
-                          item?.price
-                            ? `<span div style="display: flex; gap: 4px;">
-                          <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
-                            ${translate("contracts.service_details.price")}:
-                          </span>
-                          <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                            ${item?.price}
-                          </span>
-                        </span>`
-                            : ""
-                        }
-                        ${
-                          discount
-                            ? `<span style="display: flex; gap: 4px;">
-                              <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
-                                ${translate("common.discount")}:
-                              </span>
-                              <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                ${item?.discount}
-                              </span>
-                            </span>`
-                            : ""
-                        }
-                        ${
-                          item?.totalPrice
-                            ? `<span style="display: flex; gap: 4px;">
-                          <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
-                            ${translate("pdf.total")}:
-                          </span>
-                          <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                            ${item?.totalPrice}
-                          </span>
-                        </span>`
-                            : ""
-                        }
-                      </div>
-                    </div>
-                                    `
-                                    )
-                                    .join("")}
-                                </div>
-                              `
-                                  : ""
-                              }
-
                               ${
                                 serviceItem?.length > 0
                                   ? `<span style="font-size: 16px; font-weight: 600; color: #4A13E7;">
@@ -825,8 +718,8 @@ const useContract = () => {
                                           "services.service_detail_tab"
                                         )}
                                      </span>
-                                     
-                                     <figure class="table" style="width: 100%;">
+                                      
+                                     <figure class="table" style="width: 100%; margin: 0; padding: 0;">
                                      <table style="width: 100%; border-collapse: separate; border-spacing: 0; border: 0px solid black; margin-top: 8px;">
                                        <tbody>
                                          ${serviceItem
@@ -969,7 +862,7 @@ const useContract = () => {
                                                 <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
                                                   ${translate("pdf.sub_total")}:
                                                 </td>
-                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 4px 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
                                                   ${Number(subTotal).toFixed(
                                                     2
                                                   )} ${systemSettings?.currency}
@@ -985,7 +878,7 @@ const useContract = () => {
                                                 <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
                                                   ${translate("pdf.discount")}:
                                                 </td>
-                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 4px 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
                                                   - ${Number(
                                                     discountValue
                                                   ).toFixed(2)} ${
@@ -1009,7 +902,7 @@ const useContract = () => {
                                                     "pdf.total_after_discount"
                                                   )}:
                                                 </td>
-                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 4px 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
                                                   ${Number(
                                                     totalAfterDiscount
                                                   ).toFixed(2)} ${
@@ -1025,7 +918,7 @@ const useContract = () => {
                                                 <td style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; border: 0px solid black;">
                                                   Mwst (${tax}%):
                                                 </td>
-                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 0; border: 0px solid black;">
+                                                <td style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 4px 4px 0; border: 0px solid black;">
                                                   ${Number(
                                                     calculatedTax
                                                   ).toFixed(2)} ${
@@ -1043,7 +936,7 @@ const useContract = () => {
                                                     "pdf.grand_total"
                                                   )}</span>: 
                                                 </td>
-                                                <td style="font-size: 14px; font-weight: 400; background-color: #404F6A;  text-align: right; padding: 4px 0; border: 0px solid black;">
+                                                <td style="font-size: 14px; font-weight: 400; background-color: #404F6A;  text-align: right; padding: 4px 4px 4px 0; border: 0px solid black;">
                                                   <span style="color: #fff">${Number(
                                                     grandTotal
                                                   ).toFixed(2)} ${
