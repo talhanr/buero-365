@@ -1,7 +1,7 @@
 import apiServices from "@/services/requestHandler";
 import { setErrors } from "@/utils/utility";
 import { AsyncThunk, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { User } from "@/types";
+import { PlanSubscription, User } from "@/types";
 import {
   CompanyQrSettings,
   EmailSetting,
@@ -44,6 +44,7 @@ interface SettingsState {
   qrSettings: CompanyQrSettings | null;
   noteSettings: NoteSetting[] | null;
   addressSettings: GeneralAddress | null;
+  userPlan: PlanSubscription | null
 }
 
 export interface SystemSetting {
@@ -73,6 +74,7 @@ const initialState: SettingsState = {
   qrSettings: null,
   noteSettings: null,
   addressSettings: null,
+  userPlan: null
 };
 
 export const updateAccountSettings: AsyncThunk<boolean, object, object> | any =
@@ -236,20 +238,20 @@ export const updateEmailSetting: AsyncThunk<boolean, object, object> | any =
 export const updateEmailTemplateSetting:
   | AsyncThunk<boolean, object, object>
   | any = createAsyncThunk(
-  "add/user/email/template/setting",
-  async (args, thunkApi) => {
-    const { data, router, setError, translate } = args as any;
+    "add/user/email/template/setting",
+    async (args, thunkApi) => {
+      const { data, router, setError, translate } = args as any;
 
-    try {
-      const response = await apiServices.createEmailTemplateSettings(data);
-      return response?.data?.data?.MailSetting;
-    } catch (e: any) {
-      thunkApi.dispatch(setErrorMessage(e?.data?.message));
-      setErrors(setError, e?.data.data, translate);
-      return false;
+      try {
+        const response = await apiServices.createEmailTemplateSettings(data);
+        return response?.data?.data?.MailSetting;
+      } catch (e: any) {
+        thunkApi.dispatch(setErrorMessage(e?.data?.message));
+        setErrors(setError, e?.data.data, translate);
+        return false;
+      }
     }
-  }
-);
+  );
 
 export const updateAdminSetting: AsyncThunk<boolean, object, object> | any =
   createAsyncThunk("admin/setting", async (args, thunkApi) => {
@@ -388,6 +390,20 @@ export const deleteNoteSetting: AsyncThunk<boolean, object, object> | any =
     }
   });
 
+
+export const readUserPlan: AsyncThunk<boolean, object, object> | any =
+  createAsyncThunk("user/plan/", async (args, thunkApi) => {
+    const { data, router, setError, translate } = args as any;
+
+    try {
+      const response = await apiServices.readUserPlanDetail(data);
+      return response?.data?.data?.Subscription;
+    } catch (e: any) {
+      thunkApi.dispatch(setErrorMessage(e?.data?.message));
+      // setErrors(setError, e?.data.data, translate);
+      return false;
+    }
+  });
 const SettingSlice = createSlice({
   name: "SettingSlice",
   initialState,
@@ -654,6 +670,18 @@ const SettingSlice = createSlice({
     builder.addCase(updateAddressSetting.rejected, (state) => {
       state.loading = false;
     });
+
+    builder.addCase(readUserPlan.pending, (state) => {
+      state.loading = true;
+    });
+    builder.addCase(readUserPlan.fulfilled, (state, action) => {
+      state.userPlan = action.payload;
+      state.loading = false;
+    });
+    builder.addCase(readUserPlan.rejected, (state) => {
+      state.loading = false;
+    });
+
   },
 });
 

@@ -24,6 +24,7 @@ import {
 } from "@/api/slices/settingSlice/settings";
 import { useTranslation } from "next-i18next";
 import { MailSetting } from "./mail-setting";
+import Billing from "./billing";
 
 const Setting = () => {
   const { query } = useRouter();
@@ -210,6 +211,7 @@ const Setting = () => {
         onClose={onClose}
       />
     ),
+    7: <Billing handleEditPayment={() => { }} />
   };
 
   useEffect(() => {

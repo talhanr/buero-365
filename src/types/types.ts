@@ -976,7 +976,8 @@ export type GeneratePlansFormField = (
   loader: boolean,
   isUpdate: boolean,
   handleUpdateCancel: () => void,
-  control?: Control<FieldValues>
+  control?: Control<FieldValues>,
+  isTrailEnabled?:boolean
 ) => FormField[];
 
 // follow-up formfield

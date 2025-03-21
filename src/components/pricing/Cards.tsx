@@ -14,8 +14,13 @@ const Cards = ({ planTime }: { planTime: number }) => {
   const dispatch = useAppDispatch();
 
   const handleChoosePlan = async (planID: string) => {
+    const apiData = {
+      planId: planID,
+      billingCycle: planTime === 0 ? "monthly" : "yearly",
+      isFreeTrial: false
+    }
     const response = await dispatch(
-      chooseCompanyPlan({ data: { plan: planID, id: user?.id } })
+      chooseCompanyPlan({ data: { ...apiData } })
     );
     if (response?.payload) router.push("/dashboard");
   };

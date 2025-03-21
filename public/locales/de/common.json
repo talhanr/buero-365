@@ -664,7 +664,9 @@
         "customize_email": "E-Mail anpassen",
         "watermark": "Mit Wasserzeichen",
         "features": "API-Funktionen",
-        "change_button": "Mitgliedschaft ändern"
+        "change_button": "Mitgliedschaft ändern",
+        "included": "Eingeschlossen",
+        "not_included": "Nicht enthalten"
       },
       "payment_history": {
         "main_heading": "Zahlungsverlauf",
@@ -1873,6 +1875,11 @@
       "detail_heading": "Pläne Details",
       "add_heading": "Neuen Pläne hinzufügen",
       "plans_name": "Planname",
+      "plans_slug": "Plan Schnecke",
+      "currency": "Währung",
+      "trail_enabled": "Spur Aktiviert",
+      "trail_days": "Wandertage",
+      "custom": "Eigener Plan",
       "pricing": "Preisgestaltung monatlich",
       "annually_discount": "Jährlicher Rabatt(%)",
       "number_of_employees": "Anzahl der Mitarbeiter",
@@ -2253,11 +2260,13 @@
       "diamond": "Diamant",
       "description": "Büro 360 Diamond umfasst 1000 Anfragen, Manager, Berichte und API-Zugang.",
       "request": "Anfragen",
-      "employees": "Mitarbeiter",
+      "employees": "Admin-Konten",
       "accounting": "Buchhaltungsberichte",
-      "customized": "Individuelle E-Mails",
+      "customized": "Anpassbare E-Mails",
       "watermark": "Mit Wasserzeichen",
-      "features": "API-Funktionen"
+      "features": "Kein API-Feature",
+      "plus": "Zzgl",
+      "setup_cost": "Einrichtungskosten:"
     }
   },
   "empty_state": {

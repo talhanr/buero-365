@@ -3,35 +3,43 @@ import SettingLayout from "../SettingLayout";
 import Image from "next/image";
 import silvreIcon from "@/assets/svgs/sliver_ion.svg";
 import { useTranslation } from "next-i18next";
+import { PlanSubscription } from "@/types";
 
 type PlanData = {
   title: string;
   status: string;
 };
 
-const PlanComp = () => {
+const PlanComp = ({ userPlan }: { userPlan: PlanSubscription | null }) => {
   const { t: translate } = useTranslation();
 
   const planData: PlanData[] = [
     {
+      title: `${translate("setting.billing.request_services.heading")}`,
+      status: userPlan?.planId?.numberOfRequests?.toString() as string,
+    },
+    {
       title: `${translate("setting.billing.request_services.managers")}`,
-      status: "Not Included",
+      status: userPlan?.planId?.numberOfEmployees?.toString() as string,
     },
     {
       title: `${translate("setting.billing.request_services.account_reports")}`,
-      status: "Not Included",
+      status: userPlan?.planId?.accountingReport ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
     },
     {
       title: `${translate("setting.billing.request_services.customize_email")}`,
-      status: "Not Included",
+      status: userPlan?.planId?.customizedEmail ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
+
     },
     {
       title: `${translate("setting.billing.request_services.watermark")}`,
-      status: "Not Included",
+      status: userPlan?.planId?.watermark ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
+
     },
     {
       title: `${translate("setting.billing.request_services.features")}`,
-      status: "Not Included",
+      status: userPlan?.planId?.apiFeatures ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
+
     },
   ];
 
@@ -43,8 +51,8 @@ const PlanComp = () => {
             {translate("setting.billing.heading")}
           </span>
           <span className="text-sm font-medium text-[#8F8F8F]">
-            <strong className="text-lg font-medium text-black">CHF0</strong>/
-            {translate("common.month")}
+            <strong className="text-lg font-medium text-black">{userPlan?.currency || "CHF"}{" "}{userPlan?.planId?.monthlyPrice || 1}</strong>
+            &nbsp;{userPlan?.billingCycle}
           </span>
         </div>
 
@@ -54,17 +62,17 @@ const PlanComp = () => {
               <Image src={silvreIcon} alt="silvreIcon" />
               <span className="text-lg text-black font-medium">
                 {" "}
-                {translate("setting.billing.package_name")}
+                {userPlan?.planId?.planName}
               </span>
             </article>
 
             <p className="mt-[25px] text-sm font-normal tetx-[#4B4B4B]">
-              {translate("setting.billing.package_description")}
+              {userPlan?.planId?.description}
             </p>
           </div>
 
           <div>
-            <section>
+            {/* <section>
               <span className="text-[#4B4B4B] font-normal text-xs">
                 {translate("setting.billing.request_services.heading")}:
               </span>
@@ -81,7 +89,7 @@ const PlanComp = () => {
                   <span>20</span>
                 </p>
               </div>
-            </section>
+            </section> */}
 
             <section className="mt-3">
               {planData?.map((item, index) => (

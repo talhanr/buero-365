@@ -356,7 +356,7 @@ export const conditionHandlerLogin = (
       updateQuery(router, router?.locale as string);
     } else if (
       staticEnums["User"]["role"][response?.data?.data?.User?.role] === 1 &&
-      !response?.data?.data?.User?.plan?.id
+      !response?.data?.data?.User?.subscription?.id
     ) {
       router.pathname = "/plan";
       updateQuery(router, router?.locale as string);

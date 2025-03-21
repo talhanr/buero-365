@@ -103,8 +103,9 @@ const SERVICE_URLS = {
   emailTemplate: "/setting/mail-setting/email-template",
 
   company: "/user/",
-  choosePlan: "/user/choose-plan/",
+  choosePlan: "/plan/subscription",
   plan: "/plan",
+  userPlan: "/plan/subscription/current",
   adminSettings: "/setting/update-admin-password/",
   changeStatus: "/user/change-status/",
   addSignature: "/offer/add-signature/",
@@ -969,6 +970,14 @@ const readPlanDetail = (params) =>
     { detail: true }
   );
 
+const readUserPlanDetail = (params) =>
+  get(
+    SERVICE_URLS.userPlan,
+    params,
+    { feature: featureConstants.login },
+    { detail: false }
+  );
+
 const createPlan = (data) =>
   post(SERVICE_URLS.plan, data, { feature: featureConstants.login });
 
@@ -977,7 +986,7 @@ const updatePlan = (data) =>
     feature: featureConstants.login,
   });
 const choosePlan = (data) =>
-  put(SERVICE_URLS.choosePlan + `${data?.id}`, data, {
+  put(SERVICE_URLS.choosePlan, data, {
     feature: featureConstants.login,
   });
 const deletePlan = (data) =>
@@ -1276,6 +1285,7 @@ const apiServices = {
   readContactSupportDetail,
   readPlan,
   readPlanDetail,
+  readUserPlanDetail,
   createPlan,
   updatePlan,
   deletePlan,
