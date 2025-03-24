@@ -6,8 +6,12 @@ import { useTranslation } from "next-i18next";
 
 const UpgradeSection = ({
   handleEditPayment,
+  handleUpdateCardDetails,
+
 }: {
   handleEditPayment: () => void;
+  handleUpdateCardDetails: () => void;
+
 }) => {
   const { t: translate } = useTranslation();
   return (
@@ -22,11 +26,11 @@ const UpgradeSection = ({
           {translate("setting.billing.upgrade_card.heading")}
         </p>
         <p className="text-sm text-white font-normal mt-3">
-        {translate("setting.billing.upgrade_card.description")}
+          {translate("setting.billing.upgrade_card.description")}
         </p>
 
-        <button className="text-base font-medium text-[#4A13E7] bg-white w-full rounded-lg mt-5 p-4">
-        {translate("setting.billing.upgrade_card.button")}
+        <button className="text-base font-medium text-[#4A13E7] bg-white w-full rounded-lg mt-5 p-4" onClick={handleEditPayment}>
+          {translate("setting.billing.upgrade_card.button")}
         </button>
       </section>
 
@@ -35,7 +39,7 @@ const UpgradeSection = ({
           <p className="text-base font-normal text-[#4B4B4B]">{translate("setting.billing.payment_method")}</p>
           <p className=" bg-[#5488EE] rounded-md px-3 py-1 w-fit bg-opacity-20">
             <span className="text-[#4B4B4B] font-normal text-xs">
-            {translate("setting.billing.next_renew")}
+              {translate("setting.billing.next_renew")}
             </span>
           </p>
         </div>
@@ -54,7 +58,7 @@ const UpgradeSection = ({
             src={editInfoIcon}
             alt="editInfoIcon"
             className="cursor-pointer"
-            onClick={handleEditPayment}
+            onClick={handleUpdateCardDetails}
           />
         </div>
       </section>

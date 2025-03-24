@@ -238,6 +238,7 @@ export const useInvoicePdf = () => {
                 ),
               discountDescription:
                 invoiceDetails?.invoiceID?.discountDescription,
+                roundingDifference:invoiceDetails?.invoiceID?.roundingDifference
             },
             footerDetails: {
               firstColumn: {

@@ -158,3 +158,18 @@ export enum Subscription {
   isTrialEnabled = "isTrialEnabled",
   trialDays = "trialDays"
 }
+
+export enum Transaction {
+  id = "id",
+  status = "status",
+  transactionID = "transactionID",
+  invoiceId = "invoiceId",
+  paidAmount = "paidAmount",
+  currency = "currency",
+  paymentChannel = "paymentChannel",
+  paymentDate = "paymentDate",
+  payer = "payer",
+  company = "company",
+  createdAt = "createdAt",
+  updatedAt = "updatedAt",
+}

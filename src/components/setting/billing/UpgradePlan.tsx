@@ -1,6 +1,10 @@
-import { chooseCompanyPlan, readPlan, upgradePlan } from '@/api/slices/company/companySlice';
+import { readPlan, upgradePlan } from '@/api/slices/company/companySlice';
+import { updateModalType } from '@/api/slices/globalSlice/global';
+import { readUserPlan } from '@/api/slices/settingSlice/settings';
+import CreationCreated from '@/base-components/ui/modals1/CreationCreated';
 import Cards from '@/components/pricing/Cards';
-import { useAppDispatch } from '@/hooks/useRedux';
+import { ModalConfigType, ModalType } from '@/enums/ui';
+import { useAppDispatch, useAppSelector } from '@/hooks/useRedux';
 import { useTranslation } from 'next-i18next';
 import { useRouter } from 'next/router';
 import React, { useEffect, useState } from 'react'
@@ -10,22 +14,50 @@ export default function UpgradePlan() {
     const dispatch = useAppDispatch();
     const router = useRouter()
     const { t: translate } = useTranslation();
+    const { userPlan } = useAppSelector(state => state.settings)
+    const { modal } = useAppSelector(state => state.global)
 
     useEffect(() => {
         dispatch(readPlan({ params: { filter: {} } }));
+        if (!userPlan) dispatch(readUserPlan({ data: {} }));
     }, []);
 
     const handleChoosePlan = async (planID: string) => {
         const apiData = {
-            id: planID,
+            id: userPlan?.id,
             billingCycle: planTime === 0 ? "monthly" : "yearly",
-            isFreeTrial: false
+            isFreeTrial: false,
+            planId: planID
         }
         const response = await dispatch(
             upgradePlan({ data: { ...apiData } })
         );
-        if (response?.payload) router.push("/setting");
+        if (response?.payload) handleSuccess()
     };
+    const handleSuccess = () => {
+        dispatch(updateModalType({ type: ModalType.CREATION }))
+    }
+    const onClose = () => {
+        dispatch(updateModalType({ type: ModalType.NONE }))
+
+        router.push("/setting");
+    }
+    const MODAL_CONFIG: ModalConfigType = {
+        [ModalType.CREATION]: (
+            <CreationCreated
+                onClose={onClose}
+                heading={translate("common.modals.subs_updated")}
+                subHeading={translate("common.modals.subs_updated_des")}
+                route={onClose}
+            />
+        ),
+
+    };
+
+    const renderModal = () => {
+        return MODAL_CONFIG[modal.type] || null;
+    };
+
     return (
         <div className="flex flex-col justify-center min-h-screen">
             <div className="mx-auto max-w-[1080px] shadow-loginCard pt-[62px] pb-11 px-[52px] rounded-2xl">
@@ -58,6 +90,7 @@ export default function UpgradePlan() {
                 </div>
                 <Cards planTime={planTime} handleChoosePlan={handleChoosePlan} />
             </div>
+            {renderModal()}
         </div>
     )
 }

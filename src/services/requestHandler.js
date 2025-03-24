@@ -131,6 +131,9 @@ const SERVICE_URLS = {
   settingsQrCode: "/setting/qrcode/qrCode-setting",
   offerContent: "/offer/update-content/",
   updateDate: "/offer/update-date/",
+
+
+  readTransactions: "/plan/transaction",
 };
 
 const login = (data) =>
@@ -1159,6 +1162,14 @@ const deleteTax = (data) =>
     { feature: featureConstants.login }
   );
 
+
+const readUserTransaction = (params) =>
+  get(
+    SERVICE_URLS.readTransactions,
+    params,
+    { feature: featureConstants.login },
+    { detail: false }
+  );
 const apiServices = {
   login,
   singUp,
@@ -1350,7 +1361,8 @@ const apiServices = {
   leadSendByPost,
   sendLeadEmail,
   deActivateCompany,
-  updateSubscription
+  updateSubscription,
+  readUserTransaction
 };
 
 export default apiServices;

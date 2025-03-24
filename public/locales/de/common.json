@@ -666,11 +666,13 @@
         "features": "API-Funktionen",
         "change_button": "Mitgliedschaft ändern",
         "included": "Eingeschlossen",
-        "not_included": "Nicht enthalten"
+        "not_included": "Nicht enthalten",
+        "monthly": "Monatlich",
+        "yearly": "Jährlich"
       },
       "payment_history": {
         "main_heading": "Zahlungsverlauf",
-        "setting": "Einstellungen",
+        "setting": "Transaktions-ID",
         "amount": "Betrag",
         "date": "Datum",
         "status": "Status"
@@ -1275,7 +1277,9 @@
       "images_updated_des": "Bilder erfolgreich aktualisiert!",
       "task_created_successfully": "Aufgabe erfolgreich erstellt",
       "task_updated_successfully": "Aufgabe erfolgreich aktualisiert",
-      "task_deleted_successfully": "Aufgabe erfolgreich gelöscht"
+      "task_deleted_successfully": "Aufgabe erfolgreich gelöscht",
+      "subs_updated": "Operation erfolgreich",
+      "subs_updated_des": "Danke für die Aktualisierung des Abonnements, wir freuen uns, dass Sie dabei sind."
     },
     "no_matched_data": "Keine Daten gefunden",
     "noQueryMsg": "Suchen Sie nach Titeln und Beschreibungen.",
@@ -2667,5 +2671,16 @@
       "Sunday": "Sonntag"
     }
   },
-  "loading_editor": "Editor wird geladen..."
+  "loading_editor": "Editor wird geladen...",
+  "Transaction": {
+    "status": {
+      "FAILED": "FAILED",
+      "FULFILL": "FULFILL",
+      "DECLINE": "DECLINE"
+    },
+    "paymentChannel": {
+      "transfer": "transfer",
+      "online": "online"
+    }
+  }
 }

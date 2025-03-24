@@ -136,8 +136,8 @@ export const useReceiptPdf = () => {
           let discountPercentage;
           if (
             staticEnums["DiscountType"][
-              invoiceDetails?.invoiceID
-                ?.discountType as keyof (typeof staticEnums)["DiscountType"]
+            invoiceDetails?.invoiceID
+              ?.discountType as keyof (typeof staticEnums)["DiscountType"]
             ] === 1
           ) {
             discountPercentage =
@@ -233,6 +233,8 @@ export const useReceiptPdf = () => {
                 ),
               discountDescription:
                 invoiceDetails?.invoiceID?.discountDescription,
+              roundingDifference: invoiceDetails?.invoiceID?.roundingDifference
+
             },
             footerDetails: {
               firstColumn: {
@@ -433,11 +435,10 @@ export const useReceiptPdf = () => {
       const url = mergedPdfUrl;
       const a = document.createElement("a");
       a.href = url;
-      a.download = `${
-        collectiveInvoiceDetails?.invoiceID?.createdBy?.company?.companyName +
+      a.download = `${collectiveInvoiceDetails?.invoiceID?.createdBy?.company?.companyName +
         "-" +
         collectiveInvoiceDetails?.invoiceNumber
-      }.pdf`;
+        }.pdf`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);

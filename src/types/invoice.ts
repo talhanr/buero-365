@@ -175,6 +175,7 @@ export interface InvoiceTableRowTypesPdf {
   discountType: 0 | 1;
   additionalDetails: string;
   content: ContentTableRowTypes;
+  roundingDifference?: number
 }
 
 export interface InvoiceDetailTableRowTypes {
@@ -259,6 +260,7 @@ export interface MainInvoicePdfDetailTableRowTypes {
   stage: ComponentsType;
   leadID: Lead;
   payments: PaymentsDataType[];
+  roundingDifference?:number
 }
 
 interface Customers {

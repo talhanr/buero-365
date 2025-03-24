@@ -52,7 +52,7 @@ const PlanComp = ({ userPlan, handleEditPayment }: { userPlan: PlanSubscription 
           </span>
           <span className="text-sm font-medium text-[#8F8F8F]">
             <strong className="text-lg font-medium text-black">{userPlan?.currency || "CHF"}{" "}{userPlan?.planId?.monthlyPrice || 1}</strong>
-            &nbsp;{userPlan?.billingCycle}
+            &nbsp; {translate(`setting.billing.request_services.${userPlan?.billingCycle}`)}
           </span>
         </div>
 

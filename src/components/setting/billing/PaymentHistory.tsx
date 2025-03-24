@@ -1,3 +1,5 @@
+import { UserTransactions } from "@/types";
+import { formatDateToCustomFormat } from "@/utils/utility";
 import { useTranslation } from "next-i18next";
 import React from "react";
 
@@ -8,7 +10,7 @@ type PlanData = {
   status: string;
 };
 
-const PaymentHistory = () => {
+const PaymentHistory = ({ transactions }: { transactions: UserTransactions[] | null }) => {
   const { t: translate } = useTranslation();
   const paymentHistoryHeading: string[] = [
     `${translate("setting.billing.payment_history.setting")}`,
@@ -17,38 +19,6 @@ const PaymentHistory = () => {
     `${translate("setting.billing.payment_history.status")}`,
   ];
 
-  const planHistoryData: PlanData[] = [
-    {
-      description: "Abonement",
-      amount: "CHF9",
-      date: "25/08/2023",
-      status: "Paid",
-    },
-    {
-      description: "Abonement",
-      amount: "CHF9",
-      date: "25/08/2023",
-      status: "Paid",
-    },
-    {
-      description: "Abonement",
-      amount: "CHF9",
-      date: "25/08/2023",
-      status: "Paid",
-    },
-    {
-      description: "Abonement",
-      amount: "CHF9",
-      date: "25/08/2023",
-      status: "Paid",
-    },
-    {
-      description: "Abonement",
-      amount: "CHF9",
-      date: "25/08/2023",
-      status: "Paid",
-    },
-  ];
 
   return (
     <>
@@ -57,12 +27,11 @@ const PaymentHistory = () => {
       </p>
 
       <section className="bg-white   rounded-md">
-        <div className="grid grid-cols-[minmax(300px,_100%)_minmax(150px,_150px)_minmax(150px,_150px)_minmax(100px,_100px)]">
+        <div className="grid grid-cols-[minmax(100px,_100%)_minmax(200px,_150px)_minmax(250px,_150px)_minmax(150px,_100px)]">
           {paymentHistoryHeading?.map((item, index) => (
             <span
-              className={`bg-white pl-[32px] pr-[61px] py-4  text-base font-medium text-[#8F8F8F] ${
-                index === paymentHistoryHeading.length - 1 ? "text-center" : ""
-              }`}
+              className={`bg-white pl-[32px] pr-[61px] py-4  text-base font-medium text-[#8F8F8F] ${index === paymentHistoryHeading.length - 1 ? "text-center" : ""
+                }`}
               key={index}
             >
               {item}
@@ -72,26 +41,26 @@ const PaymentHistory = () => {
       </section>
 
       <section className=" bg-white  rounded-md mt-1">
-        <div className="grid grid-cols-[minmax(300px,_100%)_minmax(150px,_150px)_minmax(150px,_150px)_minmax(100px,_100px)] items-center">
-          {planHistoryData?.map((item, index) => (
+        <div className="grid grid-cols-[minmax(100px,_100%)_minmax(200px,_150px)_minmax(250px,_150px)_minmax(150px,_100px)] items-center">
+          {transactions?.map((item, index) => (
             <>
               <span
                 className=" bg-white pl-[32px]   pr-[61px]  py-4 text-base font-medium text-[#4B4B4B]"
                 key={index}
               >
-                {item.description}
+                {item.transactionID}
               </span>
               <span
                 className="bg-white pl-[32px]   pr-[61px]  py-4 text-base font-medium text-[#4B4B4B]"
                 key={index}
               >
-                {item.amount}
+                {item.paidAmount}
               </span>
               <span
                 className="bg-white pl-[32px]   pr-[61px]  py-4 text-base font-medium text-[#4B4B4B]"
                 key={index}
               >
-                {item.date}
+                {formatDateToCustomFormat(item.createdAt,"DD.MM.YYYY, HH:mm")}
               </span>
               <span
                 className=" bg-white pl-[32px]   pr-[61px]  py-4 "

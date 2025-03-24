@@ -1,7 +1,7 @@
 import apiServices from "@/services/requestHandler";
 import { setErrors } from "@/utils/utility";
 import { AsyncThunk, createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { PlanSubscription, User } from "@/types";
+import { PlanSubscription, User, UserTransactions } from "@/types";
 import {
   CompanyQrSettings,
   EmailSetting,
@@ -44,7 +44,9 @@ interface SettingsState {
   qrSettings: CompanyQrSettings | null;
   noteSettings: NoteSetting[] | null;
   addressSettings: GeneralAddress | null;
-  userPlan: PlanSubscription | null
+  userPlan: PlanSubscription | null;
+  transactions: UserTransactions[] | null;
+
 }
 
 export interface SystemSetting {
@@ -404,6 +406,20 @@ export const readUserPlan: AsyncThunk<boolean, object, object> | any =
       return false;
     }
   });
+
+export const readUserTransaction: AsyncThunk<boolean, object, object> | any =
+  createAsyncThunk("user/user/transaction", async (args, thunkApi) => {
+    const { data, router, setError, translate } = args as any;
+
+    try {
+      const response = await apiServices.readUserTransaction(data);
+      return response?.data?.data?.Transaction;
+    } catch (e: any) {
+      thunkApi.dispatch(setErrorMessage(e?.data?.message));
+      // setErrors(setError, e?.data.data, translate);
+      return false;
+    }
+  });
 const SettingSlice = createSlice({
   name: "SettingSlice",
   initialState,
@@ -679,6 +695,18 @@ const SettingSlice = createSlice({
       state.loading = false;
     });
     builder.addCase(readUserPlan.rejected, (state) => {
+      state.loading = false;
+    });
+
+
+    builder.addCase(readUserTransaction.pending, (state) => {
+      state.loading = true;
+    });
+    builder.addCase(readUserTransaction.fulfilled, (state, action) => {
+      state.transactions = action.payload;
+      state.loading = false;
+    });
+    builder.addCase(readUserTransaction.rejected, (state) => {
       state.loading = false;
     });
 

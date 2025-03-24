@@ -126,6 +126,9 @@ const Setting = () => {
     router.pathname = "setting/upgrade-membership"
     updateQuery(router, locale)
   }
+  const handleUpdateCardDetails = () => {
+    
+  }
 
   const MODAL_CONFIG: ModalConfigType = {
     [ModalType.PASSWORD_CHANGE]: <ChangePassword onClose={onClose} />,
@@ -216,7 +219,7 @@ const Setting = () => {
         onClose={onClose}
       />
     ),
-    7: <Billing handleEditPayment={handleMembershipUpdate} />
+    7: <Billing handleEditPayment={handleMembershipUpdate} handleUpdateCardDetails={handleUpdateCardDetails}/>
   };
 
   useEffect(() => {

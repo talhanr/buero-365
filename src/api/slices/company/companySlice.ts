@@ -398,13 +398,13 @@ const companySlice = createSlice({
     });
 
     builder.addCase(upgradePlan.pending, (state) => {
-      state.loading = true;
+      // state.loading = true;
     });
     builder.addCase(upgradePlan.fulfilled, (state, action) => {
-      state.loading = false;
+      // state.loading = false;
     });
     builder.addCase(upgradePlan.rejected, (state) => {
-      state.loading = false;
+      // state.loading = false;
     });
   },
 });

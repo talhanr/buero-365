@@ -666,11 +666,13 @@
         "features": "API Features",
         "change_button": "Change Membership",
         "included": "Included",
-        "not_included": "Not Included"
+        "not_included": "Not Included",
+        "monthly": "Monthly",
+        "yearly": "Yearly"
       },
       "payment_history": {
         "main_heading": "Payment History",
-        "setting": "Setting",
+        "setting": "Transaction ID",
         "amount": "Amount",
         "date": "Date",
         "status": "Status"
@@ -1275,7 +1277,9 @@
       "images_updated_des": "Images updated successfully! ",
       "task_created_successfully": "Task created successfully",
       "task_updated_successfully": "Task updated successfully",
-      "task_deleted_successfully": "Task deleted successfully"
+      "task_deleted_successfully": "Task deleted successfully",
+      "subs_updated": "Operation Successful",
+      "subs_updated_des": "Thanks for updating subscription we are happy to have you."
     },
     "no_matched_data": "No data found",
     "noQueryMsg": "Try searching for titles and descriptions.",
@@ -2667,5 +2671,16 @@
       "Sunday": "Sunday"
     }
   },
-  "loading_editor": "Loading Editor..."
+  "loading_editor": "Loading Editor...",
+  "Transaction": {
+    "status": {
+      "FAILED": "FAILED",
+      "FULFILL": "FULFILL",
+      "DECLINE": "DECLINE"
+    },
+    "paymentChannel": {
+      "transfer": "transfer",
+      "online": "online"
+    }
+  }
 }

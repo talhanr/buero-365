@@ -567,6 +567,40 @@ export const staticEnums: Record<string, any> = {
     EUR: 1,
     CHF: 2,
   },
+  "Subscription": {
+    "status": {
+      "trial": "trial",
+      "pending": "pending",
+      "active": "active",
+      "paused": "paused",
+      "suspended": "suspended",
+      "canceled": "canceled",
+      "expired": "expired"
+    },
+    "billingCycle": {
+      "monthly": "monthly",
+      "yearly": "yearly"
+    }
+  },
+  "SubscriptionInvoice": {
+    "status": {
+      "open": "open",
+      "paid": "paid",
+      "overdue": "overdue",
+      "cancelled": "cancelled"
+    }
+  },
+  "Transaction": {
+    "status": {
+      "FAILED": "FAILED",
+      "FULFILL": "FULFILL",
+      "DECLINE": "DECLINE"
+    },
+    "paymentChannel": {
+      "transfer": "transfer",
+      "online": "online"
+    }
+  },
   LeadStatus: {
     Open: 0,
     InProcess: 3,
