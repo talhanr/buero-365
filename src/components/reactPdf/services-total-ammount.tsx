@@ -240,7 +240,7 @@ export const ServicesTotalAmount = ({
       general_terms: "Allgemeine Geschäftsbedingungen",
       payment_method: "Zahlungsmethode",
       payment_method_type: {
-        Cash: "Bar",
+        Cash: "Barzahlung",
         Online: "Online",
         Twint: "Twint",
       },
@@ -392,7 +392,9 @@ export const ServicesTotalAmount = ({
                               :
                             </Text>
                             <Text style={styles.paidValue}>
-                              {item?.paymentType}
+                              {langContent[language as keyof typeof langContent]["payment_method_type"][item?.paymentType as keyof unknown] || item?.paymentType}
+
+
                             </Text>
                           </View>
                           {item?.paidDate && (
@@ -546,7 +548,8 @@ export const ServicesTotalAmount = ({
                                   :
                                 </Text>
                                 <Text style={styles.paidValue}>
-                                  {item?.paymentType}
+                                  {langContent[language as keyof typeof langContent]["payment_method_type"][item?.paymentType as keyof unknown] || item?.paymentType}
+
                                 </Text>
                               </View>
                               {item?.paidDate && (
@@ -648,7 +651,8 @@ export const ServicesTotalAmount = ({
                                 :
                               </Text>
                               <Text style={styles.paidValue}>
-                                {item?.paymentType}
+                                {langContent[language as keyof typeof langContent]["payment_method_type"][item?.paymentType as keyof unknown] || item?.paymentType}
+
                               </Text>
                             </View>
                             {item?.paidDate && (
