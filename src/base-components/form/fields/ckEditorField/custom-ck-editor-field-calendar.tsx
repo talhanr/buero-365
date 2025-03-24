@@ -234,7 +234,7 @@ export default function CustomeCKEditorCalendar({
           ],
         },
         initialData: field.value || data || "",
-        licenseKey: LICENSE_KEY,
+        // licenseKey: LICENSE_KEY,
         link: {
           addTargetToExternalLinks: true,
           defaultProtocol: "https://",

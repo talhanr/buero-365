@@ -851,6 +851,14 @@ const useContract = () => {
                               }     
                               </div>
                               <br />
+                              <p style="background-color: #fff;padding: 4px 4px 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                <span style="font-size: 14px; font-weight: 600; color: #2A2E3A; padding: 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                  ${translate("pdf.sub_total")}:
+                                </span>
+                                <span style="font-size: 14px; font-weight: 400; color: #2A2E3A; text-align: right; padding: 4px 4px 4px 0; border: 0px solid black; border-bottom: 2px solid #ccc">
+                                  ${Number(subTotal).toFixed(2)} ${systemSettings?.currency}
+                                </span>
+                              </p>
                               ${
                                 subTotal != null && subTotal !== 0
                                   ? `<figure class="table" style="width: 100%; margin: 0; padding: 0;">

@@ -850,3 +850,9 @@ input[type="date"] {
   margin: 0;
   padding: 0;
 }
+
+/* Ensure the editor container displays content properly */
+.ql-container {
+  font-family: inherit;
+  font-size: inherit;
+}
