@@ -989,6 +989,11 @@ const choosePlan = (data) =>
   put(SERVICE_URLS.choosePlan, data, {
     feature: featureConstants.login,
   });
+
+const updateSubscription = (data) =>
+  put(SERVICE_URLS.choosePlan + `/${data?.id}`, data, {
+    feature: featureConstants.login,
+  });
 const deletePlan = (data) =>
   del(
     SERVICE_URLS.plan + `/${data?.id}`,
@@ -1345,6 +1350,7 @@ const apiServices = {
   leadSendByPost,
   sendLeadEmail,
   deActivateCompany,
+  updateSubscription
 };
 
 export default apiServices;

@@ -11,7 +11,7 @@ const Billing = ({ handleEditPayment }: { handleEditPayment: () => void }) => {
     <>
       <div className="grid grid-cols-3 gap-x-3 gap-y-3 xl:gap-y-0">
         <div className="col-span-3 xl:col-span-2 ">
-          <PlanComp userPlan={userPlan}/>
+          <PlanComp userPlan={userPlan} handleEditPayment={handleEditPayment}/>
         </div>
 
         <div className="col-span-3 xl:col-span-1">

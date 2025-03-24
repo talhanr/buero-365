@@ -232,6 +232,19 @@ export const chooseCompanyPlan: AsyncThunk<boolean, object, object> | any =
     }
   });
 
+export const upgradePlan: AsyncThunk<boolean, object, object> | any =
+  createAsyncThunk("company/plan/upgrade", async (args, thunkApi) => {
+    const { data, router, setError, translate } = args as any;
+
+    try {
+      await apiServices.updateSubscription(data);
+      return true;
+    } catch (e: any) {
+      thunkApi.dispatch(setErrorMessage(e?.data?.message));
+      return false;
+    }
+  });
+
 const companySlice = createSlice({
   name: "CompanySlice",
   initialState,
@@ -381,6 +394,16 @@ const companySlice = createSlice({
       state.loading = false;
     });
     builder.addCase(chooseCompanyPlan.rejected, (state) => {
+      state.loading = false;
+    });
+
+    builder.addCase(upgradePlan.pending, (state) => {
+      state.loading = true;
+    });
+    builder.addCase(upgradePlan.fulfilled, (state, action) => {
+      state.loading = false;
+    });
+    builder.addCase(upgradePlan.rejected, (state) => {
       state.loading = false;
     });
   },

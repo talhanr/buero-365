@@ -25,11 +25,12 @@ import {
 import { useTranslation } from "next-i18next";
 import { MailSetting } from "./mail-setting";
 import Billing from "./billing";
+import { updateQuery } from "@/utils/update-query";
 
 const Setting = () => {
-  const { query } = useRouter();
+  const router = useRouter();
   const { t: translate } = useTranslation();
-
+  const { query } = router
   const { noteSettings } = useAppSelector((state) => state.settings);
 
   const dispatch = useDispatch();
@@ -121,6 +122,10 @@ const Setting = () => {
       handleCreation();
     }
   };
+  const handleMembershipUpdate = () => {
+    router.pathname = "setting/upgrade-membership"
+    updateQuery(router, locale)
+  }
 
   const MODAL_CONFIG: ModalConfigType = {
     [ModalType.PASSWORD_CHANGE]: <ChangePassword onClose={onClose} />,
@@ -211,7 +216,7 @@ const Setting = () => {
         onClose={onClose}
       />
     ),
-    7: <Billing handleEditPayment={() => { }} />
+    7: <Billing handleEditPayment={handleMembershipUpdate} />
   };
 
   useEffect(() => {

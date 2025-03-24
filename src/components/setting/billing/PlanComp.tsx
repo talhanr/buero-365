@@ -3,14 +3,14 @@ import SettingLayout from "../SettingLayout";
 import Image from "next/image";
 import silvreIcon from "@/assets/svgs/sliver_ion.svg";
 import { useTranslation } from "next-i18next";
-import { PlanSubscription } from "@/types";
+import { ButtonClickFunction, PlanSubscription } from "@/types";
 
 type PlanData = {
   title: string;
   status: string;
 };
 
-const PlanComp = ({ userPlan }: { userPlan: PlanSubscription | null }) => {
+const PlanComp = ({ userPlan, handleEditPayment }: { userPlan: PlanSubscription | null, handleEditPayment: ButtonClickFunction }) => {
   const { t: translate } = useTranslation();
 
   const planData: PlanData[] = [
@@ -104,7 +104,7 @@ const PlanComp = ({ userPlan }: { userPlan: PlanSubscription | null }) => {
               ))}
             </section>
 
-            <button className="border border-[#BFBFBF] rounded-lg p-4 text-center mt-[30px] w-full">
+            <button className="border border-[#BFBFBF] rounded-lg p-4 text-center mt-[30px] w-full" onClick={handleEditPayment}>
               <span className="text-[#393939] font-medium text-base">
                 {translate("setting.billing.request_services.change_button")}
               </span>

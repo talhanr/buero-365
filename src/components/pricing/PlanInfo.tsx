@@ -18,9 +18,9 @@ export default function PlanInfo({
 }) {
   const { t: translate } = useTranslation();
   return (
-    <div className="grid xl:grid-cols-3 xl:gap-x-5 xl:gap-y-0 gap-y-8 mt-8">
+    <div className="grid xl:grid-cols-4 xl:gap-x-5 xl:gap-y-0 gap-y-8 mt-8">
       {Array.isArray(plan) &&
-        plan?.slice(0, 3)?.map((item, index) => {
+        plan?.map((item, index) => {
           return (
             <div
               key={index}
