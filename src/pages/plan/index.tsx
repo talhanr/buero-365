@@ -1,14 +1,18 @@
 import React, { useEffect, useState } from "react";
 import Cards from "@/components/pricing/Cards";
-import { useAppDispatch } from "@/hooks/useRedux";
+import { useAppDispatch, useAppSelector } from "@/hooks/useRedux";
 import { chooseCompanyPlan, readPlan } from "@/api/slices/company/companySlice";
 import { useTranslation } from "next-i18next";
 import { Locale } from "@/types";
 import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { useRouter } from "next/router";
+import { ModalConfigType, ModalType } from "@/enums/ui";
+import RecordCreateSuccess from "@/base-components/ui/modals1/OfferCreated";
+import { updateModalType } from "@/api/slices/globalSlice/global";
 
 const Pricing = () => {
   const [planTime, setPlanTime] = useState(0);
+  const { modal } = useAppSelector(state => state.global)
   const dispatch = useAppDispatch();
   const { t: translate } = useTranslation();
   const router = useRouter()
@@ -17,14 +21,41 @@ const Pricing = () => {
   }, []);
   const handleChoosePlan = async (planID: string) => {
     const apiData = {
-      planId: planID,
+      plan: planID,
       billingCycle: planTime === 0 ? "monthly" : "yearly",
       isFreeTrial: false
     }
     const response = await dispatch(
       chooseCompanyPlan({ data: { ...apiData } })
     );
-    if (response?.payload) router.push("/dashboard");
+    if (response?.payload?.paymentPageUrl) {
+      window.open(response?.payload?.paymentPageUrl, "_blank")
+    }
+  };
+
+  const onClose = () => {
+    dispatch(
+      updateModalType({
+        type: ModalType.NONE,
+      })
+    );
+    router.push("/dashboard");
+  };
+
+  const MODAL_CONFIG: ModalConfigType = {
+
+    [ModalType.CREATE_SUCCESS]: (
+      <RecordCreateSuccess
+        onClose={onClose}
+        modelHeading={translate("common.modals.subs_updated")}
+        modelSubHeading={translate("common.modals.subs_add_des")}
+        routeHandler={() => router.push("/dashboard")}
+      />
+    ),
+
+  };
+  const renderModal = () => {
+    return MODAL_CONFIG[modal.type] || null;
   };
   return (
     <div className="flex flex-col justify-center min-h-screen">
@@ -58,6 +89,7 @@ const Pricing = () => {
         </div>
         <Cards planTime={planTime} handleChoosePlan={handleChoosePlan} />
       </div>
+      {renderModal()}
     </div>
   );
 };

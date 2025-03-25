@@ -3,15 +3,19 @@ import React from "react";
 import atmCardIcon from "@/assets/svgs/bank-name.svg";
 import editInfoIcon from "@/assets/svgs/edit_info.svg";
 import { useTranslation } from "next-i18next";
+import { PlanSubscription } from "@/types";
+import { formatDateToCustomString } from "@/utils/functions";
+import { formatDateToCustomFormat } from "@/utils/utility";
 
 const UpgradeSection = ({
   handleEditPayment,
   handleUpdateCardDetails,
+  userPlan
 
 }: {
   handleEditPayment: () => void;
   handleUpdateCardDetails: () => void;
-
+  userPlan: PlanSubscription | null
 }) => {
   const { t: translate } = useTranslation();
   return (
@@ -34,12 +38,12 @@ const UpgradeSection = ({
         </button>
       </section>
 
-      <section className="bg-white p-4 rounded-md mt-[18px]">
+      {userPlan?.cardInfo && <section className="bg-white p-4 rounded-md mt-[18px]">
         <div className="flex flex-col gap-y-2">
           <p className="text-base font-normal text-[#4B4B4B]">{translate("setting.billing.payment_method")}</p>
           <p className=" bg-[#5488EE] rounded-md px-3 py-1 w-fit bg-opacity-20">
             <span className="text-[#4B4B4B] font-normal text-xs">
-              {translate("setting.billing.next_renew")}
+              {translate("setting.billing.next_renew")}{formatDateToCustomFormat(userPlan?.nextBillingDate!, "DD.MM.YYYY")}
             </span>
           </p>
         </div>
@@ -48,20 +52,20 @@ const UpgradeSection = ({
           <div className="flex items-center gap-x-6">
             <Image src={atmCardIcon} alt="atmCardIcon" className="w-[27px]" />
             <p className="flex flex-col">
-              <span className="text-xm font-medium text-[#4B4B4B]">{translate("setting.billing.card_type")}</span>
+              <span className="text-xm font-medium text-[#4B4B4B]">{userPlan?.cardInfo?.cardBrand}</span>
               <span className="text-base font-medium text-[#4B4B4B]">
-                **********13165
+                {userPlan?.cardInfo?.cardLast4}
               </span>
             </p>
           </div>
-          <Image
+          {/* <Image
             src={editInfoIcon}
             alt="editInfoIcon"
             className="cursor-pointer"
             onClick={handleUpdateCardDetails}
-          />
+          /> */}
         </div>
-      </section>
+      </section>}
     </div>
   );
 };

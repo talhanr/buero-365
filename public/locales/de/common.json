@@ -190,6 +190,8 @@
     "employee_creation_limit_reached": "Ihr Plan läuft aus!",
     "offer_already_signed": "Dieses Angebot ist bereits unterzeichnet",
     "validation_failed": "Überprüfung Gescheitert",
+    "subscription_already_exist":"Abonnement bereits vorhanden",
+
     "mixed": {
       "required": "Dieses Feld ist erforderlich",
       "oneOf": "Passwort muss übereinstimmen ",
@@ -304,7 +306,8 @@
       "plans": "Pläne",
       "payments": "Zahlungen",
       "support_requests": "Support",
-      "Settings": "Einstellungen"
+      "Settings": "Einstellungen",
+      "subscription": "Abonnement"
     },
     "agent": {
       "dashboard": "Dashboard",
@@ -653,7 +656,7 @@
     "billing": {
       "heading": "Aktueller Plan",
       "payment_method": "Zahlungsmethode",
-      "next_renew": "Nächste Erneuerung 24. January 2024",
+      "next_renew": "Nächste Erneuerung ",
       "card_type": "Visa",
       "package_name": "Silber",
       "package_description": "Büero 365 Silver includes reports, requests, simplicity, and affordability.",
@@ -1279,7 +1282,9 @@
       "task_updated_successfully": "Aufgabe erfolgreich aktualisiert",
       "task_deleted_successfully": "Aufgabe erfolgreich gelöscht",
       "subs_updated": "Operation erfolgreich",
-      "subs_updated_des": "Danke für die Aktualisierung des Abonnements, wir freuen uns, dass Sie dabei sind."
+      "subs_updated_des": "Danke für die Aktualisierung des Abonnements, wir freuen uns, dass Sie dabei sind.",
+      "subs_add_des": "Vielen Dank für die Anmeldung, wir freuen uns, Sie zu haben."
+
     },
     "no_matched_data": "Keine Daten gefunden",
     "noQueryMsg": "Suchen Sie nach Titeln und Beschreibungen.",
@@ -1354,6 +1359,8 @@
     },
     "address_type": "Bitte wählen Sie den Adresstyp",
     "plan_detail": "Plandetails",
+    "subscription_detail": "Details zum Abonnement",
+
     "new_plan": "Neuen Plan hinzufügen",
     "yes_button": "Ja",
     "enter_company": "Firmenname eingeben",
@@ -1899,12 +1906,15 @@
       "enable_reports": "Berichte aktivieren",
       "enable_cus": "Anpassung aktivieren",
       "enable_watermark": "Wasserzeichen aktivieren",
-      "enable_api": "API aktivieren"
+      "enable_api": "API aktivieren",
+      "yearly_price":"Jährlicher Preis"
+
     },
     "payment_history": {
       "heading": "Zahlungshistorie",
       "table_headings": {
         "id": "ID",
+        "plan":"Plan",
         "company_name": "Firmenname",
         "owner_name": "Name des Inhabers",
         "plans": "Pläne",
@@ -1913,6 +1923,20 @@
         "subscribed_at": "Abonniert am",
         "status": "Status"
       }
+    },
+    "payment_details":{
+      "refID":"Ref ID",
+      "slug":"Slug",
+      "billingCycle":"Abrechnungszyklus",
+      "cardBrand":"Karte Marke",
+      "cardLast4":"Karte Last 4",
+      "companyName":"Name der Firma",
+      "createdAt":"Erstellt am",
+      "hasUsedTrial":"Versuch verwendet",
+      "nextBillingDate":"Nächstes Rechungsdatum",
+      "startDate":"Startdatum",
+      "status":"Status",
+      "trialEndDate":"Enddatum der Studie"
     },
     "support_requests": {
       "heading": "Supportanfragen",
@@ -2674,13 +2698,28 @@
   "loading_editor": "Editor wird geladen...",
   "Transaction": {
     "status": {
-      "FAILED": "FAILED",
-      "FULFILL": "FULFILL",
-      "DECLINE": "DECLINE"
+      "FAILED": "Gescheitert",
+      "FULFILL": "Erfüllen Sie",
+      "DECLINE": "Ablehnen"
     },
     "paymentChannel": {
-      "transfer": "transfer",
-      "online": "online"
+      "transfer": "Übertragung",
+      "online": "Online"
+    }
+  },
+  "Subscription": {
+    "status": {
+      "trial": "Versuch",
+      "pending": "Versuch",
+      "active": "Aktiv",
+      "paused": "Pausiert",
+      "suspended": "Ausgesetzt",
+      "canceled": "Abgebrochen",
+      "expired": "Abgelaufen"
+    },
+    "billingCycle": {
+      "monthly": "Monatlich",
+      "yearly": "Jährlich"
     }
   }
 }

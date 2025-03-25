@@ -5,6 +5,8 @@ import PlanInfo from "./PlanInfo";
 
 const Cards = ({ planTime, handleChoosePlan }: { planTime: number, handleChoosePlan: (planID: string) => void }) => {
   const { plan, loading } = useAppSelector((state) => state.company);
+
+  
   const CurrentComponent = useEmptyStates(
     <PlanInfo
       plan={plan}

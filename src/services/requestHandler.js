@@ -989,7 +989,7 @@ const updatePlan = (data) =>
     feature: featureConstants.login,
   });
 const choosePlan = (data) =>
-  put(SERVICE_URLS.choosePlan, data, {
+  post(SERVICE_URLS.choosePlan, data, {
     feature: featureConstants.login,
   });
 
@@ -1169,6 +1169,22 @@ const readUserTransaction = (params) =>
     params,
     { feature: featureConstants.login },
     { detail: false }
+  );
+
+const readSubscription = (params) =>
+  get(
+    SERVICE_URLS.choosePlan,
+    params,
+    { feature: featureConstants.login },
+    { detail: false }
+  );
+
+const readSubscriptionDetail = (params) =>
+  get(
+    SERVICE_URLS.choosePlan,
+    params,
+    { feature: featureConstants.login },
+    { detail: true }
   );
 const apiServices = {
   login,
@@ -1362,7 +1378,9 @@ const apiServices = {
   sendLeadEmail,
   deActivateCompany,
   updateSubscription,
-  readUserTransaction
+  readUserTransaction,
+  readSubscription,
+  readSubscriptionDetail
 };
 
 export default apiServices;

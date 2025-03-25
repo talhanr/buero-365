@@ -22,6 +22,7 @@ import {
 } from "react-hook-form";
 import { Plan } from "./admin/plans";
 import { CustomerAddress, CustomerLeadDetail } from "./leads";
+import { Company } from "./company";
 export interface User {
   [UserResponse.id]: string;
   [UserResponse.role]: string;
@@ -315,7 +316,7 @@ export interface PlanSubscription {
   [Subscription.slug]: string;
   [Subscription.status]: string;
   [Subscription.planId]: Plan;
-  [Subscription.companyId]: string;
+  [Subscription.companyId]: string | Company;
   [Subscription.startDate]: string;
   [Subscription.nextBillingDate]: string;
   [Subscription.billingCycle]: string;

@@ -2052,6 +2052,40 @@ export function getMailStatusColor(status: string) {
   else return "#45C769";
 }
 
+
+export function getSubscriptionColor(status: string) {
+  if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["trial"]
+  )
+    return "#FFD700";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["pending"]
+  )
+    return "#FFA500";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["active"]
+  )
+    return "#28A745";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["paused"]
+  )
+    return "#007BFF";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["suspended"]
+  )
+    return "#6F42C1";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["canceled"]
+  )
+    return "#DC3545";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["expired"]
+  )
+    return "#6C757D";
+  else return "#FE9244"
+}
+
+
 export const getPostalCode = (str: string) => {
   if (!str) {
     return "";

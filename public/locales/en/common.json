@@ -189,6 +189,7 @@
     "value_max": "value_max",
     "value_min": "{0} Minimum {1} ",
     "employee_creation_limit_reached": "You are running out of your plan!",
+    "subscription_already_exist": "Subscription already exist",
     "mixed": {
       "required": "This is required field",
       "oneOf": "Password must match",
@@ -304,7 +305,8 @@
       "plans": "Plans",
       "payments": "Payments",
       "support_requests": "Support",
-      "Settings": "Settings"
+      "Settings": "Settings",
+      "subscription": "Subscription"
     },
     "agent": {
       "dashboard": "Dashboard",
@@ -653,7 +655,7 @@
     "billing": {
       "heading": "Current Plan",
       "payment_method": "Payment Method",
-      "next_renew": "Next Renew 24 september 2018",
+      "next_renew": "Next Renew ",
       "card_type": "Visa",
       "package_name": "Silver",
       "package_description": "Büro 360 Silver includes reports, requests, simplicity, and affordability.",
@@ -1279,7 +1281,8 @@
       "task_updated_successfully": "Task updated successfully",
       "task_deleted_successfully": "Task deleted successfully",
       "subs_updated": "Operation Successful",
-      "subs_updated_des": "Thanks for updating subscription we are happy to have you."
+      "subs_updated_des": "Thanks for updating subscription we are happy to have you.",
+      "subs_add_des": "Thanks for subscription we are happy to have you."
     },
     "no_matched_data": "No data found",
     "noQueryMsg": "Try searching for titles and descriptions.",
@@ -1354,6 +1357,7 @@
     },
     "address_type": "Please Select Address Type",
     "plan_detail": "Plan Details",
+    "subscription_detail": "Subscription Details",
     "new_plan": "Add new Plan",
     "yes_button": "Yes",
     "enter_company": "Enter Company Name",
@@ -1899,12 +1903,14 @@
       "enable_reports": "Enable Reports",
       "enable_cus": "Enable Customization",
       "enable_watermark": "Enable Watermark",
-      "enable_api": "Enable Api"
+      "enable_api": "Enable Api",
+      "yearly_price": "Yearly Price"
     },
     "payment_history": {
       "heading": "Payment History",
       "table_headings": {
         "id": "ID",
+        "plan": "Plan",
         "company_name": "Company Name",
         "owner_name": "Owner Name",
         "plans": "Plans",
@@ -1913,6 +1919,20 @@
         "subscribed_at": "Subscribed at",
         "status": "Status"
       }
+    },
+    "payment_details": {
+      "refID": "Ref ID",
+      "slug": "Slug",
+      "billingCycle": "Billing Cycle",
+      "cardBrand": "Card Brand",
+      "cardLast4": "Card Last 4",
+      "companyName": "Company Name",
+      "createdAt": "Created At",
+      "hasUsedTrial": "Trial Used",
+      "nextBillingDate": "Next Billing Date",
+      "startDate": "Start Date",
+      "status": "Status",
+      "trialEndDate": "Trial End Date"
     },
     "support_requests": {
       "heading": "Support Request",
@@ -2674,13 +2694,28 @@
   "loading_editor": "Loading Editor...",
   "Transaction": {
     "status": {
-      "FAILED": "FAILED",
-      "FULFILL": "FULFILL",
-      "DECLINE": "DECLINE"
+      "FAILED": "Failed",
+      "FULFILL": "Fulfill",
+      "DECLINE": "Decline"
     },
     "paymentChannel": {
-      "transfer": "transfer",
-      "online": "online"
+      "transfer": "Transfer",
+      "online": "Online"
+    }
+  },
+  "Subscription": {
+    "status": {
+      "trial": "Trial",
+      "pending": "Pending",
+      "active": "Active",
+      "paused": "Paused",
+      "suspended": "Suspended",
+      "canceled": "Canceled",
+      "expired": "Expired"
+    },
+    "billingCycle": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
     }
   }
 }

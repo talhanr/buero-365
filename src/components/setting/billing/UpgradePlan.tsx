@@ -27,7 +27,7 @@ export default function UpgradePlan() {
             id: userPlan?.id,
             billingCycle: planTime === 0 ? "monthly" : "yearly",
             isFreeTrial: false,
-            planId: planID
+            plan: planID
         }
         const response = await dispatch(
             upgradePlan({ data: { ...apiData } })

@@ -16,29 +16,29 @@ const PlanComp = ({ userPlan, handleEditPayment }: { userPlan: PlanSubscription 
   const planData: PlanData[] = [
     {
       title: `${translate("setting.billing.request_services.heading")}`,
-      status: userPlan?.planId?.numberOfRequests?.toString() as string,
+      status: userPlan?.plan?.numberOfRequests?.toString() as string,
     },
     {
       title: `${translate("setting.billing.request_services.managers")}`,
-      status: userPlan?.planId?.numberOfEmployees?.toString() as string,
+      status: userPlan?.plan?.numberOfEmployees?.toString() as string,
     },
     {
       title: `${translate("setting.billing.request_services.account_reports")}`,
-      status: userPlan?.planId?.accountingReport ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
+      status: userPlan?.plan?.accountingReport ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
     },
     {
       title: `${translate("setting.billing.request_services.customize_email")}`,
-      status: userPlan?.planId?.customizedEmail ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
+      status: userPlan?.plan?.customizedEmail ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
 
     },
     {
       title: `${translate("setting.billing.request_services.watermark")}`,
-      status: userPlan?.planId?.watermark ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
+      status: userPlan?.plan?.watermark ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
 
     },
     {
       title: `${translate("setting.billing.request_services.features")}`,
-      status: userPlan?.planId?.apiFeatures ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
+      status: userPlan?.plan?.apiFeatures ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
 
     },
   ];
@@ -51,7 +51,7 @@ const PlanComp = ({ userPlan, handleEditPayment }: { userPlan: PlanSubscription 
             {translate("setting.billing.heading")}
           </span>
           <span className="text-sm font-medium text-[#8F8F8F]">
-            <strong className="text-lg font-medium text-black">{userPlan?.currency || "CHF"}{" "}{userPlan?.planId?.monthlyPrice || 1}</strong>
+            <strong className="text-lg font-medium text-black">{userPlan?.currency || "CHF"}{" "}{userPlan?.plan?.monthlyPrice || 1}</strong>
             &nbsp; {translate(`setting.billing.request_services.${userPlan?.billingCycle}`)}
           </span>
         </div>
@@ -62,12 +62,12 @@ const PlanComp = ({ userPlan, handleEditPayment }: { userPlan: PlanSubscription 
               <Image src={silvreIcon} alt="silvreIcon" />
               <span className="text-lg text-black font-medium">
                 {" "}
-                {userPlan?.planId?.planName}
+                {userPlan?.plan?.planName}
               </span>
             </article>
 
             <p className="mt-[25px] text-sm font-normal tetx-[#4B4B4B]">
-              {userPlan?.planId?.description}
+              {userPlan?.plan?.description}
             </p>
           </div>
 

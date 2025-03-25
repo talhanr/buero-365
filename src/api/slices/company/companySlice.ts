@@ -224,8 +224,8 @@ export const chooseCompanyPlan: AsyncThunk<boolean, object, object> | any =
     const { data, router, setError, translate } = args as any;
 
     try {
-      await apiServices.choosePlan(data);
-      return true;
+      const resposne = await apiServices.choosePlan(data);
+      return resposne.data.data;
     } catch (e: any) {
       thunkApi.dispatch(setErrorMessage(e?.data?.message));
       return false;
@@ -237,8 +237,9 @@ export const upgradePlan: AsyncThunk<boolean, object, object> | any =
     const { data, router, setError, translate } = args as any;
 
     try {
-      await apiServices.updateSubscription(data);
+      const resposne = await apiServices.updateSubscription(data);
       return true;
+
     } catch (e: any) {
       thunkApi.dispatch(setErrorMessage(e?.data?.message));
       return false;

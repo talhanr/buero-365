@@ -16,7 +16,7 @@ const Billing = ({ handleEditPayment, handleUpdateCardDetails }: { handleEditPay
         </div>
 
         <div className="col-span-3 xl:col-span-1">
-          <UpgradeSection handleEditPayment={handleEditPayment} handleUpdateCardDetails={handleUpdateCardDetails} />
+          <UpgradeSection handleEditPayment={handleEditPayment} handleUpdateCardDetails={handleUpdateCardDetails} userPlan={userPlan}/>
         </div>
       </div>
       <TableLayout>

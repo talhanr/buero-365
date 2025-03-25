@@ -76,7 +76,8 @@ const initialState: SettingsState = {
   qrSettings: null,
   noteSettings: null,
   addressSettings: null,
-  userPlan: null
+  userPlan: null,
+  transactions: null
 };
 
 export const updateAccountSettings: AsyncThunk<boolean, object, object> | any =
