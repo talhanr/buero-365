@@ -55,10 +55,10 @@ import "ckeditor5/ckeditor5.css";
 import { CKEditorBoxProps } from "@/types";
 
 const LICENSE_KEY =
-  "eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3NDI2MDE1OTksImp0aSI6IjRmZDc5MTIzLWRjYTItNDMwNi1iZWNmLTJlMDdjN2ExNzg3MiIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiLCJzaCJdLCJ3aGl0ZUxhYmVsIjp0cnVlLCJsaWNlbnNlVHlwZSI6InRyaWFsIiwiZmVhdHVyZXMiOlsiKiJdLCJ2YyI6ImQwOTE4MjNiIn0.fWS2eI0d985uFgEr-j4y3Md7hldi1FrYX6XkuPxeooOpV5hl6z33codHVhZHs0Gu2utEwlDg03Pvs_NGKKT8zQ";
+  "eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3NzI4NDE1OTksImp0aSI6ImVjNDZjZTQ3LWIyYmUtNDc5NS1hODdlLTRkOTdkY2Y1ZDgyYyIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiXSwiZmVhdHVyZXMiOlsiRFJVUCJdLCJ2YyI6ImFjMjg3ZWZkIn0.6yko-cXJ0957k8vsmjeumCJrZL8OGxyGx38yZeHx0Lb9XetiB83PvIpgldNC8a48t9MKoeLfs96sqG13cScY2g";
 
 const CLOUD_SERVICES_TOKEN_URL =
-  "https://05t55_322dpc.cke-cs.com/token/dev/705625d301de375eea987e590ec04ce70bfaa027a0ebd9d65fac64b6aa2c?limit=10";
+  "https://05t55_322dpc.cke-cs.com/token/dev/705625d301de375eea987e590ec04ce70bfaa027a0ebd9d65fac64b6aa2c?limit=100";
 
 export default function CustomeCKEditorCalendar({
   id,
@@ -167,9 +167,9 @@ export default function CustomeCKEditorCalendar({
           Underline,
           FontBackgroundColor,
         ],
-        cloudServices: {
-          tokenUrl: CLOUD_SERVICES_TOKEN_URL,
-        },
+        // cloudServices: {
+        //   tokenUrl: CLOUD_SERVICES_TOKEN_URL,
+        // },
         fontSize: {
           options: [7, 8, 10, 12, 14, 16, 18, 20, 22],
           supportAllValues: true,

@@ -190,8 +190,7 @@
     "employee_creation_limit_reached": "Ihr Plan läuft aus!",
     "offer_already_signed": "Dieses Angebot ist bereits unterzeichnet",
     "validation_failed": "Überprüfung Gescheitert",
-    "subscription_already_exist":"Abonnement bereits vorhanden",
-
+    "subscription_already_exist": "Abonnement bereits vorhanden",
     "mixed": {
       "required": "Dieses Feld ist erforderlich",
       "oneOf": "Passwort muss übereinstimmen ",
@@ -1284,7 +1283,6 @@
       "subs_updated": "Operation erfolgreich",
       "subs_updated_des": "Danke für die Aktualisierung des Abonnements, wir freuen uns, dass Sie dabei sind.",
       "subs_add_des": "Vielen Dank für die Anmeldung, wir freuen uns, Sie zu haben."
-
     },
     "no_matched_data": "Keine Daten gefunden",
     "noQueryMsg": "Suchen Sie nach Titeln und Beschreibungen.",
@@ -1360,7 +1358,6 @@
     "address_type": "Bitte wählen Sie den Adresstyp",
     "plan_detail": "Plandetails",
     "subscription_detail": "Details zum Abonnement",
-
     "new_plan": "Neuen Plan hinzufügen",
     "yes_button": "Ja",
     "enter_company": "Firmenname eingeben",
@@ -1907,14 +1904,13 @@
       "enable_cus": "Anpassung aktivieren",
       "enable_watermark": "Wasserzeichen aktivieren",
       "enable_api": "API aktivieren",
-      "yearly_price":"Jährlicher Preis"
-
+      "yearly_price": "Jährlicher Preis"
     },
     "payment_history": {
       "heading": "Zahlungshistorie",
       "table_headings": {
         "id": "ID",
-        "plan":"Plan",
+        "plan": "Plan",
         "company_name": "Firmenname",
         "owner_name": "Name des Inhabers",
         "plans": "Pläne",
@@ -1924,19 +1920,19 @@
         "status": "Status"
       }
     },
-    "payment_details":{
-      "refID":"Ref ID",
-      "slug":"Slug",
-      "billingCycle":"Abrechnungszyklus",
-      "cardBrand":"Karte Marke",
-      "cardLast4":"Karte Last 4",
-      "companyName":"Name der Firma",
-      "createdAt":"Erstellt am",
-      "hasUsedTrial":"Versuch verwendet",
-      "nextBillingDate":"Nächstes Rechungsdatum",
-      "startDate":"Startdatum",
-      "status":"Status",
-      "trialEndDate":"Enddatum der Studie"
+    "payment_details": {
+      "refID": "Ref ID",
+      "slug": "Slug",
+      "billingCycle": "Abrechnungszyklus",
+      "cardBrand": "Karte Marke",
+      "cardLast4": "Karte Last 4",
+      "companyName": "Name der Firma",
+      "createdAt": "Erstellt am",
+      "hasUsedTrial": "Versuch verwendet",
+      "nextBillingDate": "Nächstes Rechungsdatum",
+      "startDate": "Startdatum",
+      "status": "Status",
+      "trialEndDate": "Enddatum der Studie"
     },
     "support_requests": {
       "heading": "Supportanfragen",
@@ -2720,6 +2716,19 @@
     "billingCycle": {
       "monthly": "Monatlich",
       "yearly": "Jährlich"
+    }
+  },
+  "payments": {
+    "heading": "Zahlungen",
+    "payment_failed": "Zahlung fehlgeschlagen",
+    "something_went_wrong": "Ups! Etwas ist schief gelaufen",
+    "payment_failed_description": "Ihre Zahlung konnte nicht abgeschlossen werden. Bitte überprüfen Sie noch einmal Ihre Zahlungsangaben oder verwenden Sie eine andere Zahlungsmethode. Wenn Sie Fragen haben, wenden Sie sich bitte an unser Support-Team unter ",
+    "payment_successful": "Zahlung erfolgreich",
+    "payment_successful_description": "Ihre Zahlung wurde erfolgreich bearbeitet. Eine Quittung wurde an Ihre E-Mail-Adresse gesendet. Wenn Sie Fragen haben, wenden Sie sich bitte an unser Support-Team unter ",
+    "try_again": "Bitte versuchen Sie es erneut",
+    "go_to_payments": "Weiter",
+    "empty": {
+      "title": "Keine Zahlung gefunden"
     }
   }
 }

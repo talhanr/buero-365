@@ -2717,5 +2717,18 @@
       "monthly": "Monthly",
       "yearly": "Yearly"
     }
+  },
+  "payments": {
+    "heading": "Payments",
+    "payment_failed": "Payment Failed",
+    "something_went_wrong": "Oops! Something Went Wrong",
+    "payment_failed_description": "Your payment could not be completed. Please double-check your payment details or use a different payment method. If you have any questions, please contact our support team at",
+    "payment_successful": "Payment Successful",
+    "payment_successful_description": "Your payment has been processed successfully. A receipt has been sent to your email address. If you have any questions, please contact our support team at",
+    "try_again": "Please try again",
+    "go_to_payments": "Continue",
+    "empty": {
+      "title": "No payment found"
+    }
   }
 }
