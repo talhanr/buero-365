@@ -276,8 +276,6 @@ export default function CustomeCKEditorCalendar({
             "tableCellProperties",
           ],
         },
-        // extraAllowedContent: "div(*) p(*) span(*)",
-        // allowedContent: true,
       },
     };
   }, [isLayoutReady]);

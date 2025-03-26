@@ -61,9 +61,10 @@ export const AddContractTask = ({
       onClick={handleBackdropClick}
     >
       <div
-        className={`task-modal shadow-followUp fixed px-3 xMini:px-[18px] py-4 w-[90%] xMini:w-[375px] bg-[#f3f3f3] z-[9999] rounded-lg top-[200px] xMini:top-[110px] ${rightValue} ${
+        className={`task-modal shadow-followUp absolute px-3 xMini:px-[18px] py-4 w-[90%] xMini:w-[375px] bg-[#f3f3f3] z-[9999] rounded-lg top-[200px] xMini:top-[110px] overflow-y-scroll ${rightValue} ${
           isWideScreen ? "add-task-modal" : "follow-up-container"
         }`}
+        style={{ height: "calc(100vh - 100px)" }}
       >
         <Form
           formFields={fields}
