@@ -303,7 +303,7 @@ export const ServicesTotalAmount = ({
               </Text>
             )) || <Text style={styles.text}>{0}</Text>}
           </View>
-          {(isMainInvoice || isReceiptPdf ||isSubInvoicePdf) && <View style={styles.roudingSection}>
+          {((isMainInvoice || isReceiptPdf || isSubInvoicePdf) && roundingDifference !== 0) && <View style={styles.roudingSection}>
             <Text style={styles.text}>
               {langContent[language as keyof typeof langContent]?.roundingDifference}
               :{" "}
