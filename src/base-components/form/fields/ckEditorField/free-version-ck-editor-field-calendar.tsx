@@ -134,7 +134,7 @@ export default function CustomCkEditor({
             // "code",
             // "removeFormat",
             "|",
-            (!allowEmojis && "emoji") || "|",
+            (allowEmojis && "emoji") || "|",
             // "specialCharacters",
             // "horizontalLine",
             "link",
@@ -224,7 +224,7 @@ export default function CustomCkEditor({
           TableToolbar,
           TextPartLanguage,
           TextTransformation,
-          Title,
+          // Title,
           TodoList,
           Underline,
           //   WordCount,
@@ -346,7 +346,7 @@ export default function CustomCkEditor({
             },
           ],
         },
-        placeholder: "Type or paste your content here!",
+        placeholder: translate("common.editor_placeholder"),
         table: {
           contentToolbar: [
             "tableColumn",
