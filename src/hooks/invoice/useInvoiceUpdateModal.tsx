@@ -88,6 +88,7 @@ export default function useInvoiceUpdateModal(invoiceCreated: Function) {
   }, [data?.id]);
 
   const onSubmit: SubmitHandler<FieldValues> = async (reqData) => {
+    
     const apiData = {
       ...reqData,
       ["paymentType"]: staticEnums["PaymentType"][reqData.paymentType],
@@ -95,7 +96,7 @@ export default function useInvoiceUpdateModal(invoiceCreated: Function) {
       isInvoiceRecurring: invoiceDetails?.isInvoiceRecurring || false,
       amount:
         reqData?.type === "1"
-          ? calculateTax(Number(reqData?.remainingAmount), reqData?.amount)
+          ? calculateTax(Number(reqData?.totalAmount), reqData?.amount)
           : reqData?.amount,
     };
 

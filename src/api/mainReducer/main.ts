@@ -17,7 +17,7 @@ import settings from "../slices/settingSlice/settings";
 import EmailSlice from "../slices/emailTracker/email";
 import companySlice from "../slices/company/companySlice";
 import appointmentSlice from "../slices/appointment/appointmentSlice";
-
+import subscriptionSlice from "../slices/subscription/subscriptionSlice"
 const reducer = {
   auth,
   global: globalSlice,
@@ -38,6 +38,7 @@ const reducer = {
   settings,
   emailSlice: EmailSlice,
   company: companySlice,
+  subscription: subscriptionSlice
 };
 
 export default reducer;

@@ -356,9 +356,10 @@ export const conditionHandlerLogin = (
       updateQuery(router, router?.locale as string);
     } else if (
       staticEnums["User"]["role"][response?.data?.data?.User?.role] === 1 &&
-      !response?.data?.data?.User?.plan?.id
+      !response?.data?.data?.User?.subscription?.id
     ) {
-      router.pathname = "/plan";
+      // router.pathname = "/plan" temp comment for payment gateway approval;
+      router.pathname = "/dashboard";
       updateQuery(router, router?.locale as string);
     } else {
       if (staticEnums["User"]["role"][response?.data?.data?.User?.role] === 0) {
@@ -2052,6 +2053,40 @@ export function getMailStatusColor(status: string) {
   else return "#45C769";
 }
 
+
+export function getSubscriptionColor(status: string) {
+  if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["trial"]
+  )
+    return "#FFD700";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["pending"]
+  )
+    return "#FFA500";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["active"]
+  )
+    return "#28A745";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["paused"]
+  )
+    return "#007BFF";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["suspended"]
+  )
+    return "#6F42C1";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["canceled"]
+  )
+    return "#DC3545";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["expired"]
+  )
+    return "#6C757D";
+  else return "#FE9244"
+}
+
+
 export const getPostalCode = (str: string) => {
   if (!str) {
     return "";
@@ -2312,3 +2347,14 @@ const getFileNameFrom = (url: string, extension: string) => {
     ? originalFileName
     : `download.${extension}`;
 };
+
+
+export function customRound(value: number, applyRounding: boolean = true): number {
+  if (!applyRounding) return parseFloat(value.toFixed(4)); //return without rounding -
+  const roundedToHundredth = Math.round(value * 100) / 100;
+  const integerValue = Math.floor(roundedToHundredth);
+  const remainder = roundedToHundredth - integerValue;
+  const nearestIncrement = Math.round(remainder / 0.05) * 0.05;
+  const result = integerValue + nearestIncrement;
+  return parseFloat(result.toFixed(2));
+}

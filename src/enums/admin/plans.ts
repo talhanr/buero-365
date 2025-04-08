@@ -9,4 +9,8 @@ export enum PlanDetailFields {
   customEmails = "customizedEmail",
   waterMark = "watermark",
   apifeature = "apiFeatures",
+  slug = "slug",
+  currency = "currency",
+  isTrialEnabled = "isTrialEnabled",
+  trialDays = "trialDays"
 }
