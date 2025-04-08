@@ -356,7 +356,7 @@ export const conditionHandlerLogin = (
       updateQuery(router, router?.locale as string);
     } else if (
       staticEnums["User"]["role"][response?.data?.data?.User?.role] === 1 &&
-      !response?.data?.data?.User?.plan?.id
+      !response?.data?.data?.User?.subscription?.id
     ) {
       router.pathname = "/plan";
       updateQuery(router, router?.locale as string);
@@ -2051,6 +2051,40 @@ export function getMailStatusColor(status: string) {
     return "#FE9244";
   else return "#45C769";
 }
+
+
+export function getSubscriptionColor(status: string) {
+  if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["trial"]
+  )
+    return "#FFD700";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["pending"]
+  )
+    return "#FFA500";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["active"]
+  )
+    return "#28A745";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["paused"]
+  )
+    return "#007BFF";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["suspended"]
+  )
+    return "#6F42C1";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["canceled"]
+  )
+    return "#DC3545";
+  else if (
+    staticEnums["Subscription"]["status"][status] == staticEnums["EmailStatus"]["expired"]
+  )
+    return "#6C757D";
+  else return "#FE9244"
+}
+
 
 export const getPostalCode = (str: string) => {
   if (!str) {

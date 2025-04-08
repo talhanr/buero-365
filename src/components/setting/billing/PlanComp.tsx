@@ -3,35 +3,43 @@ import SettingLayout from "../SettingLayout";
 import Image from "next/image";
 import silvreIcon from "@/assets/svgs/sliver_ion.svg";
 import { useTranslation } from "next-i18next";
+import { ButtonClickFunction, PlanSubscription } from "@/types";
 
 type PlanData = {
   title: string;
   status: string;
 };
 
-const PlanComp = () => {
+const PlanComp = ({ userPlan, handleEditPayment }: { userPlan: PlanSubscription | null, handleEditPayment: ButtonClickFunction }) => {
   const { t: translate } = useTranslation();
 
   const planData: PlanData[] = [
     {
+      title: `${translate("setting.billing.request_services.heading")}`,
+      status: userPlan?.plan?.numberOfRequests?.toString() as string,
+    },
+    {
       title: `${translate("setting.billing.request_services.managers")}`,
-      status: "Not Included",
+      status: userPlan?.plan?.numberOfEmployees?.toString() as string,
     },
     {
       title: `${translate("setting.billing.request_services.account_reports")}`,
-      status: "Not Included",
+      status: userPlan?.plan?.accountingReport ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
     },
     {
       title: `${translate("setting.billing.request_services.customize_email")}`,
-      status: "Not Included",
+      status: userPlan?.plan?.customizedEmail ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
+
     },
     {
       title: `${translate("setting.billing.request_services.watermark")}`,
-      status: "Not Included",
+      status: userPlan?.plan?.watermark ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
+
     },
     {
       title: `${translate("setting.billing.request_services.features")}`,
-      status: "Not Included",
+      status: userPlan?.plan?.apiFeatures ? translate("setting.billing.request_services.included") : translate("setting.billing.request_services.not_included"),
+
     },
   ];
 
@@ -43,8 +51,8 @@ const PlanComp = () => {
             {translate("setting.billing.heading")}
           </span>
           <span className="text-sm font-medium text-[#8F8F8F]">
-            <strong className="text-lg font-medium text-black">CHF0</strong>/
-            {translate("common.month")}
+            <strong className="text-lg font-medium text-black">{userPlan?.currency || "CHF"}{" "}{userPlan?.plan?.monthlyPrice || 1}</strong>
+            &nbsp; {translate(`setting.billing.request_services.${userPlan?.billingCycle}`)}
           </span>
         </div>
 
@@ -54,17 +62,17 @@ const PlanComp = () => {
               <Image src={silvreIcon} alt="silvreIcon" />
               <span className="text-lg text-black font-medium">
                 {" "}
-                {translate("setting.billing.package_name")}
+                {userPlan?.plan?.planName}
               </span>
             </article>
 
             <p className="mt-[25px] text-sm font-normal tetx-[#4B4B4B]">
-              {translate("setting.billing.package_description")}
+              {userPlan?.plan?.description}
             </p>
           </div>
 
           <div>
-            <section>
+            {/* <section>
               <span className="text-[#4B4B4B] font-normal text-xs">
                 {translate("setting.billing.request_services.heading")}:
               </span>
@@ -81,7 +89,7 @@ const PlanComp = () => {
                   <span>20</span>
                 </p>
               </div>
-            </section>
+            </section> */}
 
             <section className="mt-3">
               {planData?.map((item, index) => (
@@ -96,7 +104,7 @@ const PlanComp = () => {
               ))}
             </section>
 
-            <button className="border border-[#BFBFBF] rounded-lg p-4 text-center mt-[30px] w-full">
+            <button className="border border-[#BFBFBF] rounded-lg p-4 text-center mt-[30px] w-full" onClick={handleEditPayment}>
               <span className="text-[#393939] font-medium text-base">
                 {translate("setting.billing.request_services.change_button")}
               </span>

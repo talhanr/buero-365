@@ -8,6 +8,8 @@ import {
   ErrorMessage,
   Header,
   OAuthId,
+  Subscription,
+  Transaction,
   UserResponse,
 } from "@/enums/auth";
 import { NextRouter } from "next/router";
@@ -20,7 +22,7 @@ import {
 } from "react-hook-form";
 import { Plan } from "./admin/plans";
 import { CustomerAddress, CustomerLeadDetail } from "./leads";
-
+import { Company } from "./company";
 export interface User {
   [UserResponse.id]: string;
   [UserResponse.role]: string;
@@ -45,7 +47,7 @@ export interface User {
   [UserResponse.oAuthIds]: UserOAuth;
   [UserResponse._isSocialLogin]: boolean;
   [UserResponse.isCommercialSellerRequested]: boolean;
-  plan: Plan;
+  [UserResponse.subscription]: PlanSubscription;
 }
 
 export interface UserCompany {
@@ -305,4 +307,51 @@ export interface RegistrationFormProps {
   errors: object;
   className?: string;
   error?: object;
+}
+
+
+export interface PlanSubscription {
+  [Subscription.id]: string;
+  [Subscription.refID]: string;
+  [Subscription.slug]: string;
+  [Subscription.status]: string;
+  [Subscription.planId]: Plan;
+  [Subscription.companyId]: string | Company;
+  [Subscription.startDate]: string;
+  [Subscription.nextBillingDate]: string;
+  [Subscription.billingCycle]: string;
+  [Subscription.hasUsedTrial]: boolean;
+  [Subscription.trialEndDate]: string | null;
+  [Subscription.cardInfo]: CardInfo;
+  [Subscription.payer]: string;
+  [Subscription.createdAt]: string;
+  [Subscription.updatedAt]: string;
+  [Subscription.createdAt]: string;
+  [Subscription.currency]: string;
+  [Subscription.isTrialEnabled]: boolean;
+  [Subscription.trialDays]: number;
+
+}
+
+
+
+export interface CardInfo {
+  [Subscription.cardLast4]: string;
+  [Subscription.cardBrand]: string;
+
+}
+
+export interface UserTransactions {
+  [Transaction.id]: string;
+  [Transaction.status]: "FAILED" | "FULFILL" | "DECLINE";
+  [Transaction.transactionID]: string;
+  [Transaction.invoiceId]: string;
+  [Transaction.paidAmount]: number;
+  [Transaction.currency]: string;
+  [Transaction.paymentChannel]: string;
+  [Transaction.paymentDate]: string;
+  [Transaction.payer]: string;
+  [Transaction.company]: string;
+  [Transaction.createdAt]: string;
+  [Transaction.updatedAt]: string;
 }

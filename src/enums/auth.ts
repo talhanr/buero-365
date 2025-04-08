@@ -39,6 +39,7 @@ export enum UserResponse {
   designation = "designation",
   createdBy = "createdBy",
   isAppointment = "isAppointment",
+  subscription = "subscription"
 }
 
 export enum LoginFields {
@@ -134,4 +135,41 @@ export enum OAuthId {
   apple = "apple",
   google = "google",
   facebook = "facebook",
+}
+export enum Subscription {
+  id = "id",
+  refID = "refID",
+  slug = "slug",
+  status = "status",
+  planId = "plan",
+  companyId = "company",
+  startDate = "startDate",
+  nextBillingDate = "nextBillingDate",
+  billingCycle = "billingCycle",
+  hasUsedTrial = "hasUsedTrial",
+  trialEndDate = "trialEndDate",
+  cardInfo = "cardInfo",
+  cardLast4 = "cardLast4",
+  cardBrand = "cardBrand",
+  payer = "payer",
+  createdAt = "createdAt",
+  updatedAt = "updatedAt",
+  currency = "currency",
+  isTrialEnabled = "isTrialEnabled",
+  trialDays = "trialDays"
+}
+
+export enum Transaction {
+  id = "id",
+  status = "status",
+  transactionID = "transactionID",
+  invoiceId = "invoice",
+  paidAmount = "paidAmount",
+  currency = "currency",
+  paymentChannel = "paymentChannel",
+  paymentDate = "paymentDate",
+  payer = "payer",
+  company = "company",
+  createdAt = "createdAt",
+  updatedAt = "updatedAt",
 }
