@@ -358,7 +358,8 @@ export const conditionHandlerLogin = (
       staticEnums["User"]["role"][response?.data?.data?.User?.role] === 1 &&
       !response?.data?.data?.User?.subscription?.id
     ) {
-      router.pathname = "/plan";
+      // router.pathname = "/plan" temp comment for payment gateway approval;
+      router.pathname = "/dashboard";
       updateQuery(router, router?.locale as string);
     } else {
       if (staticEnums["User"]["role"][response?.data?.data?.User?.role] === 0) {
@@ -2346,3 +2347,14 @@ const getFileNameFrom = (url: string, extension: string) => {
     ? originalFileName
     : `download.${extension}`;
 };
+
+
+export function customRound(value: number, applyRounding: boolean = true): number {
+  if (!applyRounding) return parseFloat(value.toFixed(4)); //return without rounding -
+  const roundedToHundredth = Math.round(value * 100) / 100;
+  const integerValue = Math.floor(roundedToHundredth);
+  const remainder = roundedToHundredth - integerValue;
+  const nearestIncrement = Math.round(remainder / 0.05) * 0.05;
+  const result = integerValue + nearestIncrement;
+  return parseFloat(result.toFixed(2));
+}
