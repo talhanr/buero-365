@@ -1366,7 +1366,7 @@ export const sideBar: SideBar[] = [
     icon: "subscription",
     title: "sidebar.admin.subscription",
     pathname: "/admin/subscription",
-    role: [0],
+    role: [],
   },
   {
     icon: "payment",
