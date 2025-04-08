@@ -1,7 +1,10 @@
 import { Form } from "@/base-components/form/form";
 import useAddTask from "@/hooks/calendar/useAddTask";
 import { useRouter } from "next/router";
-import { useClickOutsideWithViewportCheck, useOutsideClick } from "@/utils/hooks";
+import {
+  useClickOutsideWithViewportCheck,
+  useOutsideClick,
+} from "@/utils/hooks";
 import { useEffect, useState } from "react";
 
 export interface AddTaskModalProps {
@@ -21,7 +24,8 @@ export const AddContractTask = ({
 }: AddTaskModalProps) => {
   const { locale } = useRouter();
   const handleOutsideClick = onClose ?? (() => {});
-  const ref = useClickOutsideWithViewportCheck<HTMLDivElement>(handleOutsideClick);
+  const ref =
+    useClickOutsideWithViewportCheck<HTMLDivElement>(handleOutsideClick);
 
   const { fields, onSubmit, handleSubmit, errors } = useAddTask({
     isUpdate,
@@ -45,20 +49,30 @@ export const AddContractTask = ({
       window.removeEventListener("resize", handleResize);
     };
   }, []);
+  const handleBackdropClick = (e: React.MouseEvent) => {
+    if (e.target === e.currentTarget) {
+      onClose?.();
+    }
+  };
 
   return (
     <div
-      ref={ref}
-      className={`task-modal shadow-followUp absolute px-3 xMini:px-[18px] py-4 w-[90%] xMini:w-[375px] bg-[#f3f3f3] !z-40 rounded-lg top-[200px] xMini:top-[110px] ${rightValue} ${
-        isWideScreen ? "add-task-modal" : "follow-up-container"
-      }`}
+      className="fixed backdrop inset-0 bg-black w-screen h-screen z-[999] bg-opacity-20"
+      onClick={handleBackdropClick}
     >
-      <Form
-        formFields={fields}
-        handleSubmit={handleSubmit}
-        onSubmit={onSubmit}
-        errors={errors}
-      />
+      <div
+        className={`task-modal shadow-followUp absolute px-3 xMini:px-[18px] py-4 w-[90%] xMini:w-[375px] bg-[#f3f3f3] z-[9999] rounded-lg top-[200px] xMini:top-[110px] overflow-y-scroll ${rightValue} ${
+          isWideScreen ? "add-task-modal" : "follow-up-container"
+        }`}
+        style={{ height: "calc(100vh - 100px)" }}
+      >
+        <Form
+          formFields={fields}
+          handleSubmit={handleSubmit}
+          onSubmit={onSubmit}
+          errors={errors}
+        />
+      </div>
     </div>
   );
 };

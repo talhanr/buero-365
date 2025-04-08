@@ -18,9 +18,9 @@ export default function PlanInfo({
 }) {
   const { t: translate } = useTranslation();
   return (
-    <div className="grid xl:grid-cols-3 xl:gap-x-5 xl:gap-y-0 gap-y-8 mt-8">
+    <div className="grid xl:grid-cols-4 xl:gap-x-5 xl:gap-y-0 gap-y-8 mt-8">
       {Array.isArray(plan) &&
-        plan?.toReversed()?.map((item, index) => {
+        plan?.map((item, index) => {
           return (
             <div
               key={index}
@@ -43,9 +43,9 @@ export default function PlanInfo({
                     </h2>
                   </div>
 
-                  <div className=" group-hover:text-white mb-3">
+                  <div className=" group-hover:text-white mb-0">
                     <span className="text-[#000000] text-lg font-medium group-hover:text-white">
-                      CHF
+                      CHF&nbsp;
                       <span className=" text-[26px]  group-hover:text-white">
                         {planTime === 0
                           ? item?.monthlyPrice
@@ -56,6 +56,13 @@ export default function PlanInfo({
                       {planTime === 0 ? "/" + "Month" : "/" + "Year"}
                     </span>
                   </div>
+                  <p className="text-dark text-xs group-hover:text-white mb-4">
+                    {translate("pricing_details.packages.plus"
+                    )} <span className="font-semibold">{translate("pricing_details.packages.setup_cost"
+                    )}</span> CHF 160.
+
+
+                  </p>
                   <p className="text-dark text-xs group-hover:text-white mb-8">
                     {item.description}
                   </p>

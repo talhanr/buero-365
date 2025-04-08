@@ -37,10 +37,13 @@ export default function usePlanDetail(stage: boolean) {
     reset,
     formState: { errors },
     setError,
+    watch
   } = useForm({
     resolver: yupResolver<FieldValues>(schema),
   });
-
+  console.log(errors,"errors");
+  
+  const isTrailEnabled = watch("isTrialEnabled")
   useEffect(() => {
     if (id) {
       dispatch(readPlanDetail({ params: { filter: id } })).then(
@@ -61,7 +64,8 @@ export default function usePlanDetail(stage: boolean) {
     loading,
     isUpdate,
     handleUpdateCancel,
-    control
+    control,
+    isTrailEnabled
   );
 
   const handleOnSave = () => {

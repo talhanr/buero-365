@@ -10,6 +10,7 @@ const OfferTabs = ({
   index,
   selectedTab,
   onItemSelected,
+  isDisabled
 }: OfferTabsSectionTypes) => {
   // const handleClickScroll = (name: string) => {
   //   const element = document.getElementById(name);
@@ -30,23 +31,22 @@ const OfferTabs = ({
   return (
     <div className="flex justify-between gap-3" key={selectedTab}>
       <span
-        className={`h-fit whitespace-nowrap rounded-lg py-[11px] border px-4 w-fit text-lg font-medium flex items-center bg-white min-w-[45px] ${
-          isSelected
+        className={`h-fit whitespace-nowrap rounded-lg py-[11px] border px-4 w-fit text-lg font-medium flex items-center bg-white min-w-[45px] ${isSelected
             ? "border-[#4A13E7] text-primary"
             : "border-[#EBEBEB] text-EBEBEB"
-        }`}
+          }`}
       >
         {index}
       </span>
       <button
+        disabled={isDisabled}
         onClick={() =>
           isToggle ? handleClickScroll(name) : setTabType(selectedTab)
         }
-        className={`h-fit min-w-[226px] whitespace-nowrap rounded-lg py-[10px] border px-4 w-full text-lg font-medium flex items-center bg-white ${
-          isSelected
+        className={`h-fit min-w-[226px] whitespace-nowrap rounded-lg py-[10px] border px-4 w-full text-lg font-medium flex items-center bg-white ${isSelected
             ? "border-[#4A13E7] text-primary"
             : "border-[#EBEBEB] text-EBEBEB"
-        }`}
+          }`}
       >
         <span
           className="mr-[10px]"

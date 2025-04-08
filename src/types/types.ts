@@ -976,7 +976,8 @@ export type GeneratePlansFormField = (
   loader: boolean,
   isUpdate: boolean,
   handleUpdateCancel: () => void,
-  control?: Control<FieldValues>
+  control?: Control<FieldValues>,
+  isTrailEnabled?: boolean
 ) => FormField[];
 
 // follow-up formfield
@@ -1246,6 +1247,7 @@ export interface ProductItemFooterProps {
   paidDate?: string;
   isBreakPage?: boolean;
   payments?: PaymentsDataType[];
+  roundingDifference?: number
 }
 
 export interface ContactDetailsProps {

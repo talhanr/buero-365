@@ -16,6 +16,7 @@ import { ServiceType } from "@/enums/offers";
 import { TAX_PERCENTAGE } from "@/services/HttpProvider";
 import { useTranslation } from "next-i18next";
 import { Report } from "@/types/appointments";
+import { customRound } from "@/utils/utility";
 const serviceObject = {
   serviceTitle: "",
   price: "",
@@ -589,7 +590,7 @@ const generateServiceCalulationChildren = (
                   type: Field.span,
                   className: "text-sm font-medium text-[#344054]",
                   id: "span-field",
-                  text: `${total?.subTotal?.toFixed(2)} ${currency}`,
+                  text: `${customRound(total?.subTotal!)} ${currency}`,
                 },
               },
             ],
@@ -787,7 +788,7 @@ const generateServiceCalulationChildren = (
             id: "span-field",
             text: `${translate(
               "offers.service_details.detail_headings.grand_total"
-            )} : ${total?.grandTotal.toFixed(2)} ${currency}`,
+            )} : ${customRound(total?.grandTotal!)} ${currency}`,
           },
         },
       ],

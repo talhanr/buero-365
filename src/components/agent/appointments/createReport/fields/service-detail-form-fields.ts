@@ -17,6 +17,7 @@ import { useTranslation } from "next-i18next";
 import { TaxSetting } from "@/api/slices/settingSlice/settings";
 import { Report } from "@/types/appointments";
 import { AppointmentReportsFormStages } from "@/enums/agent/appointments-report";
+import { customRound } from "@/utils/utility";
 
 const serviceObject = {
   serviceTitle: "",
@@ -63,9 +64,8 @@ export const ReportServiceDetailsFormField: GenerateReportServiceFormField = (
       field: {
         type: Field.div,
         id: `div-field`,
-        className: `bg-white p-[9px] xMini:p-5  ${
-          i > 0 ? "mt-5 rounded-lg" : "mt-0 rounded-b-lg"
-        }`,
+        className: `bg-white p-[9px] xMini:p-5  ${i > 0 ? "mt-5 rounded-lg" : "mt-0 rounded-b-lg"
+          }`,
         children: [
           {
             field: {
@@ -89,9 +89,8 @@ export const ReportServiceDetailsFormField: GenerateReportServiceFormField = (
                     id: "button",
                     text: `${translate("common.remove_button")}`,
                     inputType: "button",
-                    className: `rounded-md px-[6px] py-1 bg-transparent !h-[30px] text-base text-dark-red font-semibold border-2 rounded-[6px] border-[#C31313] hover-bg-none ${
-                      i === 0 && "hidden"
-                    }`,
+                    className: `rounded-md px-[6px] py-1 bg-transparent !h-[30px] text-base text-dark-red font-semibold border-2 rounded-[6px] border-[#C31313] hover-bg-none ${i === 0 && "hidden"
+                      }`,
                     onClick: () => remove(i),
                   },
                 },
@@ -556,7 +555,7 @@ const generateServiceCalulationChildren = (
                   type: Field.span,
                   className: "text-sm font-medium text-[#344054]",
                   id: "span-field",
-                  text: `${total?.subTotal?.toFixed(2)} ${currency}`,
+                  text: `${customRound(total?.subTotal!)} ${currency}`,
                 },
               },
             ],
@@ -855,7 +854,7 @@ const generateServiceCalulationChildren = (
                   containerClassName:
                     "!!border-[#BFBFBF] text-dark text-base font-semibold",
                   id: "span-field",
-                  text: `${total?.grandTotal.toFixed(2)} ${currency}`,
+                  text: `${customRound(total?.grandTotal!)} ${currency}`,
                 },
               },
             ],

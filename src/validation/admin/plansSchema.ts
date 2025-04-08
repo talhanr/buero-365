@@ -32,5 +32,23 @@ export const generatePlansValidation = (translate: Function) => {
     [PlanDetailFields.apifeature]: yup
       .boolean()
       .required(translate("validationMessages.required")),
+    [PlanDetailFields.slug]: yup
+      .string()
+      .required(translate("validationMessages.required")),
+    [PlanDetailFields.currency]: yup
+      .string()
+      .required(translate("validationMessages.required")),
+    [PlanDetailFields.isTrialEnabled]: yup
+      .boolean()
+      .required(translate("validationMessages.required")),
+
+    [PlanDetailFields.trialDays]: yup
+      .number()
+      .transform((value, originalValue) => (originalValue === "" ? undefined : value)) 
+      .when("isTrialEnabled", {
+        is: true,
+        then: (schema) => schema.required(translate("validationMessages.required")),
+        otherwise: (schema) => schema.notRequired(),
+      }),
   });
 };

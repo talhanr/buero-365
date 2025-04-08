@@ -68,6 +68,14 @@ const styles = StyleSheet.create({
     paddingBottom: 5,
     marginBottom: 5,
   },
+  roudingSection: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    borderTop: "1px",
+    borderTopColor: "#ccc",
+    paddingTop: 5,
+    marginBottom: 5,
+  },
   grandTotalSubSection: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -169,6 +177,7 @@ export const ServicesTotalAmount = ({
   language,
   isBreakPage,
   payments,
+  roundingDifference
 }: Partial<ProductItemFooterProps>) => {
   const unPaidAmount = Number(grandTotal) - Number(invoicePaidAmount);
 
@@ -208,6 +217,8 @@ export const ServicesTotalAmount = ({
       amount_paid_last: "The amount you paid last time.",
       general_terms: "General Terms and Conditions",
       payment_method: "Payment Method",
+      roundingDifference: "Roundoff Amount",
+
       payment_method_type: {
         Cash: "Cash",
         Online: "Online",
@@ -229,6 +240,7 @@ export const ServicesTotalAmount = ({
       amount_paid_last: "Der Betrag, den Sie beim letzten Mal bezahlt haben.",
       general_terms: "Allgemeine Geschäftsbedingungen",
       payment_method: "Zahlungsmethode",
+      roundingDifference: "Rundungsbetrag",
       payment_method_type: {
         Cash: "Bar",
         Online: "Online",
@@ -291,7 +303,15 @@ export const ServicesTotalAmount = ({
               </Text>
             )) || <Text style={styles.text}>{0}</Text>}
           </View>
-
+          {((isMainInvoice || isReceiptPdf || isSubInvoicePdf) && roundingDifference !== 0) && <View style={styles.roudingSection}>
+            <Text style={styles.text}>
+              {langContent[language as keyof typeof langContent]?.roundingDifference}
+              :{" "}
+            </Text>
+            <Text style={styles.text}>
+              {Number(roundingDifference).toFixed(2)} {systemSettings?.currency}
+            </Text>
+          </View>}
           {(isOfferPDF || isContractPDF) &&
             (!isShowExtraAmount ? (
               <View
