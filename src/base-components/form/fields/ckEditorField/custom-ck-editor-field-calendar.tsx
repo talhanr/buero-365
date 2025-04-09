@@ -54,8 +54,7 @@ import "ckeditor5/ckeditor5.css";
 // import './editor.css';
 import { CKEditorBoxProps } from "@/types";
 
-const LICENSE_KEY =
-  "eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3NzI4NDE1OTksImp0aSI6ImVjNDZjZTQ3LWIyYmUtNDc5NS1hODdlLTRkOTdkY2Y1ZDgyYyIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiXSwiZmVhdHVyZXMiOlsiRFJVUCJdLCJ2YyI6ImFjMjg3ZWZkIn0.6yko-cXJ0957k8vsmjeumCJrZL8OGxyGx38yZeHx0Lb9XetiB83PvIpgldNC8a48t9MKoeLfs96sqG13cScY2g";
+const LICENSE_KEY = "GPL";
 
 const CLOUD_SERVICES_TOKEN_URL =
   "https://05t55_322dpc.cke-cs.com/token/dev/705625d301de375eea987e590ec04ce70bfaa027a0ebd9d65fac64b6aa2c?limit=100";
