@@ -3,12 +3,12 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { Controller } from "react-hook-form";
 
-const CustomeCKEditorCalendar = dynamic(
-  () => import("./free-version-ck-editor-field-calendar"),
-  {
-    ssr: false,
-  }
-);
+// const CustomeCKEditorCalendar = dynamic(
+//   () => import("./free-version-ck-editor-field-calendar"),
+//   {
+//     ssr: false,
+//   }
+// );
 
 export const FreeCkEditor = ({
   id,
@@ -39,7 +39,7 @@ export const FreeCkEditor = ({
               </div>
             )} */}
 
-            <CustomeCKEditorCalendar
+            {/* <CustomeCKEditorCalendar
               data={defaultValue}
               field={{
                 ...field,
@@ -54,7 +54,7 @@ export const FreeCkEditor = ({
               name={"editor"}
               trigger={trigger}
               allowEmojis={allowEmojis}
-            />
+            /> */}
           </>
         );
       }}
