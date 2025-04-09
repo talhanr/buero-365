@@ -29,35 +29,6 @@ const nextConfig = {
         fs: false,
       };
     }
-    config.module.rules.push({
-      test: /ckeditor5-[^/\\]+[/\\]theme[/\\]icons[/\\][^/\\]+\.svg$/,
-      use: ["raw-loader"],
-    });
-    config.module.rules.push({
-      test: /ckeditor5-[^/\\]+[/\\]theme[/\\].+\.css$/,
-      use: [
-        {
-          loader: "style-loader",
-          options: {
-            injectType: "singletonStyleTag",
-            attributes: {
-              "data-ckeditor": true,
-            },
-          },
-        },
-        {
-          loader: "css-loader",
-        },
-        {
-          loader: "postcss-loader",
-          options: {
-            postcssOptions: {
-              plugins: ["postcss-preset-env"],
-            },
-          },
-        },
-      ],
-    });
     return config;
   },
 };
