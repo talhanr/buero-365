@@ -19,9 +19,7 @@ export const CkEditor = ({
   isTaskEditor,
   allowEmojis,
 }: CKEditorProps) => {
-  const [isEditorLoaded, setIsEditorLoaded] = useState(false);
-  console.log(isEditorLoaded);
-  
+  const [isEditorLoaded, setIsEditorLoaded] = useState(false);  
   return (
     <Controller
       name={name}
