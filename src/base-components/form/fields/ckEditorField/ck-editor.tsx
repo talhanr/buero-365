@@ -19,7 +19,7 @@ export const CkEditor = ({
   isTaskEditor,
   allowEmojis,
 }: CKEditorProps) => {
-  const [isEditorLoaded, setIsEditorLoaded] = useState(false);  
+  const [isEditorLoaded, setIsEditorLoaded] = useState(false);
   return (
     <Controller
       name={name}
@@ -28,14 +28,14 @@ export const CkEditor = ({
       render={({ field, fieldState: { error } }) => {
         return (
           <>
-            {!isEditorLoaded && (
+            {/* {!isEditorLoaded && (
               <div className="flex items-center justify-center h-40 bg-gray-100 rounded-md">
                 <span className="animate-spin border-4 border-gray-300 border-t-blue-500 rounded-full w-10 h-10"></span>
                 <p className="ml-2 text-gray-600">
                   {translate("loading_editor")}
                 </p>
               </div>
-            )}
+            )} */}
 
             <CustomeCKEditorCalendar
               data={defaultValue}
