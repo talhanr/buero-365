@@ -55,7 +55,8 @@ import { CKEditor, useCKEditorCloud } from "@ckeditor/ckeditor5-react";
 // import './editor.css';
 import { CKEditorBoxProps } from "@/types";
 
-const LICENSE_KEY = "GPL";
+const LICENSE_KEY =
+  "eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3NzI4NDE1OTksImp0aSI6ImVjNDZjZTQ3LWIyYmUtNDc5NS1hODdlLTRkOTdkY2Y1ZDgyYyIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiXSwiZmVhdHVyZXMiOlsiRFJVUCJdLCJ2YyI6ImFjMjg3ZWZkIn0.6yko-cXJ0957k8vsmjeumCJrZL8OGxyGx38yZeHx0Lb9XetiB83PvIpgldNC8a48t9MKoeLfs96sqG13cScY2g";
 
 const CLOUD_SERVICES_TOKEN_URL =
   "https://05t55_322dpc.cke-cs.com/token/dev/705625d301de375eea987e590ec04ce70bfaa027a0ebd9d65fac64b6aa2c?limit=100";
@@ -293,8 +294,9 @@ export default function CustomeCKEditorCalendar({
 
   if (cloud.status === "loading") {
     return (
-      <div className="w-full h-full flex items-center justify-center">
-        Loading...
+      <div className="flex items-center justify-center h-72 bg-gray-100 rounded-md">
+        <span className="animate-spin border-4 border-gray-300 border-t-blue-500 rounded-full w-10 h-10"></span>
+        <p className="ml-2 text-gray-600">{translate("loading_editor")}</p>
       </div>
     );
   }
@@ -310,7 +312,6 @@ export default function CustomeCKEditorCalendar({
 
   const {
     ClassicEditor,
-    BodyCollection,
     Essentials,
     Mention,
     Bold,
@@ -323,15 +324,24 @@ export default function CustomeCKEditorCalendar({
     IndentBlock,
     Link,
     List,
+    ListProperties,
     PasteFromOffice,
     TextTransformation,
     TodoList,
     FontColor,
     FontBackgroundColor,
     Undo,
-    EmojiPicker,
-    EmojiCommand,
-    EmojiMention,
+    Heading,
+    Table,
+    TableCellProperties,
+    TableProperties,
+    TableLayout,
+    TableToolbar,
+    TableCaption,
+    TableColumnResize,
+    BlockQuote,
+    Italic,
+    Underline,
   } = cloud.CKEditor;
 
   return (
@@ -353,7 +363,6 @@ export default function CustomeCKEditorCalendar({
                       // '|',
                       "bold",
                       "italic",
-                      // 'underline',
                       "fontColor",
                       "backgroundColor",
                       // '|',
@@ -363,21 +372,7 @@ export default function CustomeCKEditorCalendar({
                       "insertTable",
                       "link",
                       (allowEmojis && "emoji") || "|",
-                      // 'insertImage',
-                      // 'ckbox',
-                      // 'mediaEmbed',
-                      // 'insertTable',
                       "blockQuote",
-                      // '|',
-                      // 'todoList',
-                      // 'outdent',
-                      // 'indent',
-                      // "alignment",
-                      // "mergeTableCells",
-                      // "tableColumn",
-                      // "tableRow",
-                      // "tableProperties",
-                      // "tableCellProperties",
                     ],
                     shouldNotGroupWhenFull: true,
                   },
@@ -394,15 +389,104 @@ export default function CustomeCKEditorCalendar({
                     IndentBlock,
                     Link,
                     List,
+                    ListProperties,
                     PasteFromOffice,
                     TextTransformation,
                     TodoList,
                     FontColor,
                     FontBackgroundColor,
                     Undo,
+                    Heading,
+                    Table,
+                    TableCellProperties,
+                    TableProperties,
+                    TableLayout,
+                    TableToolbar,
+                    TableCaption,
+                    TableColumnResize,
+                    BlockQuote,
+                    Italic,
+                    Underline,
                   ],
-                  licenseKey:
-                    "eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3NzI4NDE1OTksImp0aSI6ImVjNDZjZTQ3LWIyYmUtNDc5NS1hODdlLTRkOTdkY2Y1ZDgyYyIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiXSwiZmVhdHVyZXMiOlsiRFJVUCJdLCJ2YyI6ImFjMjg3ZWZkIn0.6yko-cXJ0957k8vsmjeumCJrZL8OGxyGx38yZeHx0Lb9XetiB83PvIpgldNC8a48t9MKoeLfs96sqG13cScY2g",
+                  fontSize: {
+                    options: [7, 8, 10, 12, 14, 16, 18, 20, 22],
+                    supportAllValues: true,
+                  },
+                  heading: {
+                    options: [
+                      {
+                        model: "paragraph",
+                        title: "Paragraph",
+                        class: "ck-heading_paragraph",
+                      },
+                      {
+                        model: "heading1",
+                        view: "h1",
+                        title: "Heading 1",
+                        class: "ck-heading_heading1",
+                      },
+                      {
+                        model: "heading2",
+                        view: "h2",
+                        title: "Heading 2",
+                        class: "ck-heading_heading2",
+                      },
+                      {
+                        model: "heading3",
+                        view: "h3",
+                        title: "Heading 3",
+                        class: "ck-heading_heading3",
+                      },
+                      {
+                        model: "heading4",
+                        view: "h4",
+                        title: "Heading 4",
+                        class: "ck-heading_heading4",
+                      },
+                      {
+                        model: "heading5",
+                        view: "h5",
+                        title: "Heading 5",
+                        class: "ck-heading_heading5",
+                      },
+                      {
+                        model: "heading6",
+                        view: "h6",
+                        title: "Heading 6",
+                        class: "ck-heading_heading6",
+                      },
+                    ],
+                  },
+                  table: {
+                    contentToolbar: [
+                      "tableColumn",
+                      "tableRow",
+                      "mergeTableCells",
+                      "tableProperties",
+                      "tableCellProperties",
+                    ],
+                  },
+                  link: {
+                    addTargetToExternalLinks: true,
+                    defaultProtocol: "https://",
+                    decorators: {
+                      toggleDownloadable: {
+                        mode: "manual",
+                        label: "Downloadable",
+                        attributes: {
+                          download: "file",
+                        },
+                      },
+                    },
+                  },
+                  list: {
+                    properties: {
+                      styles: true,
+                      startIndex: true,
+                      reversed: true,
+                    },
+                  },
+                  licenseKey: LICENSE_KEY,
                   initialData: field.value || data || "",
                 }}
                 data={field.value || data || ""}
