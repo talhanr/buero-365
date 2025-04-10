@@ -1,55 +1,56 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import { CKEditor } from "@ckeditor/ckeditor5-react";
-import {
-  ClassicEditor,
-  Autoformat,
-  AutoImage,
-  Autosave,
-  BlockQuote,
-  Bold,
-  CKBox,
-  CKBoxImageEdit,
-  CloudServices,
-  Emoji,
-  Essentials,
-  FontSize,
-  Heading,
-  ImageBlock,
-  ImageCaption,
-  ImageInline,
-  ImageInsert,
-  ImageInsertViaUrl,
-  ImageResize,
-  ImageStyle,
-  ImageTextAlternative,
-  ImageToolbar,
-  ImageUpload,
-  Indent,
-  IndentBlock,
-  Italic,
-  Link,
-  LinkImage,
-  List,
-  ListProperties,
-  MediaEmbed,
-  Mention,
-  Paragraph,
-  PasteFromOffice,
-  PictureEditing,
-  Table,
-  TableCaption,
-  TableCellProperties,
-  TableColumnResize,
-  TableProperties,
-  TableToolbar,
-  TextTransformation,
-  TodoList,
-  Underline,
-  FontColor,
-  FontBackgroundColor,
-} from "ckeditor5";
+import { CKEditor, useCKEditorCloud } from "@ckeditor/ckeditor5-react";
+// import {
+//   ClassicEditor,
+//   Autoformat,
+//   Alignment,
+//   AutoImage,
+//   Autosave,
+//   BlockQuote,
+//   Bold,
+//   CKBox,
+//   CKBoxImageEdit,
+//   CloudServices,
+//   Emoji,
+//   Essentials,
+//   FontSize,
+//   Heading,
+//   ImageBlock,
+//   ImageCaption,
+//   ImageInline,
+//   ImageInsert,
+//   ImageInsertViaUrl,
+//   ImageResize,
+//   ImageStyle,
+//   ImageTextAlternative,
+//   ImageToolbar,
+//   ImageUpload,
+//   Indent,
+//   IndentBlock,
+//   Italic,
+//   Link,
+//   LinkImage,
+//   List,
+//   ListProperties,
+//   MediaEmbed,
+//   PictureEditing,
+//   Mention,
+//   Paragraph,
+//   PasteFromOffice,
+//   Table,
+//   TableCaption,
+//   TableCellProperties,
+//   TableColumnResize,
+//   TableProperties,
+//   TableToolbar,
+//   TextTransformation,
+//   TodoList,
+//   Underline,
+//   FontColor,
+//   FontBackgroundColor,
+// } from "ckeditor5";
 
-import "ckeditor5/ckeditor5.css";
+// import "ckeditor5/ckeditor5.css";
 
 // import './editor.css';
 import { CKEditorBoxProps } from "@/types";
@@ -75,209 +76,210 @@ export default function CustomeCKEditorCalendar({
 
     return () => setIsLayoutReady(false);
   }, []);
-  const { editorConfig } = useMemo(() => {
-    if (!isLayoutReady) {
-      return {};
-    }
+  // const { editorConfig } = useMemo(() => {
+  //   if (!isLayoutReady) {
+  //     return {};
+  //   }
 
-    return {
-      editorConfig: {
-        toolbar: {
-          items: [
-            "undo",
-            "redo",
-            "heading",
-            // '|',
-            "fontSize",
-            // '|',
-            "bold",
-            "italic",
-            // 'underline',
-            "fontColor",
-            "backgroundColor", // ✅ Add Background Color Option
-            // '|',
-            "link",
-            (allowEmojis && "emoji") || "|",
-            // 'insertImage',
-            // 'ckbox',
-            // 'mediaEmbed',
-            // 'insertTable',
-            "blockQuote",
-            // '|',
-            "bulletedList",
-            "numberedList",
-            // 'todoList',
-            // 'outdent',
-            // 'indent',
-            "table",
-            "insertTable",
-            // "mergeTableCells",
-            // "tableColumn",
-            // "tableRow",
-            // "tableProperties",
-            // "tableCellProperties",
-          ],
-          shouldNotGroupWhenFull: true,
-        },
-        plugins: [
-          Autoformat,
-          AutoImage,
-          Autosave,
-          BlockQuote,
-          Bold,
-          CKBox,
-          CKBoxImageEdit,
-          CloudServices,
-          Emoji,
-          Essentials,
-          FontSize,
-          FontColor,
-          Heading,
-          ImageBlock,
-          ImageCaption,
-          ImageInline,
-          ImageInsert,
-          ImageInsertViaUrl,
-          ImageResize,
-          ImageStyle,
-          ImageTextAlternative,
-          ImageToolbar,
-          ImageUpload,
-          Indent,
-          IndentBlock,
-          Italic,
-          Link,
-          LinkImage,
-          List,
-          ListProperties,
-          MediaEmbed,
-          Mention,
-          Paragraph,
-          PasteFromOffice,
-          PictureEditing,
-          Table,
-          TableCaption,
-          TableCellProperties,
-          TableColumnResize,
-          TableProperties,
-          TableToolbar,
-          TextTransformation,
-          TodoList,
-          Underline,
-          FontBackgroundColor,
-        ],
-        // cloudServices: {
-        //   tokenUrl: CLOUD_SERVICES_TOKEN_URL,
-        // },
-        fontSize: {
-          options: [7, 8, 10, 12, 14, 16, 18, 20, 22],
-          supportAllValues: true,
-        },
-        heading: {
-          options: [
-            {
-              model: "paragraph",
-              title: "Paragraph",
-              class: "ck-heading_paragraph",
-            },
-            {
-              model: "heading1",
-              view: "h1",
-              title: "Heading 1",
-              class: "ck-heading_heading1",
-            },
-            {
-              model: "heading2",
-              view: "h2",
-              title: "Heading 2",
-              class: "ck-heading_heading2",
-            },
-            {
-              model: "heading3",
-              view: "h3",
-              title: "Heading 3",
-              class: "ck-heading_heading3",
-            },
-            {
-              model: "heading4",
-              view: "h4",
-              title: "Heading 4",
-              class: "ck-heading_heading4",
-            },
-            {
-              model: "heading5",
-              view: "h5",
-              title: "Heading 5",
-              class: "ck-heading_heading5",
-            },
-            {
-              model: "heading6",
-              view: "h6",
-              title: "Heading 6",
-              class: "ck-heading_heading6",
-            },
-          ],
-        },
-        image: {
-          toolbar: [
-            "toggleImageCaption",
-            "imageTextAlternative",
-            "|",
-            "imageStyle:inline",
-            "imageStyle:wrapText",
-            "imageStyle:breakText",
-            "|",
-            "resizeImage",
-            "|",
-            "ckboxImageEdit",
-          ],
-        },
-        initialData: field.value || data || "",
-        licenseKey: LICENSE_KEY,
-        link: {
-          addTargetToExternalLinks: true,
-          defaultProtocol: "https://",
-          decorators: {
-            toggleDownloadable: {
-              mode: "manual",
-              label: "Downloadable",
-              attributes: {
-                download: "file",
-              },
-            },
-          },
-        },
-        list: {
-          properties: {
-            styles: true,
-            startIndex: true,
-            reversed: true,
-          },
-        },
-        mention: {
-          feeds: [
-            {
-              marker: "@",
-              feed: [
-                /* See: https://ckeditor.com/docs/ckeditor5/latest/features/mentions.html */
-              ],
-            },
-          ],
-        },
-        placeholder: translate("common.editor_placeholder"),
+  //   return {
+  //     editorConfig: {
+  //       toolbar: {
+  //         items: [
+  //           "undo",
+  //           "redo",
+  //           "heading",
+  //           // '|',
+  //           "fontSize",
+  //           // '|',
+  //           "bold",
+  //           "italic",
+  //           // 'underline',
+  //           "fontColor",
+  //           "backgroundColor", // ✅ Add Background Color Option
+  //           // '|',
+  //           "bulletedList",
+  //           "numberedList",
+  //           "table",
+  //           "insertTable",
+  //           "link",
+  //           (allowEmojis && "emoji") || "|",
+  //           // 'insertImage',
+  //           // 'ckbox',
+  //           // 'mediaEmbed',
+  //           // 'insertTable',
+  //           "blockQuote",
+  //           // '|',
+  //           // 'todoList',
+  //           // 'outdent',
+  //           // 'indent',
+  //           // "alignment",
+  //           // "mergeTableCells",
+  //           // "tableColumn",
+  //           // "tableRow",
+  //           // "tableProperties",
+  //           // "tableCellProperties",
+  //         ],
+  //         shouldNotGroupWhenFull: true,
+  //       },
+  //       plugins: [
+  //         Alignment,
+  //         Autoformat,
+  //         // AutoImage,
+  //         Autosave,
+  //         BlockQuote,
+  //         Bold,
+  //         // CKBox,
+  //         // CKBoxImageEdit,
+  //         // CloudServices,
+  //         Emoji,
+  //         Essentials,
+  //         FontSize,
+  //         FontColor,
+  //         Heading,
+  //         // ImageBlock,
+  //         // ImageCaption,
+  //         // ImageInline,
+  //         // ImageInsert,
+  //         // ImageInsertViaUrl,
+  //         // ImageResize,
+  //         // ImageStyle,
+  //         // ImageTextAlternative,
+  //         // ImageToolbar,
+  //         // ImageUpload,
+  //         Indent,
+  //         IndentBlock,
+  //         Italic,
+  //         Link,
+  //         // LinkImage,
+  //         List,
+  //         // ListProperties,
+  //         // MediaEmbed,
+  //         Mention,
+  //         Paragraph,
+  //         PasteFromOffice,
+  //         // PictureEditing,
+  //         Table,
+  //         TableCaption,
+  //         TableCellProperties,
+  //         TableColumnResize,
+  //         TableProperties,
+  //         TableToolbar,
+  //         TextTransformation,
+  //         // TodoList,
+  //         Underline,
+  //       ],
+  //       // cloudServices: {
+  //       //   tokenUrl: CLOUD_SERVICES_TOKEN_URL,
+  //       // },
+  //       fontSize: {
+  //         options: [7, 8, 10, 12, 14, 16, 18, 20, 22],
+  //         supportAllValues: true,
+  //       },
+  //       heading: {
+  //         options: [
+  //           {
+  //             model: "paragraph",
+  //             title: "Paragraph",
+  //             class: "ck-heading_paragraph",
+  //           },
+  //           {
+  //             model: "heading1",
+  //             view: "h1",
+  //             title: "Heading 1",
+  //             class: "ck-heading_heading1",
+  //           },
+  //           {
+  //             model: "heading2",
+  //             view: "h2",
+  //             title: "Heading 2",
+  //             class: "ck-heading_heading2",
+  //           },
+  //           {
+  //             model: "heading3",
+  //             view: "h3",
+  //             title: "Heading 3",
+  //             class: "ck-heading_heading3",
+  //           },
+  //           {
+  //             model: "heading4",
+  //             view: "h4",
+  //             title: "Heading 4",
+  //             class: "ck-heading_heading4",
+  //           },
+  //           {
+  //             model: "heading5",
+  //             view: "h5",
+  //             title: "Heading 5",
+  //             class: "ck-heading_heading5",
+  //           },
+  //           {
+  //             model: "heading6",
+  //             view: "h6",
+  //             title: "Heading 6",
+  //             class: "ck-heading_heading6",
+  //           },
+  //         ],
+  //       },
+  //       image: {
+  //         toolbar: [
+  //           "toggleImageCaption",
+  //           "imageTextAlternative",
+  //           "|",
+  //           "imageStyle:inline",
+  //           "imageStyle:wrapText",
+  //           "imageStyle:breakText",
+  //           "|",
+  //           "resizeImage",
+  //           "|",
+  //           "ckboxImageEdit",
+  //         ],
+  //       },
+  //       initialData: field.value || data || "",
+  //       licenseKey: LICENSE_KEY,
+  //       link: {
+  //         addTargetToExternalLinks: true,
+  //         defaultProtocol: "https://",
+  //         decorators: {
+  //           toggleDownloadable: {
+  //             mode: "manual",
+  //             label: "Downloadable",
+  //             attributes: {
+  //               download: "file",
+  //             },
+  //           },
+  //         },
+  //       },
+  //       list: {
+  //         properties: {
+  //           styles: true,
+  //           startIndex: true,
+  //           reversed: true,
+  //         },
+  //       },
+  //       mention: {
+  //         feeds: [
+  //           {
+  //             marker: "@",
+  //             feed: [
+  //               /* See: https://ckeditor.com/docs/ckeditor5/latest/features/mentions.html */
+  //             ],
+  //           },
+  //         ],
+  //       },
+  //       placeholder: translate("common.editor_placeholder"),
 
-        table: {
-          contentToolbar: [
-            "tableColumn",
-            "tableRow",
-            "mergeTableCells",
-            "tableProperties",
-            "tableCellProperties",
-          ],
-        },
-      },
-    };
-  }, [isLayoutReady]);
+  //       table: {
+  //         contentToolbar: [
+  //           "tableColumn",
+  //           "tableRow",
+  //           "mergeTableCells",
+  //           "tableProperties",
+  //           "tableCellProperties",
+  //         ],
+  //       },
+  //     },
+  //   };
+  // }, [isLayoutReady]);
 
   // useEffect(() => {
   // 	if (editorConfig) {
@@ -285,15 +287,124 @@ export default function CustomeCKEditorCalendar({
   // 	}
   // }, [editorConfig]);
 
+  const cloud = useCKEditorCloud({
+    version: "45.0.0",
+  });
+
+  if (cloud.status === "loading") {
+    return (
+      <div className="w-full h-full flex items-center justify-center">
+        Loading...
+      </div>
+    );
+  }
+
+  if (cloud.status === "error") {
+    console.error(cloud.error);
+    return (
+      <div className="w-full h-full flex items-center justify-center">
+        Error loading editor
+      </div>
+    );
+  }
+
+  const {
+    ClassicEditor,
+    BodyCollection,
+    Essentials,
+    Mention,
+    Bold,
+    Paragraph,
+    Autoformat,
+    Alignment,
+    Emoji,
+    FontSize,
+    Indent,
+    IndentBlock,
+    Link,
+    List,
+    PasteFromOffice,
+    TextTransformation,
+    TodoList,
+    FontColor,
+    FontBackgroundColor,
+    Undo,
+    EmojiPicker,
+    EmojiCommand,
+    EmojiMention,
+  } = cloud.CKEditor;
+
   return (
     <div className="main-container-editor">
       <div className="" ref={editorContainerRef}>
         <div className="h-full">
           <div ref={editorRef}>
-            {editorConfig && (
+            {
               <CKEditor
                 editor={ClassicEditor}
-                config={editorConfig as any}
+                config={{
+                  toolbar: {
+                    items: [
+                      "undo",
+                      "redo",
+                      "heading",
+                      // '|',
+                      "fontSize",
+                      // '|',
+                      "bold",
+                      "italic",
+                      // 'underline',
+                      "fontColor",
+                      "backgroundColor",
+                      // '|',
+                      "bulletedList",
+                      "numberedList",
+                      "table",
+                      "insertTable",
+                      "link",
+                      (allowEmojis && "emoji") || "|",
+                      // 'insertImage',
+                      // 'ckbox',
+                      // 'mediaEmbed',
+                      // 'insertTable',
+                      "blockQuote",
+                      // '|',
+                      // 'todoList',
+                      // 'outdent',
+                      // 'indent',
+                      // "alignment",
+                      // "mergeTableCells",
+                      // "tableColumn",
+                      // "tableRow",
+                      // "tableProperties",
+                      // "tableCellProperties",
+                    ],
+                    shouldNotGroupWhenFull: true,
+                  },
+                  plugins: [
+                    Essentials,
+                    Mention,
+                    Bold,
+                    Paragraph,
+                    Autoformat,
+                    Alignment,
+                    Emoji,
+                    FontSize,
+                    Indent,
+                    IndentBlock,
+                    Link,
+                    List,
+                    PasteFromOffice,
+                    TextTransformation,
+                    TodoList,
+                    FontColor,
+                    FontBackgroundColor,
+                    Undo,
+                  ],
+                  licenseKey:
+                    "eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3NzI4NDE1OTksImp0aSI6ImVjNDZjZTQ3LWIyYmUtNDc5NS1hODdlLTRkOTdkY2Y1ZDgyYyIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiXSwiZmVhdHVyZXMiOlsiRFJVUCJdLCJ2YyI6ImFjMjg3ZWZkIn0.6yko-cXJ0957k8vsmjeumCJrZL8OGxyGx38yZeHx0Lb9XetiB83PvIpgldNC8a48t9MKoeLfs96sqG13cScY2g",
+                  initialData: field.value || data || "",
+                }}
                 data={field.value || data || ""}
                 onChange={(event, editor) => {
                   field.onChange(editor.getData());
@@ -348,7 +459,7 @@ export default function CustomeCKEditorCalendar({
                   trigger?.(field.name);
                 }}
               />
-            )}
+            }
           </div>
         </div>
       </div>
