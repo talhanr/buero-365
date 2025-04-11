@@ -41,7 +41,6 @@ export default function usePlanDetail(stage: boolean) {
   } = useForm({
     resolver: yupResolver<FieldValues>(schema),
   });
-  console.log(errors,"errors");
   
   const isTrailEnabled = watch("isTrialEnabled")
   useEffect(() => {

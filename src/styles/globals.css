@@ -146,6 +146,13 @@ ol {
   padding-inline: 0px !important;
   margin-inline: 16px !important;
 }
+.html-content ol:not([style]) {
+  list-style-type: decimal;
+}
+.html-content ul:not([style]) {
+  list-style-type: disc;
+}
+
 .ck-content p {
   font-size: 14px !important;
   color: #272727 !important;
@@ -616,7 +623,7 @@ input[type="number"] {
   margin-left: 54px;
 }
 .html-content > ul > li {
-  list-style: outside;
+  /* list-style: outside; */
   /* font-size: 13px; */
 }
 

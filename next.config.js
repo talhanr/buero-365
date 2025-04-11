@@ -28,6 +28,7 @@ const nextConfig = {
         ...config.resolve.fallback,
         fs: false,
       };
+      // config.resolve.alias["linebreak"] = require.resolve("linebreak");
     }
     return config;
   },
