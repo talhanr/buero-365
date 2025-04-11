@@ -54,7 +54,6 @@ export const planDetailsFormField: GeneratePlansFormField = (
               name: "slug",
               placeholder: "",
               register,
-              disabled: true,
             },
           },
           {
