@@ -3,7 +3,8 @@ import * as yup from "yup";
 
 export const generatePlansValidation = (translate: Function) => {
   return yup.object().shape({
-    [PlanDetailFields.name]: yup.string().required("validation required"),
+    [PlanDetailFields.name]: yup.string().required(translate("validationMessages.required")),
+
     [PlanDetailFields.priceMonthly]: yup
       .number()
       .required(translate("validationMessages.required")),
