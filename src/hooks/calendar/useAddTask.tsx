@@ -635,7 +635,7 @@ export default function useAddTask({
         );
       }
     };
-    if (isContractId && !taskDetail.id) {
+    if (isContractId && taskDetail.id != "") {
       handleTaskCreation(isContractId as string);
     }
   }, [isContractId, taskDetail]);

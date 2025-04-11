@@ -107,6 +107,7 @@ export const Calendar = () => {
     if (!isContractId) {
       dispatch(setContractTaskDetails(DEFAULT_CONTRACT_TASK));
     }
+      dispatch(setContractTaskDetails(DEFAULT_CONTRACT_TASK));
 
     setIsModal(!isModal);
   };
