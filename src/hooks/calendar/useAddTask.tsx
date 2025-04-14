@@ -19,7 +19,7 @@ import {
 import { yupResolver } from "@hookform/resolvers/yup";
 import { useEffect, useRef, useState } from "react";
 import moment from "moment";
-import { staticEnums } from "@/utils/static";
+import { DEFAULT_CONTRACT_TASK, staticEnums } from "@/utils/static";
 import {
   calculateTax,
   formatDateTimeToDate,
@@ -635,7 +635,7 @@ export default function useAddTask({
         );
       }
     };
-    if (isContractId && taskDetail.id != "") {
+    if (isContractId) {
       handleTaskCreation(isContractId as string);
     }
   }, [isContractId, taskDetail]);
