@@ -55,6 +55,13 @@ export const AddContractTask = ({
     }
   };
 
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, []);
+
   return (
     <div
       className="fixed backdrop inset-0 bg-black w-screen h-screen z-[999] bg-opacity-20"
