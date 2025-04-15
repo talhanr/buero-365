@@ -6,6 +6,7 @@ import {
   useOutsideClick,
 } from "@/utils/hooks";
 import { useEffect, useState } from "react";
+import { updateQuery } from "@/utils/update-query";
 
 export interface AddTaskModalProps {
   onSuccess: () => void;
@@ -23,6 +24,7 @@ export const AddContractTask = ({
   onIsModal,
 }: AddTaskModalProps) => {
   const { locale } = useRouter();
+  const router = useRouter();
   const handleOutsideClick = onClose ?? (() => {});
   const ref =
     useClickOutsideWithViewportCheck<HTMLDivElement>(handleOutsideClick);
