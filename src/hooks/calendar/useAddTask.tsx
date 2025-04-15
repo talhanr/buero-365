@@ -26,7 +26,6 @@ import {
   pdfDateFormat,
 } from "@/utils/utility";
 import { CustomerPromiseActionType } from "@/types/customer";
-import { updateModalType } from "@/api/slices/globalSlice/global";
 
 export interface AddTaskHookProps {
   isUpdate?: boolean;
