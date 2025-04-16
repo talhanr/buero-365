@@ -678,7 +678,6 @@ const useContract = () => {
                                   : ""
                               }
                               
-                              <br />
                               
                               
                               <div style="display: flex; flex-direction: column; gap: 2px;">
@@ -710,7 +709,6 @@ const useContract = () => {
                     
                               </div>
                               
-                              <br />
                               ${
                                 serviceItem?.length > 0
                                   ? `<span style="font-size: 16px; font-weight: 600; color: #4A13E7;">
@@ -850,7 +848,6 @@ const useContract = () => {
                                   : ""
                               }     
                               </div>
-                              <br />
                               ${
                                 subTotal
                                   ? `<p>

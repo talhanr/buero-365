@@ -343,11 +343,7 @@ export default function useAddTask({
                                     </div>
                                   `
                                   : ""
-                              }
-                              
-                              <br />
-                              
-                              
+                              }<br />
                               <div style="display: flex; flex-direction: column; gap: 2px;">
                                   <span style="font-size: 14px; font-weight: 600; color: #45C769;">
                                       ${
@@ -391,7 +387,11 @@ export default function useAddTask({
                                        <tbody>
                                          ${serviceItem
                                            ?.map(
-                                             (item: any, index: number) => `
+                                             (
+                                               item: any,
+                                               index: number,
+                                               arr: any
+                                             ) => `
                                              <tr>
                                                <td style="padding: 8px; background-color: #F6F7F8; border: 0px solid black;">
                                                  <div key=${index} style="padding:8px; border-radius: 4px;">
@@ -509,7 +509,10 @@ export default function useAddTask({
                                                </td>
                                              </tr>
                                              
-                                             <tr><td style="height: 12px; border: 0px solid black;"></td></tr>`
+                                             ${
+                                               index != arr.length - 1 &&
+                                               `<tr><td style="height: 12px; border: 0px solid black;"></td></tr>` || ""
+                                             }`
                                            )
                                            .join("")}
                                        </tbody>
@@ -517,7 +520,7 @@ export default function useAddTask({
                                   : ""
                               }     
                               </div>
-                              <br />
+                              <p></p>
                               ${
                                 subTotal
                                   ? `<p>
