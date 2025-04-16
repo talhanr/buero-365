@@ -457,15 +457,15 @@ export default function CustomeCKEditorCalendar({
                       },
                     ],
                   },
-                  table: {
-                    contentToolbar: [
-                      "tableColumn",
-                      "tableRow",
-                      "mergeTableCells",
-                      "tableProperties",
-                      "tableCellProperties",
-                    ],
-                  },
+                  // table: {
+                  //   contentToolbar: [
+                  //     "tableColumn",
+                  //     "tableRow",
+                  //     "mergeTableCells",
+                  //     "tableProperties",
+                  //     "tableCellProperties",
+                  //   ],
+                  // },
                   link: {
                     addTargetToExternalLinks: true,
                     defaultProtocol: "https://",
