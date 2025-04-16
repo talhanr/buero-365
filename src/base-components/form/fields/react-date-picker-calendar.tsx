@@ -38,7 +38,6 @@ export const ReactCalendarDatePickerField = ({
       setFormattedDate(inputVal);
     }
   }, [inputVal, formattedDate]);
-  console.log(inputVal);
 
   useEffect(() => {
     if (value) {

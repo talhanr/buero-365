@@ -48,12 +48,12 @@ export const useCalendar = () => {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [taskQuery, setTaskQuery] = useState<Task[]>(task || []);
 
-  useEffect(() => {
-    if (!isContractId) {
-      localStoreUtil.remove_data("task");
-      dispatch(setContractTaskDetails(DEFAULT_CONTRACT_TASK));
-    }
-  }, [isContractId]);
+  // useEffect(() => {
+  //   if (!isContractId) {
+  //     localStoreUtil.remove_data("task");
+  //     dispatch(setContractTaskDetails(DEFAULT_CONTRACT_TASK));
+  //   }
+  // }, [isContractId]);
 
   // useEffect(() => {
   //   const searchQuery = router.query?.text as string;

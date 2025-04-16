@@ -368,13 +368,13 @@ export default function CustomeCKEditorCalendar({
                       // '|',
                       "bulletedList",
                       "numberedList",
-                      "table",
-                      "insertTable",
-                      "link",
+                      // "table",
+                      // "insertTable",
+                      // "link",
                       (allowEmojis && "emoji") || "|",
-                      "blockQuote",
+                      // "blockQuote",
                     ],
-                    shouldNotGroupWhenFull: true,
+                    shouldNotGroupWhenFull: false,
                   },
                   plugins: [
                     Essentials,
@@ -457,15 +457,15 @@ export default function CustomeCKEditorCalendar({
                       },
                     ],
                   },
-                  table: {
-                    contentToolbar: [
-                      "tableColumn",
-                      "tableRow",
-                      "mergeTableCells",
-                      "tableProperties",
-                      "tableCellProperties",
-                    ],
-                  },
+                  // table: {
+                  //   contentToolbar: [
+                  //     "tableColumn",
+                  //     "tableRow",
+                  //     "mergeTableCells",
+                  //     "tableProperties",
+                  //     "tableCellProperties",
+                  //   ],
+                  // },
                   link: {
                     addTargetToExternalLinks: true,
                     defaultProtocol: "https://",

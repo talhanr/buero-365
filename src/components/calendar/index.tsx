@@ -25,6 +25,7 @@ import { useAppSelector } from "@/hooks/useRedux";
 import { Task } from "@/types/contract";
 import { AddContractTask } from "@/base-components/ui/modals1/AddTask";
 import { GoogleCustomSearch } from "@/base-components/ui/google-search";
+import { updateQuery } from "@/utils/update-query";
 
 const Moment = extendMoment(moment as any);
 type ViewType = "timeGridDay" | "timeGridWeek" | "dayGridMonth" | "dayGridWeek";
@@ -99,16 +100,20 @@ export const Calendar = () => {
 
   useEffect(() => {
     if (isContractId) {
-      handleAddContractTask();
+      setIsModal(true);
     }
   }, [isContractId]);
 
   const handleAddContractTask = () => {
-    if (!isContractId) {
-      dispatch(setContractTaskDetails(DEFAULT_CONTRACT_TASK));
-    }
-      dispatch(setContractTaskDetails(DEFAULT_CONTRACT_TASK));
-
+    // if (!isContractId) {
+    //   dispatch(setContractTaskDetails(DEFAULT_CONTRACT_TASK));
+    // }
+    const { isContractId, ...res } = router.query;
+    router.query = {
+      ...res,
+    };
+    updateQuery(router, locale);
+    dispatch(setContractTaskDetails(DEFAULT_CONTRACT_TASK));
     setIsModal(!isModal);
   };
 

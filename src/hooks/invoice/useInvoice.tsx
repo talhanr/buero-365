@@ -168,7 +168,7 @@ const useInvoice = () => {
       dispatch(
         invoiceCalculation({
           params: {
-            filter: calculationFilter,
+            filter: updatedFilter,
           },
         })
       );
