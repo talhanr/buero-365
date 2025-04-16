@@ -68,6 +68,7 @@ export default function InvoicesFilters({
           {
             pathname: router.pathname,
             query: {
+              ...router.query,
               status:
                 newStatus && newStatus.length > 0
                   ? newStatus.join(",")
@@ -86,6 +87,7 @@ export default function InvoicesFilters({
           {
             pathname: router.pathname,
             query: {
+              ...router.query,
               status:
                 newStatus && newStatus.length > 0
                   ? newStatus.join(",")

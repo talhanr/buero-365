@@ -590,7 +590,7 @@ export default function useAddTask({
                                           "pdf.grand_total"
                                         )}</span>: 
                                       </span>
-                                      <span style="font-size: 14px; font-weight: 400; background-color: #404F6A;">
+                                      <span style="font-weight: 600; background-color: #404F6A;">
                                         <span style="color: #fff">${Number(
                                           grandTotal
                                         ).toFixed(2)} ${

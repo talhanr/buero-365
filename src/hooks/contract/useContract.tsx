@@ -923,8 +923,8 @@ const useContract = () => {
                                           "pdf.grand_total"
                                         )}</span>: 
                                       </span>
-                                      <span style="font-size: 14px; font-weight: 400; background-color: #404F6A;">
-                                        <span style="color: #fff">${Number(
+                                      <span style="font-weight: 600; background-color: #404F6A;">
+                                        <span style="color: #fff; font-weight: 600;">${Number(
                                           grandTotal
                                         ).toFixed(2)} ${
                                       systemSettings?.currency
