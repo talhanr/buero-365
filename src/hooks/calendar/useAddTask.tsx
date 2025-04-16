@@ -638,7 +638,7 @@ export default function useAddTask({
         }
       );
     }
-  }, [isContractId]);
+  }, [isContractId, systemSettings]);
 
   // useEffect(() => {
   //   if (isContractId && taskDetail.id) {
