@@ -1164,6 +1164,7 @@ export interface FilterType {
   isOfferCreated?: boolean;
   isTaskCreated?: boolean;
   today?: string;
+  remindersCount?: string;
 }
 
 export interface MoreFilterType {

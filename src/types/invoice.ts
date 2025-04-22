@@ -82,6 +82,7 @@ export interface SubInvoiceTableRowTypes {
   title: string;
   additionalDetails: string;
   customerDetail: Customers;
+  remindersCount: number;
 }
 
 export interface InvoiceEmptyStateType {

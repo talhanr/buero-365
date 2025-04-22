@@ -2299,6 +2299,12 @@
     "description": "Whoops ... this information is not avilable for a moment"
   },
   "filters": {
+    "warning": {
+      "warnings": "Remainder",
+      "warning_1": "Remainder 1",
+      "warning_2": "Remainder 2",
+      "warning_3": "Last Remainder"
+    },
     "sort_by": {
       "date": "Date",
       "latest": "Latest",

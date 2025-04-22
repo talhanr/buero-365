@@ -13,10 +13,14 @@ export default function InvoiceDetailsTable({
   handleRecurringInvoiceEdit,
   onPaymentStatusChange,
 }: InvoiceDetailsTableProps) {
+  const isRemainder = collectiveInvoice.some(
+    (invoice) => invoice.remindersCount != 0
+  );
+  console.log(isRemainder);
   return (
     <TableCardLayout>
       <TableLayout>
-        <TableHeading />
+        <TableHeading isRemainder={isRemainder} />
         <TableRows
           dataToAdd={collectiveInvoice}
           handleInvoiceStatusUpdate={handleInvoiceStatusUpdate}

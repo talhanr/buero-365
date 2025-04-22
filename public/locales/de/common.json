@@ -2299,6 +2299,12 @@
     "description": "Hoppla ... diese Informationen sind momentan nicht verfügbar"
   },
   "filters": {
+    "warning": {
+      "warnings": "Mahnung",
+      "warning_1": "Mahnung 1",
+      "warning_2": "Mahnung 2",
+      "warning_3": "Letzte Mahnung"
+    },
     "sort_by": {
       "date": "Datum",
       "latest": "Neueste",
