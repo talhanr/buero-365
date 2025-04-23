@@ -1574,7 +1574,9 @@
       "back_button": "Back",
       "send_via_email": "Send via Email",
       "send_via_post": "Send via Post"
-    }
+    },
+    "Contract": "Contract",
+    "Task": "Task"
   },
   "offers": {
     "customer_type": "Customer Type",

@@ -1574,7 +1574,9 @@
       "back_button": "Zurück",
       "send_via_email": "Per E-Mail senden",
       "send_via_post": "Per Post senden"
-    }
+    },
+    "Contract": "Verträg",
+    "Task": "Aufgabe"
   },
   "offers": {
     "customer_type": "Kundentyp",
@@ -2214,7 +2216,7 @@
       "all": "Alle",
       "lead": "Anfragen",
       "offer": "Angebote",
-      "contract": "Vertrag",
+      "contract": "Verträg",
       "invoice": "Rechnung",
       "receipt": "Quittung",
       "customer": "Kunde"
@@ -2223,7 +2225,7 @@
   "pdf": {
     "no": "Nr",
     "label_nr_offer": "Angebot ",
-    "label_nr_contract": "Vertrag ",
+    "label_nr_contract": "Verträg ",
     "label_nr_invoice": "Rechnung ",
     "label_nr_receipt": "Quittung ",
     "label_create": "Erstell",

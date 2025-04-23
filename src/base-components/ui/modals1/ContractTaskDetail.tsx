@@ -112,7 +112,7 @@ export const ContractTaskDetail = ({
               style={{ color: `${taskDetail.colour || "#4A13E7"}` }}
               className="text-sm font-medium ml-5"
             >
-              {taskDetail?.type}
+              {translate(`common.${taskDetail?.type}`)}
             </p>
             {taskDetail?.type === "Contract" && (
               <div className="flex items-center gap-x-3">
