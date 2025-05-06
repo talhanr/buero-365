@@ -53,6 +53,8 @@ const useLeads = () => {
     (state) => state.lead
   );
 
+  console.log(leadDetails.leadStatus);
+
   const { t: translate } = useTranslation();
   const page = router.query?.page as unknown as number;
   const [noteInfo, setNoteInfo] = useState(initialNotes);
@@ -523,8 +525,10 @@ const useLeads = () => {
     [ModalType.CREATION]: (
       <CreationCreated
         onClose={onClose}
-        heading={translate("common.modals.offer_created")}
-        subHeading={translate("common.modals.update_success")}
+        heading={translate("common.modals.lead_status_changed_heading")}
+        subHeading={translate("common.modals.lead_status_description", {
+          leadStatus: translate(`leads.lead_dropdown_status.${leadDetails?.leadStatus}`),
+        })}
         route={onClose}
       />
     ),

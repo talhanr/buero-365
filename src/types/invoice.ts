@@ -7,7 +7,7 @@ import { OfferServiceDetails } from "./offers";
 import { AddressID, Lead } from "./leads";
 import { Plan } from "./admin/plans";
 import { ComponentsType } from "@/enums/invoice";
-
+import { staticEnums } from "@/utils/static";
 // Inovice table layout
 export interface InvoiceTableRowTypes {
   id: string;
@@ -176,7 +176,7 @@ export interface InvoiceTableRowTypesPdf {
   discountType: 0 | 1;
   additionalDetails: string;
   content: ContentTableRowTypes;
-  roundingDifference?: number
+  roundingDifference?: number;
 }
 
 export interface InvoiceDetailTableRowTypes {
@@ -184,6 +184,7 @@ export interface InvoiceDetailTableRowTypes {
   id: string;
   invoiceNumber: string;
   paidAmount: string;
+  paymentType: "Cash" | "Online" | "Twint";
   remainingAmount: string;
   totalEmail: string;
   sentEmail: string;
@@ -261,7 +262,7 @@ export interface MainInvoicePdfDetailTableRowTypes {
   stage: ComponentsType;
   leadID: Lead;
   payments: PaymentsDataType[];
-  roundingDifference?:number
+  roundingDifference?: number;
 }
 
 interface Customers {

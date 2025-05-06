@@ -37,6 +37,7 @@ import { UpdateNote } from "@/base-components/ui/modals1/UpdateNote";
 import { PaymentStatusChange } from "@/base-components/ui/modals1/PaymentStatusChange";
 import { SuccessPaidInvoice } from "@/base-components/ui/modals1/SuccessPaidInvoice";
 import { MailSendLoadingGif } from "@/base-components/ui/modals1/MailLoadingGif";
+import { useTranslation } from "next-i18next";
 
 export default function useInvoiceDetail() {
   const dispatch = useAppDispatch();
@@ -51,6 +52,7 @@ export default function useInvoiceDetail() {
     loadingReceipt,
   } = useAppSelector((state) => state.invoice);
 
+  const { t: translate } = useTranslation();
   const router = useRouter();
   const id = router.query.invoice;
   const invoiceDetailTabs = ["invoice", "receipt"];
@@ -58,6 +60,8 @@ export default function useInvoiceDetail() {
   const [activeTab, setActiveTab] = useState("invoice");
   const { modal } = useAppSelector((state) => state.global);
   const { systemSettings } = useAppSelector((state) => state.settings);
+
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
     if (id) {
@@ -154,7 +158,7 @@ export default function useInvoiceDetail() {
   };
 
   const invoiceCreated = () => {
-    dispatch(updateModalType({ type: ModalType.CREATION }));
+    dispatch(updateModalType({ type: ModalType.INVOICE_CREATED }));
   };
 
   const handleRecurringInvoiceCreation = () => {
@@ -292,7 +296,7 @@ export default function useInvoiceDetail() {
     dispatch(updateModalType({ type: ModalType.EXISTING_NOTES }));
   };
 
-  const handlePaymentStatusChange = (id: string, status: string) => {
+  const handlePaymentStatusChange = async (id: string, status: string) => {
     dispatch(
       updateModalType({
         type: ModalType.INVOICE_PAYMENT_STATUS,
@@ -304,16 +308,33 @@ export default function useInvoiceDetail() {
     );
   };
 
-  const handlePaidInvoice = (id: string, status: string) => {
-    dispatch(
-      updateModalType({
-        type: ModalType.PAID_DATE_INVOICE,
-        data: {
-          id: id,
-          status: status,
-        },
-      })
-    );
+  const handlePaidInvoice = async (id: string, status: string) => {
+    if (status === "Pending") {
+      const res = await dispatch(
+        updateInvoiceStatus({
+          data: {
+            id: id,
+            invoiceStatus: staticEnums["InvoiceStatus"][status],
+          },
+        })
+      );
+      if (res?.payload) {
+        dispatch(
+          readInvoiceDetails({ params: { filter: invoiceDetails?.id } })
+        );
+        dispatch(updateModalType({ type: ModalType.INVOICE_STATUS_CHANGE }));
+        setStatus(status);
+      }
+    } else
+      dispatch(
+        updateModalType({
+          type: ModalType.PAID_DATE_INVOICE,
+          data: {
+            id: id,
+            status: status,
+          },
+        })
+      );
   };
 
   const handlePaymentStatusSuccess = () => {
@@ -341,7 +362,8 @@ export default function useInvoiceDetail() {
           dispatch(
             readInvoiceDetails({ params: { filter: invoiceDetails?.id } })
           );
-          offerCreatedHandler();
+          dispatch(updateModalType({ type: ModalType.INVOICE_STATUS_CHANGE }));
+          setStatus(status);
         }
       } else {
         const res = await dispatch(
@@ -356,7 +378,8 @@ export default function useInvoiceDetail() {
           dispatch(
             readInvoiceDetails({ params: { filter: invoiceDetails?.id } })
           );
-          offerCreatedHandler();
+          dispatch(updateModalType({ type: ModalType.INVOICE_STATUS_CHANGE }));
+          setStatus(status);
         }
       }
     }
@@ -373,14 +396,25 @@ export default function useInvoiceDetail() {
           data: { id: id, paymentType: staticEnums["PaymentType"][status] },
         })
       );
-      if (res?.payload) offerCreatedHandler();
+      if (res?.payload) {
+        dispatch(
+          updateModalType({ type: ModalType.INVOICE_PAYMENT_TYPE_CHANGE })
+        );
+
+        setStatus(status);
+      }
     } else {
       const res = await dispatch(
         updateRecieptPaymentStatus({
           data: { id: id, paymentType: staticEnums["PaymentType"][status] },
         })
       );
-      if (res?.payload) offerCreatedHandler();
+      if (res?.payload) {
+        dispatch(
+          updateModalType({ type: ModalType.INVOICE_PAYMENT_TYPE_CHANGE })
+        );
+        setStatus(status);
+      }
     }
   };
 
@@ -392,10 +426,6 @@ export default function useInvoiceDetail() {
     router.pathname = "/invoices/update-invoice";
     router.query = { invoice: invoiceDetails?.id };
     updateQuery(router, router.locale as string);
-  };
-
-  const offerCreatedHandler = () => {
-    dispatch(updateModalType({ type: ModalType.CREATION }));
   };
 
   const MODAL_CONFIG: ModalConfigType = {
@@ -461,11 +491,48 @@ export default function useInvoiceDetail() {
         route={onClose}
       />
     ),
+    [ModalType.INVOICE_CREATED]: (
+      <CreationCreated
+        onClose={onClose}
+        heading={translate("common.modals.invoice_created_success")}
+        // subHeading={translate("common.modals.update_success")}
+        route={onClose}
+      />
+    ),
+    [ModalType.INVOICE_MARK_AS_PAID]: (
+      <CreationCreated
+        onClose={onClose}
+        heading={translate("common.modals.invoice_mark_as_paid_heading")}
+        subHeading={translate("common.modals.invoice_mark_as_paid_description")}
+        route={onClose}
+      />
+    ),
+    [ModalType.INVOICE_PAYMENT_TYPE_CHANGE]: (
+      <CreationCreated
+        onClose={onClose}
+        heading={translate("common.modals.invoice_status_changed_heading")}
+        subHeading={translate(
+          "common.modals.invoice_payment_status_description",
+          { paymentType: translate(`payment_method.${status}`) }
+        )}
+        route={onClose}
+      />
+    ),
+    [ModalType.INVOICE_STATUS_CHANGE]: (
+      <CreationCreated
+        onClose={onClose}
+        heading={translate("common.modals.invoice_status_changed_heading")}
+        subHeading={translate("common.modals.invoice_status_description", {
+          invoiceStatus: translate(`invoice_status.${status}`),
+        })}
+        route={onClose}
+      />
+    ),
     [ModalType.PAID_DATE_INVOICE]: (
       <SuccessPaidInvoice
         onClose={onClose}
-        modelHeading={translate("common.successful")}
-        modelSubHeading={translate("common.paid_invoice")}
+        modelHeading={translate("common.when_was_invoice_paid")}
+        modelSubHeading={""} //translate("common.paid_invoice")
         onSuccess={invoiceCreated}
       />
     ),
