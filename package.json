@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "dotenv -e .env.local next dev",
-    "build": "dotenv -e .env next build",
-    "start": "dotenv -e .env start",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "start",
     "format": "prettier --write .",
     "lint": "",
     "lint:fix": "eslint --fix --quiet --ext .ts .",
