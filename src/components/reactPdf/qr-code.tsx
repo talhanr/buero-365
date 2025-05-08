@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
   },
 
   sectionHeading: {
-    fontStyle: "normal",
+    // fontStyle: "normal",
     fontWeight: 600,
     fontSize: 18,
     marginBottom: 3,
@@ -39,13 +39,13 @@ const styles = StyleSheet.create({
   infoTitleText: {
     fontSize: 12,
     fontWeight: 500,
-    fontStyle: "normal",
+    // fontStyle: "medium",
     marginBottom: 4,
   },
   infoText: {
     fontSize: 10,
     fontWeight: 400,
-    fontStyle: "normal",
+    // fontStyle: "normal",
     marginBottom: 6,
   },
   qrSection: {
@@ -81,7 +81,7 @@ const styles = StyleSheet.create({
   currencyHeading: {
     fontSize: 10,
     fontWeight: 500,
-    fontStyle: "normal",
+    // fontStyle: "medium",
   },
 });
 

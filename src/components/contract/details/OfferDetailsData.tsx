@@ -80,11 +80,10 @@ const OfferDetailsData = ({
                     </button>
                     <Button
                       onClick={onHandleChange}
-                      className={`!h-fit py-2 px-[10px] mt-0 flex items-center text-sm font-semibold bg-primary text-white rounded-md whitespace-nowrap ${
-                        isFieldModified
+                      className={`!h-fit py-2 px-[10px] mt-0 flex items-center text-sm font-semibold bg-primary text-white rounded-md whitespace-nowrap ${isFieldModified
                           ? "cursor-pointer hover:bg-buttonHover"
                           : "cursor-not-allowed hover:bg-primary"
-                      }`}
+                        }`}
                       text={translate(
                         "setting.account_setting.save_changes_button"
                       )}
@@ -119,7 +118,8 @@ const OfferDetailsData = ({
                 {translate("customers.details.gender")}
               </label>
               <div className="rounded-lg border border-[#EBEBEB] bg-white p-4  text-[#4B4B4B] font-medium min-h-[58px]">
-                {contractDetails?.offerID?.leadID?.customerDetail?.gender}
+                {translate(`gender.${contractDetails?.offerID?.leadID?.customerDetail?.gender}`)}
+
               </div>
             </div>
             <div>
@@ -133,18 +133,18 @@ const OfferDetailsData = ({
             {staticEnums["CustomerType"][
               contractDetails?.offerID?.leadID?.customerDetail?.customerType
             ] === 1 && (
-              <div>
-                <label className="text-[#4D4D4D] mb-3 block text-sm">
-                  {translate("contracts.customer_details.company_name")}
-                </label>
-                <div className="rounded-lg border border-[#EBEBEB] bg-white p-4  text-[#4B4B4B] font-medium min-h-[58px] truncate">
-                  {
-                    contractDetails?.offerID?.leadID?.customerDetail
-                      ?.companyName
-                  }
+                <div>
+                  <label className="text-[#4D4D4D] mb-3 block text-sm">
+                    {translate("contracts.customer_details.company_name")}
+                  </label>
+                  <div className="rounded-lg border border-[#EBEBEB] bg-white p-4  text-[#4B4B4B] font-medium min-h-[58px] truncate">
+                    {
+                      contractDetails?.offerID?.leadID?.customerDetail
+                        ?.companyName
+                    }
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
             <div>
               <label className="text-[#4D4D4D] mb-3 block text-sm">
                 {translate("contracts.customer_details.email_address")}

@@ -69,7 +69,7 @@ const CustomerDetailsData = ({
               {translate("customers.details.gender")}
             </label>
             <div className="rounded-lg border border-[#EBEBEB] bg-white p-4 text-[#4B4B4B] font-medium min-h-[58px] truncate">
-              {offerDetails?.leadID?.customerDetail?.gender}
+              {translate(`gender.${offerDetails?.leadID?.customerDetail?.gender}`)}
             </div>
           </div>
           <div>

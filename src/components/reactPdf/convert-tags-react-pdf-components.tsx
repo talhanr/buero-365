@@ -9,12 +9,12 @@ const styles: any = StyleSheet.create({
   h1: {
     fontSize: 11.5,
     fontWeight: 600,
-    fontStyle: "normal",
+    // fontStyle: "semibold",
   },
   h2: {
     fontSize: 9.5,
     fontWeight: 600,
-    fontStyle: "normal",
+    // fontStyle: "semibold",
   },
   h3: {
     fontSize: 8.5,
@@ -31,21 +31,21 @@ const styles: any = StyleSheet.create({
   p: {
     fontSize: 9.5,
     fontWeight: 400,
-    fontStyle: "normal",
+    // fontStyle: "normal",
   },
   span: {
     fontSize: 9.5,
     fontWeight: 400,
-    fontStyle: "normal",
+    // fontStyle: "normal",
   },
   strong: {
     fontWeight: 600,
-    fontStyle: "normal",
+    // fontStyle: "semibold",
   },
   li: {
     fontSize: 9.5,
     fontWeight: 400,
-    fontStyle: "normal",
+    // fontStyle: "normal",
     marginLeft: 6,
   },
   ul: {
@@ -57,7 +57,7 @@ const styles: any = StyleSheet.create({
   div: {
     fontSize: 9.5,
     fontWeight: 400,
-    fontStyle: "normal",
+    // fontStyle: "normal",
   },
 });
 

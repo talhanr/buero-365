@@ -12,8 +12,8 @@ const styles = StyleSheet.create({
   },
   header: {
     fontSize: 12,
-    fontWeight: 600,
-    fontStyle: "normal",
+    fontWeight: 700,
+    // fontStyle: "semibold",
     color: "#000",
     paddingBottom: 3,
     borderBottomWidth: 2,
@@ -87,6 +87,35 @@ export const AddressDetails = ({
   return (
     <View style={styles.container}>
       <Text style={styles.header}>{header}</Text>
+      {/* {address?.map((address, index) => (
+      <View style={styles.addressRow} key={index}>
+        <View style={styles.addressText}>
+          <Text
+            style={{
+              fontSize: 10,
+              fontWeight: 500,
+              // fontStyle: "medium",
+              color: "#000",
+              width: '20%',
+            }}
+          >
+            {address?.label}:
+          </Text>
+          <Text
+            style={{
+              fontSize: 10,
+              fontWeight: 400,
+              // fontStyle: "normal",
+              color: "#000",
+              width: '80%'
+            }}
+          >
+            {` ${address.streetNumber}, ${address.postalCode}, ${address.country}`}
+            {address.description && ` - ${address.description}`}
+          </Text>
+        </View>
+      </View>
+    ))} */}
 
       {
         <View style={{ flexDirection: "column" }}>
@@ -97,7 +126,7 @@ export const AddressDetails = ({
                   style={{
                     fontSize: 8,
                     fontWeight: 500,
-                    fontStyle: "normal",
+                    // fontStyle: "medium",
                     color: "#000",
                   }}
                 >
@@ -109,7 +138,7 @@ export const AddressDetails = ({
                   style={{
                     fontSize: 8,
                     fontWeight: 400,
-                    fontStyle: "normal",
+                    // fontStyle: "normal",
                     color: "#000",
                     paddingRight: 30,
                   }}
@@ -129,13 +158,25 @@ export const AddressDetails = ({
         </View>
       }
 
+      {/* <View style={styles.dateRow}> */}
+      {/* <Text
+          style={{
+            fontSize: 10,
+            fontWeight: 500,
+            // fontStyle: "medium",
+            color: "#000",
+            width: "25%",
+          }}
+        >
+          Arbeitstermine:
+        </Text> */}
       <DateRow>
         <GridItem width={labelWidth}>
           <Text
             style={{
               fontSize: 7,
               fontWeight: 500,
-              fontStyle: "normal",
+              // fontStyle: "medium",
               color: "#000",
             }}
           >
