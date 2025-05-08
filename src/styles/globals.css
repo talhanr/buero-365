@@ -146,6 +146,13 @@ ol {
   padding-inline: 0px !important;
   margin-inline: 16px !important;
 }
+.html-content ol:not([style]) {
+  list-style-type: decimal;
+}
+.html-content ul:not([style]) {
+  list-style-type: disc;
+}
+
 .ck-content p {
   font-size: 14px !important;
   color: #272727 !important;
@@ -616,7 +623,7 @@ input[type="number"] {
   margin-left: 54px;
 }
 .html-content > ul > li {
-  list-style: outside;
+  /* list-style: outside; */
   /* font-size: 13px; */
 }
 
@@ -721,8 +728,8 @@ input[type="date"] {
   right: -15px;
   width: 20px;
   height: 20px;
-  background-color: #f3f3f3;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  background-color: #000; /*#f3f3f3*/
+  clipPath: polygon(0 0, 100% 50%, 0 100%);
   box-shadow: -4px 0 6px rgba(0, 0, 0, 0.1);
   z-index: -10;
 }
@@ -812,4 +819,51 @@ input[type="date"] {
   overflow-y: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+.main-container-editor {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* .ck-content {
+	line-height: 1.6;
+	word-break: break-word;
+}
+
+.editor-container_classic-editor .editor-container__editor {
+	min-width: 795px;
+	max-width: 795px;
+} */
+
+/* .ck-content p:last-child > span {
+  display: flex;
+  justify-content: space-between;
+  background-color: #404F6A !important;
+  color: white !important;
+  font-weight: bold;
+  padding: 8px;
+  border-radius: 4px;
+} */
+.table > table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.table {
+  display: table;
+  margin: 0;
+  padding: 0;
+}
+
+/* Ensure the editor container displays content properly */
+.ql-container {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.ck.ck-list__item {
+  min-width: 5em !important;
 }

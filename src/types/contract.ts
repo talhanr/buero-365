@@ -23,6 +23,7 @@ export interface contractTableTypes {
   isNoteCreated: boolean;
   isImageAdded: boolean;
   isTaskCreated?: boolean;
+  createdBy?: User
 }
 
 export interface signedContracts {

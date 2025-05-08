@@ -11,7 +11,7 @@ import { TableCardLayout } from "@/layout/TableCardLayout";
 import { staticEnums } from "@/utils/static";
 import { CheckBoxType } from "@/types";
 
-const FollowUpsTable = ({ handleFollowUpsDetails }: FollowUpsTableProps) => {
+const FollowUpsTable = ({ handleFollowUpsDetails, handleFollowUpUpdate }: FollowUpsTableProps) => {
   const {
     currentPageRows,
     handlePageChange,
@@ -61,6 +61,7 @@ const FollowUpsTable = ({ handleFollowUpsDetails }: FollowUpsTableProps) => {
       currentPageRows={currentPageRows}
       handleFollowUpsDetails={handleFollowUpsDetails}
       handleFollowUpsDelete={handleDeleteFollowUp}
+      handleFollowUpUpdate={handleFollowUpUpdate}
     />,
     totalCount !== 0,
     loading
@@ -79,11 +80,10 @@ const FollowUpsTable = ({ handleFollowUpsDetails }: FollowUpsTableProps) => {
           <div
             key={index}
             onClick={() => handleFollowUpStatusChange(index, item?.type)}
-            className={`text-base font-medium pt-[14px] cursor-pointer border-b-2 ${
-              clickedIndex === index
-                ? "text-primary border-b-primary"
-                : "text-[#404040] border-b-transparent"
-            }`}
+            className={`text-base font-medium pt-[14px] cursor-pointer border-b-2 ${clickedIndex === index
+              ? "text-primary border-b-primary"
+              : "text-[#404040] border-b-transparent"
+              }`}
           >
             {item?.label}
           </div>

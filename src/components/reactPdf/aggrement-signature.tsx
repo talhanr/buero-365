@@ -47,21 +47,6 @@ export const AggrementSignature = ({
   showContractSign?: boolean;
   language?: string;
 }) => {
-  // const [imageSrc, setImageSrc] = useState<string | ArrayBuffer | null>(null);
-  // const onFileChange = () => {
-  //   if (signature) {
-  //     const reader = new FileReader();
-  //     reader.onloadend = () => {
-  //       setImageSrc(reader?.result);
-  //     };
-  //     reader.readAsDataURL(signature);
-  //   }
-  // };
-
-  // useMemo(() => signature && onFileChange(), [signature]);
-  // console.log(signature,"signature",imageSrc);
-
-  // const date = pdfDateFormat(new Date().toString(), language || "de");
   const newData = new Date().toString();
 
   const langContent = {

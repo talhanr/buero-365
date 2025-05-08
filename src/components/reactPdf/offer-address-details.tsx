@@ -55,7 +55,6 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "column",
   },
-  dateBlock: {},
 });
 
 export const OfferAddressDetails = ({
@@ -63,7 +62,6 @@ export const OfferAddressDetails = ({
   header,
   workDates,
   time,
-  isReverseAddress,
 }: Partial<MovingDetailsProps>) => {
   let MaxLength = 0;
   for (const item of (address && address) || []) {
@@ -105,8 +103,11 @@ export const OfferAddressDetails = ({
                   }}
                 >
                   {`${address.streetNumber}, ${address.postalCode}, ${
-                    [address.country as keyof typeof Country] || ""
+                    address.country && address.country in Country
+                      ? Country[address.country as keyof typeof Country]
+                      : address.country || ""
                   }`}
+
                   {address.description && ` - ${address.description}`}
                 </Text>
               </GridItem>
@@ -132,7 +133,6 @@ export const OfferAddressDetails = ({
           </Text>
         </GridItem>
 
-        {/* <View style={styles.datesColumn}> */}
         <GridItem width={valueWidth}>
           <Text style={{ ...styles.dateText, paddingRight: 30 }}>
             {workDates?.map(
@@ -148,9 +148,7 @@ export const OfferAddressDetails = ({
             {time && ` Um ` + time + " Uhr"}
           </Text>
         </GridItem>
-        {/* </View> */}
       </DateRow>
-      {/* </View> */}
     </View>
   );
 };

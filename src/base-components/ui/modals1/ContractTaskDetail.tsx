@@ -75,7 +75,7 @@ export const ContractTaskDetail = ({
     <BaseModal
       onClose={onClose}
       customOpacity={true}
-      containerClassName={`max-w-[340px] xsMini:max-w-[384px] min-h-fit absolute top-[180px] rounded-lg bg-[#F3F3F3] calendarShadow`}
+      containerClassName={`max-w-[370px] xsMini:max-w-[480px] min-h-fit absolute top-[180px] rounded-lg bg-[#F3F3F3] calendarShadow`}
     >
       {loading && (
         <div className="min-h-[300px] flex items-center justify-center">
@@ -112,7 +112,7 @@ export const ContractTaskDetail = ({
               style={{ color: `${taskDetail.colour || "#4A13E7"}` }}
               className="text-sm font-medium ml-5"
             >
-              {taskDetail?.type}
+              {translate(`common.${taskDetail?.type}`)}
             </p>
             {taskDetail?.type === "Contract" && (
               <div className="flex items-center gap-x-3">

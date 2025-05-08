@@ -5,10 +5,10 @@ import Image from "next/image";
 
 import writeIcon from "@/assets/svgs/write_icon.svg";
 
-const CustomCKEditor = dynamic(
-  () => import("@/base-components/ui/editor/ck-editor"),
-  { ssr: false }
-);
+// const CustomCKEditor = dynamic(
+//   () => import("@/base-components/ui/editor/ck-editor"),
+//   { ssr: false }
+// );
 export const EditableAggrement = ({
   contactAddress,
   footerDetails,
@@ -54,13 +54,13 @@ export const EditableAggrement = ({
 
       {isEditing ? (
         <div className="mb-4">
-          <CustomCKEditor
+          {/* <CustomCKEditor
             // editor={ClassicEditor}
             data={editedText}
             onChange={(event, editor) => {
               setEditedText(editor.getData());
             }}
-          />
+          /> */}
         </div>
       ) : (
         <div

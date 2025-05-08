@@ -26,38 +26,38 @@ const styles = StyleSheet.create({
   },
   grandTotalText: {
     fontSize: 8,
-    // fontStyle: "bold",
+    fontStyle: "normal",
     fontWeight: 600,
     color: "#404F6A",
   },
   text: {
     fontSize: 8,
     fontWeight: 500,
-    // fontStyle: "medium",
+    fontStyle: "normal",
     color: "#1E1E1E",
   },
   paidText: {
     fontSize: 8,
     fontWeight: 400,
-    // fontStyle: "normal",
+    fontStyle: "normal",
     color: "#565656",
   },
   paidValue: {
     fontSize: 8,
     fontWeight: 600,
-    // fontStyle: "semibold",
+    fontStyle: "normal",
     color: "#565656",
   },
   discountDescriptionText: {
     fontSize: 8,
     fontWeight: 400,
-    // fontStyle: "normal",
+    fontStyle: "normal",
     color: "#565656",
   },
   whiteText: {
     fontSize: 8,
     fontWeight: 600,
-    // fontStyle: "bold",
+    fontStyle: "normal",
     color: "#FFFFFF",
   },
   subSection: {
@@ -68,13 +68,20 @@ const styles = StyleSheet.create({
     paddingBottom: 5,
     marginBottom: 5,
   },
+  roudingSection: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    borderTop: "1px",
+    borderTopColor: "#ccc",
+    paddingTop: 5,
+    marginBottom: 5,
+  },
   grandTotalSubSection: {
     flexDirection: "row",
     justifyContent: "space-between",
     borderBottom: "1px",
     borderBottomColor: "#ccc",
     paddingBottom: 5,
-    // marginBottom: 5,
     paddingTop: 5,
     borderTop: "1px",
     borderTopColor: "#ccc",
@@ -143,7 +150,7 @@ const styles = StyleSheet.create({
     color: "#404040",
     fontSize: 8,
     fontWeight: 400,
-    // fontStyle: "normal",
+    fontStyle: "normal",
   },
 });
 
@@ -170,10 +177,8 @@ export const ServicesTotalAmount = ({
   language,
   isBreakPage,
   payments,
+  roundingDifference
 }: Partial<ProductItemFooterProps>) => {
-  // const isPaid =
-  //   invoiceStatus && staticEnums["InvoiceStatus"][invoiceStatus] === 2;
-
   const unPaidAmount = Number(grandTotal) - Number(invoicePaidAmount);
 
   const calculatedDiscount =
@@ -188,12 +193,6 @@ export const ServicesTotalAmount = ({
         Number(Number(subTotal) - Number(isDiscount ? calculatedDiscount : 0))
       )) ||
     0;
-
-  // const totalDiscount = !isDiscount
-  //   ? serviceDiscountSum
-  //   : (serviceDiscountSum &&
-  //       (serviceDiscountSum + Number(calculatedDiscount)).toFixed(2)) ||
-  //     Number(calculatedDiscount).toFixed(2);
 
   const discountAmount = (Number(discount) / 100) * Number(subTotal);
   const totalAfterDiscount =
@@ -218,6 +217,8 @@ export const ServicesTotalAmount = ({
       amount_paid_last: "The amount you paid last time.",
       general_terms: "General Terms and Conditions",
       payment_method: "Payment Method",
+      roundingDifference: "Roundoff Amount",
+
       payment_method_type: {
         Cash: "Cash",
         Online: "Online",
@@ -239,9 +240,10 @@ export const ServicesTotalAmount = ({
       amount_paid_last: "Der Betrag, den Sie beim letzten Mal bezahlt haben.",
       general_terms: "Allgemeine Geschäftsbedingungen",
       payment_method: "Zahlungsmethode",
+      roundingDifference: "Rundungsbetrag",
       payment_method_type: {
-        Cash: "Barzahlung",
-        Online: "Online",
+        Cash: "Bar",
+        Online: "Überweisung",
         Twint: "Twint",
       },
       terms_des:
@@ -301,13 +303,21 @@ export const ServicesTotalAmount = ({
               </Text>
             )) || <Text style={styles.text}>{0}</Text>}
           </View>
-
+          {((isMainInvoice || isReceiptPdf || isSubInvoicePdf) && roundingDifference !== 0) && <View style={styles.roudingSection}>
+            <Text style={styles.text}>
+              {langContent[language as keyof typeof langContent]?.roundingDifference}
+              :{" "}
+            </Text>
+            <Text style={styles.text}>
+              {Number(roundingDifference).toFixed(2)} {systemSettings?.currency}
+            </Text>
+          </View>}
           {(isOfferPDF || isContractPDF) &&
             (!isShowExtraAmount ? (
               <View
                 style={{
                   ...styles.totalSection,
-                  // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
+
                   backgroundColor: "#404F6A",
                 }}
               >
@@ -352,7 +362,7 @@ export const ServicesTotalAmount = ({
                 <View
                   style={{
                     ...styles.totalSection,
-                    // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
+
                     backgroundColor: "#404F6A",
                   }}
                 >
@@ -369,6 +379,15 @@ export const ServicesTotalAmount = ({
               {payments &&
                 payments?.map((item, index) => {
                   const isLastItem = index === payments?.length - 1;
+
+                  const type = item.paymentType as unknown as string as
+                    | "Cash"
+                    | "Online"
+                    | "Twint";
+
+                  const paymentType =
+                    langContent[language as keyof typeof langContent]
+                      ?.payment_method_type[type];
 
                   return (
                     <View
@@ -392,9 +411,7 @@ export const ServicesTotalAmount = ({
                               :
                             </Text>
                             <Text style={styles.paidValue}>
-                              {langContent[language as keyof typeof langContent]["payment_method_type"][item?.paymentType as keyof unknown] || item?.paymentType}
-
-
+                              {paymentType}
                             </Text>
                           </View>
                           {item?.paidDate && (
@@ -406,7 +423,6 @@ export const ServicesTotalAmount = ({
                                 :
                               </Text>
                               <Text style={styles.paidValue}>
-                                {/* {pdfDateFormat(item.paidDate, language || "de")} */}
                                 {item.paidDate
                                   ? germanDateFormat(item.paidDate)
                                   : ""}
@@ -428,7 +444,7 @@ export const ServicesTotalAmount = ({
                   <View
                     style={{
                       ...styles.totalSection,
-                      // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
+
                       backgroundColor: "#404F6A",
                     }}
                   >
@@ -464,7 +480,6 @@ export const ServicesTotalAmount = ({
               <View
                 style={{
                   ...styles.totalSection,
-                  // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
                   backgroundColor: "#404F6A",
                 }}
               >
@@ -506,7 +521,6 @@ export const ServicesTotalAmount = ({
                     <View
                       style={{
                         ...styles.totalSection,
-                        // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
                         backgroundColor: "#404F6A",
                       }}
                     >
@@ -548,8 +562,7 @@ export const ServicesTotalAmount = ({
                                   :
                                 </Text>
                                 <Text style={styles.paidValue}>
-                                  {langContent[language as keyof typeof langContent]["payment_method_type"][item?.paymentType as keyof unknown] || item?.paymentType}
-
+                                  {item?.paymentType}
                                 </Text>
                               </View>
                               {item?.paidDate && (
@@ -581,7 +594,6 @@ export const ServicesTotalAmount = ({
                     <View
                       style={{
                         ...styles.totalSection,
-                        // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
                         backgroundColor: "#404F6A",
                       }}
                     >
@@ -617,7 +629,6 @@ export const ServicesTotalAmount = ({
               <View
                 style={{
                   ...styles.totalSection,
-                  // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
                   backgroundColor: "#404F6A",
                 }}
               >
@@ -651,8 +662,7 @@ export const ServicesTotalAmount = ({
                                 :
                               </Text>
                               <Text style={styles.paidValue}>
-                                {langContent[language as keyof typeof langContent]["payment_method_type"][item?.paymentType as keyof unknown] || item?.paymentType}
-
+                                {item?.paymentType}
                               </Text>
                             </View>
                             {item?.paidDate && (
@@ -684,7 +694,6 @@ export const ServicesTotalAmount = ({
                   <View
                     style={{
                       ...styles.totalSection,
-                      // backgroundColor: isBreakPage ? "#4A13E7" : "#404F6A",
                       backgroundColor: "#404F6A",
                     }}
                   >
@@ -697,19 +706,7 @@ export const ServicesTotalAmount = ({
                       {Number(grandTotal).toFixed(2)} {systemSettings?.currency}
                     </Text>
                   </View>
-                  {/* {Number(invoiceAmount) > 0 && (
-                    <View style={styles.paidAmountSection}>
-                      <Text style={styles.text}>
-                        {langContent[language as keyof typeof langContent]
-                          ?.total_paid_amount || "Bezahlter Gesamtbetrag"}
-                        :
-                      </Text>
-                      <Text style={styles.text}>
-                        -{Number(invoiceAmount).toFixed(2)}
-                        {systemSettings?.currency}
-                      </Text>
-                    </View>
-                  )} */}
+
                   {Number(unPaidAmount) > 0 && (
                     <View style={styles.paidAmountSection}>
                       <Text style={styles.text}>
@@ -734,7 +731,7 @@ export const ServicesTotalAmount = ({
                 style={{
                   fontSize: 10,
                   fontWeight: 500,
-                  // fontStyle: "medium",
+                  fontStyle: "normal",
                   color: "#000",
                 }}
               >

@@ -28,7 +28,6 @@ export interface HouseDetailObjectProps {
   quantity?: number;
 }
 
-// const fontPath = path.resolve("./assets/fonts");
 const basePath = process.env.NEXT_PUBLIC_API_DOMAIN;
 
 Font.register({

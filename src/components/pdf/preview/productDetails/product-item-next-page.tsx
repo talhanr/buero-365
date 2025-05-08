@@ -3,7 +3,6 @@ import { ProductItem } from "./product-item";
 import { DocumentHeader } from "../document-header";
 import { ProductItemFooter } from "./product-item-footer";
 import { Footer } from "../../footer";
-import { useTranslation } from "next-i18next";
 
 export const ProductItemNewPage = ({
   serviceItem,
@@ -17,25 +16,6 @@ export const ProductItemNewPage = ({
   emailTemplateSettings,
   systemSettings,
 }: Partial<PurchasedItemDetailsNextPageProps>) => {
-  const { t: translate } = useTranslation();
-
-  // const disscountTableRow = {
-  //   serviceTitle: translate("pdf_preview.discount"),
-  //   price: Number(serviceItemFooter?.discount),
-  //   unit: "-",
-  //   totalPrice: Number(serviceItemFooter?.discount),
-  //   serviceType: "",
-  //   description: serviceItemFooter?.discountDescription || "",
-  //   count: "-",
-  //   pagebreak: true,
-  //   discount: Number(serviceItemFooter?.discount),
-  //   discountType: serviceItemFooter?.discountType,
-  //   discountPercentage: Number(serviceItemFooter?.discountPercentage),
-  //   updatedDiscountAmount: Number(serviceItemFooter?.updatedDiscountAmount),
-  //   totalDiscount: Number(serviceItemFooter?.serviceDiscountSum),
-  //   isGlobalDiscount: serviceItemFooter?.isDiscount,
-  // };
-
   const isDiscount =
     serviceItemFooter?.serviceDiscountSum &&
     Number(serviceItemFooter?.serviceDiscountSum) > 0
@@ -65,14 +45,7 @@ export const ProductItemNewPage = ({
             }
           />
         ))}
-        {/* {(isDiscount || serviceItemFooter?.isDiscount) && (
-          <ProductDiscountItem
-            {...disscountTableRow}
-            key={Math.random()}
-            pagebreak={true}
-            isDiscount={isDiscount}
-          />
-        )} */}
+
         {isShowTotal && (
           <ProductItemFooter
             {...serviceItemFooter}

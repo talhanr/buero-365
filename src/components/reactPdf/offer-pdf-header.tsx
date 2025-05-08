@@ -7,7 +7,6 @@ export const OfferPdfHeader = ({
   emailTemplateSettings,
   offerDate,
   offerNo,
-  fileType,
   isReverseLogo,
 }: Partial<DocumentHeaderDetailsProps>) => {
   const { logo } = emailTemplateSettings ?? {};
@@ -18,7 +17,6 @@ export const OfferPdfHeader = ({
         display: "flex",
         flexDirection: isReverseLogo ? "row-reverse" : "row",
         alignItems: "center",
-        // backgroundColor: `#${FooterColour}`,
         padding: 20,
         fontFamily: "Poppins",
       }}
@@ -50,11 +48,8 @@ export const OfferPdfHeader = ({
               fontWeight: 400,
               // fontStyle: "normal",
               marginRight: 1,
-              // color: `#${textColour}`,
             }}
           >
-            {/* {fileType &&
-              translate(HeaderLabelNr[fileType as keyof typeof HeaderLabel])} */}
             {translate("pdf.label_nr_offer")}
             {translate("pdf.no")}:{" "}
           </Text>
@@ -82,13 +77,10 @@ export const OfferPdfHeader = ({
               fontWeight: 400,
               // fontStyle: "normal",
               marginRight: 1,
-              // color: `#${textColour}`,
             }}
           >
-            {/* {(fileType &&
-              translate(HeaderLabel[fileType as keyof typeof HeaderLabel])) || */}
             {translate("pdf.label_create")}
-            {/* } */} {translate("pdf.date")}:{" "}
+            {translate("pdf.date")}:{" "}
           </Text>
           <Text
             style={{
@@ -108,7 +100,6 @@ export const OfferPdfHeader = ({
               fontWeight: 400,
               // fontStyle: "normal",
               marginRight: 1,
-              // color: `#${textColour}`,
             }}
           >
             {translate("pdf.created_by")}:{" "}

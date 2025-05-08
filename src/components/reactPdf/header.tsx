@@ -11,7 +11,6 @@ export const Header = ({
   fileType,
   isReverseLogo,
   language = "de",
-  isOffer,
   desireDate,
 }: Partial<DocumentHeaderDetailsProps>) => {
   const { logo } = emailTemplateSettings ?? {};
@@ -106,7 +105,7 @@ export const Header = ({
             style={{
               fontSize: 8,
               fontWeight: 400,
-              // fontStyle: "normal",
+              fontStyle: "normal",
               marginRight: 1,
             }}
           >
@@ -122,7 +121,7 @@ export const Header = ({
             style={{
               fontSize: 8,
               fontWeight: 500,
-              // fontStyle: "medium",
+              fontStyle: "normal",
             }}
           >
             {offerNo}
@@ -139,7 +138,7 @@ export const Header = ({
             style={{
               fontSize: 8,
               fontWeight: 400,
-              // fontStyle: "normal",
+              fontStyle: "normal",
               marginRight: 1,
             }}
           >
@@ -156,7 +155,7 @@ export const Header = ({
             style={{
               fontSize: 8,
               fontWeight: 500,
-              // fontStyle: "medium",
+              fontStyle: "normal",
             }}
           >
             {germanDateFormat(offerDate || "")}
@@ -167,7 +166,7 @@ export const Header = ({
             style={{
               fontSize: 8,
               fontWeight: 400,
-              // fontStyle: "normal",
+              fontStyle: "normal",
               marginRight: 1,
             }}
           >
@@ -179,7 +178,7 @@ export const Header = ({
             style={{
               fontSize: 8,
               fontWeight: 500,
-              // fontStyle: "medium",
+              fontStyle: "normal",
             }}
           >
             {createdBy}
@@ -191,7 +190,7 @@ export const Header = ({
               style={{
                 fontSize: 8,
                 fontWeight: 400,
-                // fontStyle: "normal",
+                fontStyle: "normal",
                 marginRight: 2,
               }}
             >
@@ -203,7 +202,7 @@ export const Header = ({
               style={{
                 fontSize: 8,
                 fontWeight: 500,
-                // fontStyle: "medium",
+                fontStyle: "normal",
               }}
             >
               {convertUTCToLocalDate(desireDate)}

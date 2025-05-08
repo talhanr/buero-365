@@ -103,8 +103,9 @@ const SERVICE_URLS = {
   emailTemplate: "/setting/mail-setting/email-template",
 
   company: "/user/",
-  choosePlan: "/user/choose-plan/",
+  choosePlan: "/plan/subscription",
   plan: "/plan",
+  userPlan: "/plan/subscription/current",
   adminSettings: "/setting/update-admin-password/",
   changeStatus: "/user/change-status/",
   addSignature: "/offer/add-signature/",
@@ -130,6 +131,9 @@ const SERVICE_URLS = {
   settingsQrCode: "/setting/qrcode/qrCode-setting",
   offerContent: "/offer/update-content/",
   updateDate: "/offer/update-date/",
+
+
+  readTransactions: "/plan/transaction",
 };
 
 const login = (data) =>
@@ -969,6 +973,14 @@ const readPlanDetail = (params) =>
     { detail: true }
   );
 
+const readUserPlanDetail = (params) =>
+  get(
+    SERVICE_URLS.userPlan,
+    params,
+    { feature: featureConstants.login },
+    { detail: false }
+  );
+
 const createPlan = (data) =>
   post(SERVICE_URLS.plan, data, { feature: featureConstants.login });
 
@@ -977,7 +989,12 @@ const updatePlan = (data) =>
     feature: featureConstants.login,
   });
 const choosePlan = (data) =>
-  put(SERVICE_URLS.choosePlan + `${data?.id}`, data, {
+  post(SERVICE_URLS.choosePlan, data, {
+    feature: featureConstants.login,
+  });
+
+const updateSubscription = (data) =>
+  put(SERVICE_URLS.choosePlan + `/${data?.id}`, data, {
     feature: featureConstants.login,
   });
 const deletePlan = (data) =>
@@ -1145,6 +1162,30 @@ const deleteTax = (data) =>
     { feature: featureConstants.login }
   );
 
+
+const readUserTransaction = (params) =>
+  get(
+    SERVICE_URLS.readTransactions,
+    params,
+    { feature: featureConstants.login },
+    { detail: false }
+  );
+
+const readSubscription = (params) =>
+  get(
+    SERVICE_URLS.choosePlan,
+    params,
+    { feature: featureConstants.login },
+    { detail: false }
+  );
+
+const readSubscriptionDetail = (params) =>
+  get(
+    SERVICE_URLS.choosePlan,
+    params,
+    { feature: featureConstants.login },
+    { detail: true }
+  );
 const apiServices = {
   login,
   singUp,
@@ -1276,6 +1317,7 @@ const apiServices = {
   readContactSupportDetail,
   readPlan,
   readPlanDetail,
+  readUserPlanDetail,
   createPlan,
   updatePlan,
   deletePlan,
@@ -1335,6 +1377,10 @@ const apiServices = {
   leadSendByPost,
   sendLeadEmail,
   deActivateCompany,
+  updateSubscription,
+  readUserTransaction,
+  readSubscription,
+  readSubscriptionDetail
 };
 
 export default apiServices;

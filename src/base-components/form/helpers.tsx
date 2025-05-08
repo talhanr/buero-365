@@ -36,12 +36,14 @@ import { LinkField } from "./fields/link-field";
 import { CustomerInputField } from "./fields/customer-input-field";
 import { ProfileControllerField } from "./fields/profile_field/profile_upload_controller";
 import { TimePicker } from "./fields/time-picker";
+import { FreeCkEditor } from "./fields/ckEditorField/free-ckeditor";
 
 const fieldComponents: FieldComponents = {
   input: InputField,
   colorPicker: ColorPicker,
   textArea: TextAreaField,
   ckEditor: CkEditor,
+  // ckEditor: FreeCkEditor,
   customerInput: CustomerInputField,
   creditCardExpiryDateInput: CreditCardExpiryDateField,
   password: PasswordField,

@@ -1,6 +1,6 @@
 {
   "register": {
-    "main_heading": "Anmeldung bei Büro 365",
+    "main_heading": "Einloggen bei Büro 365",
     "sub_heading": "Verwalten Sie Ihr Unternehmen mit uns",
     "full_name": "Vollständiger Name",
     "email_label": "E-Mail",
@@ -14,7 +14,7 @@
     "terms_policy": "Datenschutzbestimmungen",
     "button": "Registrieren",
     "have_an_account": "Bereits einen Account?",
-    "sign_in": "Anmelden",
+    "sign_in": "Einloggen",
     "or_login": "oder einloggen mit"
   },
   "login": {
@@ -24,13 +24,13 @@
     "password_label": "Passwort",
     "email_placeholder": "Bitte geben Sie eine E-Mail-Adresse ein",
     "password_placeholder": "Geben Sie Ihr Passwort ein",
-    "button": "Anmelden",
+    "button": "Einloggen",
     "sign_up_button": "Registrieren",
     "dont_have_an_account": "Noch kein Konto?",
     "create": "Konto erstellen",
     "or_login": "Oder einloggen mit",
     "remember_me": "Erinnere dich an mich",
-    "forgot_password": "Passwort vergessen",
+    "forgot_password": "Passwort vergessen?",
     "companyName": "Firmenname ist erforderlich"
   },
   "login_detail": {
@@ -127,9 +127,9 @@
     "title": "Bestätigen Ihre E-Mail-Adresse",
     "first_sub_heading": "Eine E-Mail wurde gesendet an",
     "end_sub_heading": "Klicken Sie auf den Link in der E-Mail, um Ihre E-Mail-Adresse zu bestätigen",
-    "description": "Vielen Dank für die Registrierung! Bitte geben Sie den OTP ein, den wir an Ihre E-Mail-Adresse gesendet haben, um die Registrierung abzuschließen. Überprüfen Sie Ihren Spam-Ordner oder kontaktieren Sie den Unterstützung, wenn Sie die E-Mail nicht erhalten haben.",
+    "description": "Vielen Dank für die Registrierung! Bitte geben Sie den OTP ein, den wir an Ihre E-Mail-Adresse gesendet haben, um die Registrierung abzuschließen. Überprüfen Sie Ihren Spam-Ordner oder kontaktieren Sie den Support, wenn Sie die E-Mail nicht erhalten haben.",
     "label": "OTP eingeben",
-    "login": "Anmelden",
+    "login": "Einloggen",
     "notrecieve": "Nicht erhalten?",
     "sendagain": "Link erneut senden?"
   },
@@ -190,6 +190,7 @@
     "employee_creation_limit_reached": "Ihr Plan läuft aus!",
     "offer_already_signed": "Dieses Angebot ist bereits unterzeichnet",
     "validation_failed": "Überprüfung Gescheitert",
+    "subscription_already_exist": "Abonnement bereits vorhanden",
     "mixed": {
       "required": "Dieses Feld ist erforderlich",
       "oneOf": "Passwort muss übereinstimmen ",
@@ -304,7 +305,8 @@
       "plans": "Pläne",
       "payments": "Zahlungen",
       "support_requests": "Support",
-      "Settings": "Einstellungen"
+      "Settings": "Einstellungen",
+      "subscription": "Abonnement"
     },
     "agent": {
       "dashboard": "Dashboard",
@@ -325,7 +327,6 @@
       "contact_supports": "Support"
     }
   },
-
   "customers": {
     "title": "Kunden",
     "tab_heading": "Kunden Details",
@@ -397,15 +398,15 @@
     "button": "Erledigt"
   },
   "contact_support": {
-    "heading": "Kontakt & Unterstützung",
-    "main_heading": "Ihre Anfrage einreichen",
+    "heading": "Kontakt & Support",
+    "main_heading": "Reichen Sie Ihr Anliegen ein",
     "form_fields": {
       "full_name": "Vollständiger Name",
       "email_address": "E-Mail Adresse",
       "phone_number": "Nummer",
       "reason": "Grund für den Kontakt",
       "message": "Ihre Nachricht",
-      "request_button": "Anfrage einreichen"
+      "request_button": "Anliegen senden"
     }
   },
   "email_tracker": {
@@ -528,7 +529,7 @@
     },
     "link_send_modal": {
       "main_heading": "Link an Mitarbeiter-E-Mail gesendet",
-      "sub_heading": "Danke für Ihre Anmeldung bei Buro. Wir freuen uns, Sie zu haben. Bitte nehmen Sie sich einen Moment Zeit, um sicherzustellen, dass wir Ihre korrekte E-Mail-Adresse haben.",
+      "sub_heading": "Danke für Ihre Einloggen bei Buro. Wir freuen uns, Sie zu haben. Bitte nehmen Sie sich einen Moment Zeit, um sicherzustellen, dass wir Ihre korrekte E-Mail-Adresse haben.",
       "button": "Fertig"
     },
     "create_new_password_modal": {
@@ -654,7 +655,7 @@
     "billing": {
       "heading": "Aktueller Plan",
       "payment_method": "Zahlungsmethode",
-      "next_renew": "Nächste Erneuerung 24. January 2024",
+      "next_renew": "Nächste Erneuerung ",
       "card_type": "Visa",
       "package_name": "Silber",
       "package_description": "Büero 365 Silver includes reports, requests, simplicity, and affordability.",
@@ -665,17 +666,21 @@
         "customize_email": "E-Mail anpassen",
         "watermark": "Mit Wasserzeichen",
         "features": "API-Funktionen",
-        "change_button": "Mitgliedschaft ändern"
+        "change_button": "Mitgliedschaft ändern",
+        "included": "Eingeschlossen",
+        "not_included": "Nicht enthalten",
+        "monthly": "Monatlich",
+        "yearly": "Jährlich"
       },
       "payment_history": {
         "main_heading": "Zahlungsverlauf",
-        "setting": "Einstellungen",
+        "setting": "Transaktions-ID",
         "amount": "Betrag",
         "date": "Datum",
         "status": "Status"
       },
       "upgrade_card": {
-        "heading": "Auf Gold upgraden!",
+        "heading": "Upgrade Mitgliedschaft!",
         "description": "Sie können jedes der angegebenen Pakete einen Monat lang kostenlos testen.",
         "button": "Upgraden"
       },
@@ -1192,7 +1197,6 @@
       "additional_detail": "Zusätzliche Details"
     }
   },
-
   "common": {
     "modals": {
       "deactivate_company": "Möchten Sie dieses Unternehmen deaktivieren, ",
@@ -1251,8 +1255,10 @@
       "offer_delete": "Bitte Bestätigen die Angebots-ID",
       "offer_ID": "Angebots-ID eingeben",
       "are_you_delete": "Sind Sie sicher, dass Sie dieses Angebot löschen möchten?",
-      "delete_note": "Sind Sie sicher, dass Sie diese Notiz löschen wollen?",
-      "offer_created": "Operation erfolgreich",
+      "delete_note": "Sind Sie sicher, dass Sie diese Termin löschen wollen?",
+      "offer_created": "Erfolg!",
+      "invoice_mark_as_paid_heading": "Zahlung erfolgreich erfasst.",
+      "invoice_mark_as_paid_description": "Die Rechnung wurde als bezahlt gespeichert.",
       "record_update_des": "Danke, dass Sie uns auf dem Laufenden halten, wir sind froh, Sie zu haben.",
       "offer_created_des": "Vielen Dank für die Aktualisierung des Angebot. Wir freuen uns, Sie als Kunden zu haben.",
       "lead_created_des": "Vielen Dank für die Erstellung von Lead, wir freuen uns, dass Sie dabei sind.",
@@ -1275,7 +1281,16 @@
       "images_updated_des": "Bilder erfolgreich aktualisiert!",
       "task_created_successfully": "Aufgabe erfolgreich erstellt",
       "task_updated_successfully": "Aufgabe erfolgreich aktualisiert",
-      "task_deleted_successfully": "Aufgabe erfolgreich gelöscht"
+      "task_deleted_successfully": "Aufgabe erfolgreich gelöscht",
+      "subs_updated": "Operation erfolgreich",
+      "subs_updated_des": "Danke für die Aktualisierung des Abonnements, wir freuen uns, dass Sie dabei sind.",
+      "subs_add_des": "Vielen Dank für die Anmeldung, wir freuen uns, Sie zu haben.",
+      "lead_status_changed_heading": "Anfragenstatus geändert",
+      "lead_status_description": "Der Anfragenstatus wurde erfolgreich auf {{leadStatus}} aktualisiert.",
+      "invoice_status_changed_heading": "Zahlung erfolgreich angepasst",
+      "invoice_status_description": "Die Rechnung wurde als {{invoiceStatus}} gespeichert. ",
+      "invoice_payment_status_description": "Die Zahlungsart wurde auf {{paymentType}} umgestellt.",
+      "invoice_created_success": "Rechnung wurde erfolgreich erstellt"
     },
     "no_matched_data": "Keine Daten gefunden",
     "noQueryMsg": "Suchen Sie nach Titeln und Beschreibungen.",
@@ -1287,14 +1302,16 @@
     "add_new_invoice": "Neue Rechnung hinzufügen",
     "no_customer_found": "Kein Kunde gefunden",
     "paid_invoice": "Rechnung wurde erfolgreich als bezahlt markiert",
+    "when_was_invoice_paid": "Wann wurde die Rechnung bezahlt?",
     "paid_invoice_date": "Wählen Sie das Zahlungsdatum der Rechnung",
     "enter_location": "Ort eingeben",
     "pay": "Bezahlen",
     "paid": "Bezahlt",
     "Paid": "Bezahlt",
+    "Pending": "Ausstehend",
     "unPaid": "Unbezahlt",
     "change_payment": "Zahlungsstatus ändern",
-    "are_sure_payment_status": "Sind Sie sicher, dass Sie die Rechnung als markieren möchten",
+    "are_sure_payment_status": "Sind Sie sicher, dass Sie die Rechnung als '{{paymentStatus}}' kennzeichnen möchten?",
     "notifications": "Benachrichtigungen",
     "remaind_me": "Erinnere mich daran",
     "starts_in": "Beginnt in",
@@ -1350,6 +1367,7 @@
     },
     "address_type": "Bitte wählen Sie den Adresstyp",
     "plan_detail": "Plandetails",
+    "subscription_detail": "Details zum Abonnement",
     "new_plan": "Neuen Plan hinzufügen",
     "yes_button": "Ja",
     "enter_company": "Firmenname eingeben",
@@ -1394,7 +1412,7 @@
     "content_name": "Titel für Offerte",
     "content_text": "Text für Offerte",
     "general_inquery": "Allgemeine Anfrage",
-    "account_assist": "Account Unterstützung ",
+    "account_assist": "Account Support ",
     "payment_issues": "Rechnungs oder Bezahlungs Schwierigkeiten",
     "Technical_support": "Technical Support ",
     "feedback_suggestion": "Anmerkungen oder Vorschläge ",
@@ -1402,10 +1420,10 @@
     "website_feedback": "Website Feedback",
     "complaint": "Beschwerde",
     "other": "Weiteres",
-    "type_message": "Schreiben Sie Ihre Nachricht hier.",
+    "type_message": "Beschreiben Sie Ihr Anliegen",
     "mark_invoice": "Rechnungen automatisch als überfällig markieren",
     "discount": "Rabatt",
-    "update": "Update",
+    "update": "Bearbeiten",
     "mail": "Mail",
     "offer_mail_preview": "E-Mail-Vorschau anbieten",
     "lead_mail_preview": "Lead E-Mail-Vorschau",
@@ -1485,7 +1503,7 @@
       "button": "Speichern"
     },
     "images_modal": {
-      "heading": "Unterstützende Dokumente",
+      "heading": "Zusätzliche Dokumente",
       "img_tab": "Bilder",
       "link_tab": "Links",
       "title": "20 Bilder können hochgeladen werden",
@@ -1565,7 +1583,9 @@
       "back_button": "Zurück",
       "send_via_email": "Per E-Mail senden",
       "send_via_post": "Per Post senden"
-    }
+    },
+    "Contract": "Verträg",
+    "Task": "Aufgabe"
   },
   "offers": {
     "customer_type": "Kundentyp",
@@ -1784,7 +1804,6 @@
       "mar": "Mär",
       "apr": "Apr"
     },
-
     "overview": {
       "main_heading": "Übersicht",
       "subscriber": "Aktive Abonnenten",
@@ -1828,7 +1847,7 @@
         "email": "E-Mail",
         "plans": "Pläne",
         "status": "Status",
-        "login": "Anmelden"
+        "login": "Einloggen"
       },
       "card_content": {
         "main_heading": "Kundendetails",
@@ -1876,7 +1895,11 @@
       "detail_heading": "Pläne Details",
       "add_heading": "Neuen Pläne hinzufügen",
       "plans_name": "Planname",
-
+      "plans_slug": "Plan Schnecke",
+      "currency": "Währung",
+      "trail_enabled": "Spur Aktiviert",
+      "trail_days": "Wandertage",
+      "custom": "Eigener Plan",
       "pricing": "Preisgestaltung monatlich",
       "annually_discount": "Jährlicher Rabatt(%)",
       "number_of_employees": "Anzahl der Mitarbeiter",
@@ -1892,13 +1915,14 @@
       "enable_reports": "Berichte aktivieren",
       "enable_cus": "Anpassung aktivieren",
       "enable_watermark": "Wasserzeichen aktivieren",
-      "enable_api": "API aktivieren"
+      "enable_api": "API aktivieren",
+      "yearly_price": "Jährlicher Preis"
     },
-
     "payment_history": {
       "heading": "Zahlungshistorie",
       "table_headings": {
         "id": "ID",
+        "plan": "Plan",
         "company_name": "Firmenname",
         "owner_name": "Name des Inhabers",
         "plans": "Pläne",
@@ -1908,8 +1932,22 @@
         "status": "Status"
       }
     },
+    "payment_details": {
+      "refID": "Ref ID",
+      "slug": "Slug",
+      "billingCycle": "Abrechnungszyklus",
+      "cardBrand": "Karte Marke",
+      "cardLast4": "Karte Last 4",
+      "companyName": "Name der Firma",
+      "createdAt": "Erstellt am",
+      "hasUsedTrial": "Versuch verwendet",
+      "nextBillingDate": "Nächstes Rechungsdatum",
+      "startDate": "Startdatum",
+      "status": "Status",
+      "trialEndDate": "Enddatum der Studie"
+    },
     "support_requests": {
-      "heading": "Unterstützunganfragen",
+      "heading": "Supportanfragen",
       "table_headings": {
         "id": "ID",
         "customer_name": "Kundenname",
@@ -2062,6 +2100,7 @@
     },
     "add_follow_up": {
       "heading": "Follow-up erstellen",
+      "update_followup_heading": "Follow-up Bearbeiten",
       "select_customer": "Kunden auswählen",
       "title": "Titel eingeben",
       "select_lead": "Anfragen-ID wählen",
@@ -2120,12 +2159,12 @@
       "Additional_details": "Zusätzliche Details"
     },
     "view_all_follow_up_filters": {
-      "all": "All",
+      "all": "Alle",
       "today": "Heute",
       "pending": "Anhängig",
       "overdue": "Überfällig",
       "upcoming": "Demnächst",
-      "complete": "Vollständig"
+      "complete": "Abgeschlossen"
     }
   },
   "dashboard_detail": {
@@ -2186,7 +2225,7 @@
       "all": "Alle",
       "lead": "Anfragen",
       "offer": "Angebote",
-      "contract": "Vertrag",
+      "contract": "Verträg",
       "invoice": "Rechnung",
       "receipt": "Quittung",
       "customer": "Kunde"
@@ -2195,7 +2234,7 @@
   "pdf": {
     "no": "Nr",
     "label_nr_offer": "Angebot ",
-    "label_nr_contract": "Vertrag ",
+    "label_nr_contract": "Verträg ",
     "label_nr_invoice": "Rechnung ",
     "label_nr_receipt": "Quittung ",
     "label_create": "Erstell",
@@ -2257,11 +2296,13 @@
       "diamond": "Diamant",
       "description": "Büro 360 Diamond umfasst 1000 Anfragen, Manager, Berichte und API-Zugang.",
       "request": "Anfragen",
-      "employees": "Mitarbeiter",
+      "employees": "Admin-Konten",
       "accounting": "Buchhaltungsberichte",
-      "customized": "Individuelle E-Mails",
+      "customized": "Anpassbare E-Mails",
       "watermark": "Mit Wasserzeichen",
-      "features": "API-Funktionen"
+      "features": "Kein API-Feature",
+      "plus": "Zzgl",
+      "setup_cost": "Einrichtungskosten:"
     }
   },
   "empty_state": {
@@ -2269,6 +2310,12 @@
     "description": "Hoppla ... diese Informationen sind momentan nicht verfügbar"
   },
   "filters": {
+    "warning": {
+      "warnings": "Mahnung",
+      "warning_1": "Mahnung 1",
+      "warning_2": "Mahnung 2",
+      "warning_3": "Letzte Mahnung"
+    },
     "sort_by": {
       "date": "Datum",
       "latest": "Neueste",
@@ -2371,7 +2418,7 @@
   },
   "payment_method": {
     "Cash": "Bar",
-    "Online": "Online",
+    "Online": "Überweisung",
     "Twint": "Twint"
   },
   "customer_status": {
@@ -2646,7 +2693,6 @@
     "all_day": "Ganztägig",
     "all_day_event": "Ganztägige Veranstaltung",
     "is_contract_task_des": "Möchten Sie eine Aufgabe erstellen?",
-
     "tab_headings": {
       "day": "Tag",
       "week": "Woche",
@@ -2661,6 +2707,46 @@
       "Friday": "Freitag",
       "Saturday": "Samstag",
       "Sunday": "Sonntag"
+    }
+  },
+  "loading_editor": "Editor wird geladen...",
+  "Transaction": {
+    "status": {
+      "FAILED": "Gescheitert",
+      "FULFILL": "Erfüllen Sie",
+      "DECLINE": "Ablehnen"
+    },
+    "paymentChannel": {
+      "transfer": "Übertragung",
+      "online": "Online"
+    }
+  },
+  "Subscription": {
+    "status": {
+      "trial": "Versuch",
+      "pending": "Versuch",
+      "active": "Aktiv",
+      "paused": "Pausiert",
+      "suspended": "Ausgesetzt",
+      "canceled": "Abgebrochen",
+      "expired": "Abgelaufen"
+    },
+    "billingCycle": {
+      "monthly": "Monatlich",
+      "yearly": "Jährlich"
+    }
+  },
+  "payments": {
+    "heading": "Zahlungen",
+    "payment_failed": "Zahlung fehlgeschlagen",
+    "something_went_wrong": "Ups! Etwas ist schief gelaufen",
+    "payment_failed_description": "Ihre Zahlung konnte nicht abgeschlossen werden. Bitte überprüfen Sie noch einmal Ihre Zahlungsangaben oder verwenden Sie eine andere Zahlungsmethode. Wenn Sie Fragen haben, wenden Sie sich bitte an unser Support-Team unter ",
+    "payment_successful": "Zahlung erfolgreich",
+    "payment_successful_description": "Ihre Zahlung wurde erfolgreich bearbeitet. Eine Quittung wurde an Ihre E-Mail-Adresse gesendet. Wenn Sie Fragen haben, wenden Sie sich bitte an unser Support-Team unter ",
+    "try_again": "Bitte versuchen Sie es erneut",
+    "go_to_payments": "Weiter",
+    "empty": {
+      "title": "Keine Zahlung gefunden"
     }
   }
 }

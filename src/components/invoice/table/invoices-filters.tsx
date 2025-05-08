@@ -20,7 +20,7 @@ export default function InvoicesFilters({
   handleFilterChange: (value: FilterType) => void;
 }) {
   const router = useRouter();
-  const { sort, noteType } = router.query as any;
+  const { sort, noteType, remindersCount } = router.query as any;
   const { t: translate } = useTranslation();
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputValue, setInputValue] = useState<string>("");
@@ -68,6 +68,7 @@ export default function InvoicesFilters({
           {
             pathname: router.pathname,
             query: {
+              ...router.query,
               status:
                 newStatus && newStatus.length > 0
                   ? newStatus.join(",")
@@ -86,6 +87,7 @@ export default function InvoicesFilters({
           {
             pathname: router.pathname,
             query: {
+              ...router.query,
               status:
                 newStatus && newStatus.length > 0
                   ? newStatus.join(",")
@@ -190,6 +192,30 @@ export default function InvoicesFilters({
       return updatedFilter;
     });
   };
+  const hanldeWarningChange = (value?: string) => {
+    const updatedQuery = { ...router.query };
+
+    if (value === "None") {
+      delete updatedQuery.remindersCount;
+    } else {
+      updatedQuery.remindersCount = String(value);
+    }
+
+    router.push(
+      {
+        pathname: router.pathname,
+        query: updatedQuery,
+      },
+      undefined,
+      { shallow: false }
+    );
+
+    setFilter((prev: FilterType) => {
+      const updatedFilter = { ...prev, ["warning"]: value };
+      handleFilterChange(updatedFilter);
+      return updatedFilter;
+    });
+  };
 
   const handleNoteType = (value: string | undefined) => {
     const updatedQuery: { [key: string]: string | string[] | undefined } = {
@@ -248,6 +274,30 @@ export default function InvoicesFilters({
           textClassName="w-[177px]"
         />
 
+        <SelectField
+          handleChange={(value) => hanldeWarningChange(value)}
+          value={remindersCount || "None"}
+          options={[
+            {
+              label: "filters.warning.warnings",
+              value: "None",
+            },
+            {
+              label: "filters.warning.warning_1",
+              value: "1",
+            },
+            {
+              label: "filters.warning.warning_2",
+              value: "2",
+            },
+            {
+              label: "filters.warning.warning_3",
+              value: "3",
+            },
+          ]}
+          containerClassName="w-[170px]"
+          labelClassName="w-[170px]"
+        />
         <SelectField
           handleChange={(value) => hanldeSortChange(value)}
           value={sort || "None"}

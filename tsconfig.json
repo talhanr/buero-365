@@ -16,10 +16,15 @@
     "paths": {
       "@/*": ["./src/*"],
       "@ckeditor/*": ["./node_modules/@ckeditor/*"]
-
     },
-    "downlevelIteration": true,
+    "downlevelIteration": true
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "src/components/contract/table/dumm.jsx", "src/components/leads/details/custom-lead.jsx"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    "src/components/contract/table/dumm.jsx",
+    "src/components/leads/details/custom-lead.jsx"
+, "envConfig.js", "next.config.js"  ],
   "exclude": ["node_modules"]
 }

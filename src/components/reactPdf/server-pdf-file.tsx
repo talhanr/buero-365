@@ -150,6 +150,5 @@ export const ServerPdf = ({
 const styles = StyleSheet.create({
   body: {
     paddingBottom: 100,
-    // fontFamily: "Poppins",
   },
 });

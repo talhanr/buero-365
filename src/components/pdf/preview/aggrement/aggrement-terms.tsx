@@ -4,10 +4,10 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { useTranslation } from "next-i18next";
 
-const CustomCKEditor = dynamic(
-  () => import("@/base-components/ui/editor/ck-editor"),
-  { ssr: false }
-);
+// const CustomCKEditor = dynamic(
+//   () => import("@/base-components/ui/editor/ckeditor-updated-build/"),
+//   { ssr: false }
+// );
 
 export const AggrementTerms = ({
   aggrementDetails,
@@ -70,12 +70,12 @@ export const AggrementTerms = ({
             </div>
           ) : (
             <div className="mb-4">
-              <CustomCKEditor
+              {/* <CustomCKEditor
                 data={editedText}
                 onChange={(event, editor) => {
                   setEditedText(editor.getData());
                 }}
-              />
+              /> */}
               <div className="flex gap-[19px] justify-end mt-4">
                 <button
                   onClick={handleCancelClick}

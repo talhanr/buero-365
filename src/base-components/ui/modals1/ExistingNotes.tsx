@@ -1,5 +1,5 @@
 import Image from "next/image";
-import React from "react";
+import React, { useMemo } from "react";
 import { BaseModal } from "@/base-components/ui/modals/base-modal";
 import crossIcon from "@/assets/svgs/cross_icon.svg";
 import { Lead } from "@/types/leads";
@@ -47,6 +47,15 @@ const ExistingNotes = ({
   const { notes, loading } = useAppSelector((state) => state.note);
   const { id, refID, name, heading } = useAppSelector(
     (state) => state.global.modal.data
+  );
+
+  const sortedNotes = useMemo(
+    () =>
+      [...(notes || [])].sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      ),
+    [notes]
   );
 
   return (
@@ -97,7 +106,7 @@ const ExistingNotes = ({
 
         {!loading && notes && notes?.length > 0 && (
           <div className="h-[550px] overflow-y-auto overflow-x-hidden">
-            {notes?.map((item, key) => (
+            {sortedNotes.map((item, key) => (
               <div
                 className={`mb-[10px] ${
                   notes?.length - 1 !== key && "border-b-[1px] border-lightGray"

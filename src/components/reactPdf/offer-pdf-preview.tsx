@@ -127,14 +127,7 @@ const OfferPdfPreview = ({
                 isDiscount={isDiscount}
               />
             ))}
-            {/* {(isDiscount || serviceItemFooter?.isDiscount) && (
-              <ServiceTableDiscountRow
-                {...disscountTableRow}
-                key={Math.random()}
-                pagebreak={true}
-                isDiscount={isDiscount}
-              />
-            )} */}
+
             <OfferServicesTotalAmount
               {...serviceItemFooter}
               systemSettings={systemSetting}

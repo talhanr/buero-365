@@ -105,14 +105,7 @@ export const QRCode = ({ acknowledgementSlip, payableTo }: Partial<qrCode>) => {
             <Text style={styles.infoText}>
               {acknowledgementSlip?.accountDetails?.street}
             </Text>
-            {/* <View style={styles.additionalInfo}>
-              <Text style={styles.additionalInfoText}>
-                Zusätzliche Informationen
-              </Text>
-              <Text style={styles.additionalInfoText}>
-                {bank.referenceNumber}
-              </Text>
-            </View> */}
+
             <View style={{ marginTop: 36 }}>
               <Text style={styles.infoTitleText}>Zahlbar durch</Text>
               <Text style={styles.infoText}>

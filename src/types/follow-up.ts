@@ -20,6 +20,7 @@ export interface FollowUps {
   completeRemarks: string;
   createdAt: string;
   refID: string;
+  type: string
 }
 export interface TableDataFollowUps {
   id: string;
@@ -45,6 +46,7 @@ export interface FollowUpsTable {
   currentPageRows: FollowUps[];
   handleFollowUpsDetails: (id: string) => void;
   handleFollowUpsDelete: (id: string) => void;
+  handleFollowUpUpdate: (id: string) => void;
 }
 
 // interface for all customers
@@ -94,6 +96,7 @@ export interface AddFollowUpProps {
   handleFollowUps: () => void;
   handleAllCustomers: () => void;
   handleAllLeads: () => void;
+  isUpdate?: boolean
 }
 
 export interface AllCustomersProps {
@@ -114,6 +117,8 @@ export interface FollowUpCustomersDetailsProps {
 export interface FollowUpsProps {
   onClose: () => void;
   handleFollowUpsDetails: (id: string) => void;
+  handleFollowUpUpdate: (id: string) => void;
+
 }
 
 export interface AddPostPonedNoteProps {
@@ -140,10 +145,12 @@ export interface FollowUpDetailsProps {
     neutral: boolean;
   };
   followUpDetails: FollowUps;
+  handleFollowUpUpdate: (id:string) => void;
 }
 
 export interface FollowUpsTableProps {
   handleFollowUpsDetails: (id: string) => void;
+  handleFollowUpUpdate: (id: string) => void;
 }
 
 export interface AllLeadsTableProps {
@@ -152,3 +159,5 @@ export interface AllLeadsTableProps {
 export interface AllCustomersTableProps {
   handleCustomerDetail: () => void;
 }
+
+

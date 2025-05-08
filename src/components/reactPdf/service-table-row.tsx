@@ -16,7 +16,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     maxWidth: 531,
     width: "100%",
-    // columnGap: 3,
   },
   descriptionTextTitle: {
     color: "#000",
@@ -53,7 +52,6 @@ export const ServiceTableRow = ({
   description,
   price,
   serviceTitle,
-  serviceType,
   totalPrice,
   pagebreak,
   unit,

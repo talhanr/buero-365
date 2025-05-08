@@ -34,6 +34,37 @@ export const useOutsideClick = <T extends HTMLElement = HTMLElement>(
   return ref;
 };
 
+export const useClickOutsideWithViewportCheck = <T extends HTMLElement = HTMLElement>(
+  callback: ButtonClickFunction
+): React.RefObject<T> => {
+  const ref = useRef<T>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (!ref.current) return;
+      const modalRect = ref.current.getBoundingClientRect();
+      const { clientX: x, clientY: y } = event;
+      
+      const isInsideModal =
+      x >= modalRect.left &&
+      x <= modalRect.right &&
+      y >= modalRect.top &&
+      y <= modalRect.bottom;
+      
+      if (!isInsideModal) {
+        callback(); 
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [callback]);
+
+  return ref;
+};
+
 export const useDeepCompareMemoize = (value: any) => {
   const ref = useRef();
 
@@ -332,8 +363,8 @@ export const useEmptyStates = (
   const isEmpty: EmptyStateType = isLoading
     ? EmptyStateType.loading
     : condition
-    ? EmptyStateType.hasData
-    : EmptyStateType.hasNoData;
+      ? EmptyStateType.hasData
+      : EmptyStateType.hasNoData;
 
   const lookup = {
     [EmptyStateType.hasData]: CurrentComponent,
@@ -359,8 +390,8 @@ export const useAdminEmptyStates = (
   const isEmpty: EmptyStateType = isLoading
     ? EmptyStateType.loading
     : condition
-    ? EmptyStateType.hasData
-    : EmptyStateType.hasNoData;
+      ? EmptyStateType.hasData
+      : EmptyStateType.hasNoData;
 
   const lookup = {
     [EmptyStateType.hasData]: CurrentComponent,

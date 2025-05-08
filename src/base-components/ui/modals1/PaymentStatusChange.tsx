@@ -3,6 +3,7 @@ import { BaseModal } from "../modals/base-modal";
 import crossIcon from "@/assets/svgs/cross_icon.svg";
 import { useAppSelector } from "@/hooks/useRedux";
 import { Button } from "../button/button";
+import { useTranslation } from "next-i18next";
 
 export interface PaymentStatusModalProps {
   onClose: () => void;
@@ -17,10 +18,15 @@ export const PaymentStatusChange = ({
   heading,
   onPaidDate,
 }: PaymentStatusModalProps) => {
+  const { t: translate } = useTranslation();
   const { id, status } = useAppSelector((state) => state.global.modal.data);
   const { loading } = useAppSelector((state) => state.invoice);
 
   const newStatus = status === "Pending" ? "Paid" : "Pending";
+
+  const handlePaid = () => {
+    onPaidDate(id, newStatus);
+  };
 
   return (
     <BaseModal
@@ -39,8 +45,9 @@ export const PaymentStatusChange = ({
         </p>
 
         <p className="text-base font-medium text-gray text-center my-[26px]">
-          {translate("common.are_sure_payment_status")} '
-          {translate(`common.${newStatus}`)}'?
+          {translate("common.are_sure_payment_status", {
+            paymentStatus: translate(`common.${newStatus}`),
+          })}
         </p>
 
         <div className="flex gap-[33px] mb-[38px]">
@@ -52,7 +59,7 @@ export const PaymentStatusChange = ({
           </button>
 
           <Button
-            onClick={() => onPaidDate(id, newStatus)}
+            onClick={handlePaid}
             className="!h-[50px] w-[120px] !text-[#fff] bg-[#45C769] rounded-md hover:bg-buttonHover"
             text={translate("common.yes")}
             id="status change"

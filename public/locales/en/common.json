@@ -189,6 +189,7 @@
     "value_max": "value_max",
     "value_min": "{0} Minimum {1} ",
     "employee_creation_limit_reached": "You are running out of your plan!",
+    "subscription_already_exist": "Subscription already exist",
     "mixed": {
       "required": "This is required field",
       "oneOf": "Password must match",
@@ -304,7 +305,8 @@
       "plans": "Plans",
       "payments": "Payments",
       "support_requests": "Support",
-      "Settings": "Settings"
+      "Settings": "Settings",
+      "subscription": "Subscription"
     },
     "agent": {
       "dashboard": "Dashboard",
@@ -339,14 +341,12 @@
       "type": "Customer Type",
       "edit": "Edit"
     },
-
     "card_content": {
       "heading": "Customers Details",
       "customer_id": "Customer ID",
       "created_by": "Created by",
       "created_date": "Created Date"
     },
-
     "details": {
       "add_customer_heading": "Add new Customer",
       "heading": "Customer Details",
@@ -366,14 +366,12 @@
       "company_name": "Company Name",
       "save_button": "Save"
     },
-
     "add_customer_placeholders": {
       "name": "Please Enter Your Name",
       "email": "Please Enter Your Email Address",
       "street": "Please Enter Street Number",
       "post_code": "Please Enter Your Post Code + City"
     },
-
     "side_bar_details": {
       "heading": "Details",
       "lead_id": "Lead ID",
@@ -382,13 +380,11 @@
       "lead_status": "Lead Status",
       "lead_expire": "Lead Expire"
     },
-
     "customer_cretaed_modal": {
       "main_heading": "Customer Created Successful ",
       "sub_heading": "Thanks for creating Customer we are happy to have you. ",
       "button": "Done"
     },
-
     "are_you_sure_modal": {
       "main_heading": "Are You Sure",
       "sub_heading": "You want to leave this page without saving changes.",
@@ -605,7 +601,6 @@
       "description": "",
       "allowed_domain": "Allowed Domain",
       "security_token": "Security Token",
-
       "tabs_tax": {
         "no_tax": "No Tax",
         "inclusive_tax": "Inclusive Tax",
@@ -622,7 +617,6 @@
     "templates": {
       "heading": "Current PDF Design Templates",
       "change_button": "Change",
-
       "first_col_heading": {
         "heading": "First Column",
         "company_name": "Company Name",
@@ -661,7 +655,7 @@
     "billing": {
       "heading": "Current Plan",
       "payment_method": "Payment Method",
-      "next_renew": "Next Renew 24 september 2018",
+      "next_renew": "Next Renew ",
       "card_type": "Visa",
       "package_name": "Silver",
       "package_description": "Büro 360 Silver includes reports, requests, simplicity, and affordability.",
@@ -672,17 +666,21 @@
         "customize_email": "Customize Email",
         "watermark": "With Watermark",
         "features": "API Features",
-        "change_button": "Change Membership"
+        "change_button": "Change Membership",
+        "included": "Included",
+        "not_included": "Not Included",
+        "monthly": "Monthly",
+        "yearly": "Yearly"
       },
       "payment_history": {
         "main_heading": "Payment History",
-        "setting": "Setting",
+        "setting": "Transaction ID",
         "amount": "Amount",
         "date": "Date",
         "status": "Status"
       },
       "upgrade_card": {
-        "heading": "Upgrade To Gold Membership!",
+        "heading": "Upgrade Membership!",
         "description": "You can use any of the given package on one month free trail.",
         "button": "Upgrade"
       },
@@ -1260,7 +1258,9 @@
       "offer_ID": "Enter Offer ID",
       "are_you_delete": "Are you sure you want to delete this Offer?",
       "delete_note": "Are you sure you want to delete this Note?",
-      "offer_created": "Operation Successful",
+      "offer_created": "Success!",
+      "invoice_mark_as_paid_heading": "Payment Recorded Successfull.",
+      "invoice_mark_as_paid_description": "The invoice was saved as paid.",
       "offer_created_des": "Thanks for updating offer we are happy to have you.",
       "record_update_des": "Thanks for updating record we are happy to have you.",
       "lead_created_des": "Thanks for creating Lead we are happy to have you.",
@@ -1281,7 +1281,16 @@
       "images_updated_des": "Images updated successfully! ",
       "task_created_successfully": "Task created successfully",
       "task_updated_successfully": "Task updated successfully",
-      "task_deleted_successfully": "Task deleted successfully"
+      "task_deleted_successfully": "Task deleted successfully",
+      "subs_updated": "Operation Successful",
+      "subs_updated_des": "Thanks for updating subscription we are happy to have you.",
+      "subs_add_des": "Thanks for subscription we are happy to have you.",
+      "lead_status_changed_heading": "Request status changed",
+      "lead_status_description": "The request status was successfully updated to {{leadStatus}}.",
+      "invoice_status_changed_heading": "Invoice status changed",
+      "invoice_status_description": "The invoice has been saved as {{invoiceStatus}}.",
+      "invoice_payment_status_description": "The payment type has been changed to {{paymentType}}.",
+      "invoice_created_success": "Invoice was created successfully"
     },
     "no_matched_data": "No data found",
     "noQueryMsg": "Try searching for titles and descriptions.",
@@ -1294,13 +1303,15 @@
     "no_customer_found": "No customer found",
     "paid_invoice": "Invoice was successfully marked as paid",
     "paid_invoice_date": "Select the paid date of invoice",
+    "when_was_invoice_paid": "When was the invoice paid?",
     "enter_location": "Enter location",
     "pay": "Pay",
     "paid": "Paid",
     "Paid": "Paid",
+    "Pending": "Pending",
     "unPaid": "Unpaid",
     "change_payment": "Change payment status",
-    "are_sure_payment_status": "Are you sure you want to mark the invoice as",
+    "are_sure_payment_status": "Are you sure you want to mark the invoice as '{{paymentStatus}}'",
     "notifications": "Notifications",
     "remaind_me": "Remind me in",
     "starts_in": "Starts in",
@@ -1356,6 +1367,7 @@
     },
     "address_type": "Please Select Address Type",
     "plan_detail": "Plan Details",
+    "subscription_detail": "Subscription Details",
     "new_plan": "Add new Plan",
     "yes_button": "Yes",
     "enter_company": "Enter Company Name",
@@ -1395,7 +1407,7 @@
     "upload_link": "Upload your link here",
     "time": "Time",
     "at": "At",
-    "clock": "o,cklock",
+    "clock": "o,clock",
     "editor_placeholder": "Insert your text here",
     "content_name": "Title for offer",
     "content_text": "Text for offer",
@@ -1571,7 +1583,9 @@
       "back_button": "Back",
       "send_via_email": "Send via Email",
       "send_via_post": "Send via Post"
-    }
+    },
+    "Contract": "Contract",
+    "Task": "Task"
   },
   "offers": {
     "customer_type": "Customer Type",
@@ -1881,6 +1895,11 @@
       "detail_heading": "Plan Details",
       "add_heading": "Add new plan",
       "plans_name": "Plan Name",
+      "plans_slug": "Plan Slug",
+      "currency": "Currency",
+      "trail_enabled": "Trail Enabled",
+      "trail_days": "Trail Days",
+      "custom": "Custom Plan",
       "pricing": "Pricing Monthly",
       "annually_discount": "Annually Discount(%)",
       "number_of_employees": "No of employees",
@@ -1896,12 +1915,14 @@
       "enable_reports": "Enable Reports",
       "enable_cus": "Enable Customization",
       "enable_watermark": "Enable Watermark",
-      "enable_api": "Enable Api"
+      "enable_api": "Enable Api",
+      "yearly_price": "Yearly Price"
     },
     "payment_history": {
       "heading": "Payment History",
       "table_headings": {
         "id": "ID",
+        "plan": "Plan",
         "company_name": "Company Name",
         "owner_name": "Owner Name",
         "plans": "Plans",
@@ -1910,6 +1931,20 @@
         "subscribed_at": "Subscribed at",
         "status": "Status"
       }
+    },
+    "payment_details": {
+      "refID": "Ref ID",
+      "slug": "Slug",
+      "billingCycle": "Billing Cycle",
+      "cardBrand": "Card Brand",
+      "cardLast4": "Card Last 4",
+      "companyName": "Company Name",
+      "createdAt": "Created At",
+      "hasUsedTrial": "Trial Used",
+      "nextBillingDate": "Next Billing Date",
+      "startDate": "Start Date",
+      "status": "Status",
+      "trialEndDate": "Trial End Date"
     },
     "support_requests": {
       "heading": "Support Request",
@@ -2065,6 +2100,7 @@
     },
     "add_follow_up": {
       "heading": "Add Follow up",
+      "update_followup_heading": "Update Follow up",
       "select_customer": "Select Customer",
       "title": "Enter Title",
       "select_lead": "Select Lead",
@@ -2166,7 +2202,6 @@
       "contracts": "Contracts",
       "sales": "Sales"
     },
-
     "cards_status": {
       "open": "Open",
       "close": "Close",
@@ -2260,12 +2295,14 @@
       "gold": "Gold",
       "diamond": "Diamond",
       "description": "Büro 360 Diamond includes 1000 requests, managers, reports and API access.",
-      "request": "Requests",
-      "employees": "Employees",
-      "accounting": "Accounting Reports",
-      "customized": "Customized Emails",
-      "watermark": "With Watermark",
-      "features": "API Features"
+      "request": "Inquiries",
+      "employees": "Admin accounts",
+      "accounting": "Accounting report",
+      "customized": "Customizable E-mails",
+      "watermark": "With watermark",
+      "features": "No API feature",
+      "plus": "Plus",
+      "setup_cost": "Setup Costs:"
     }
   },
   "empty_state": {
@@ -2273,6 +2310,12 @@
     "description": "Whoops ... this information is not avilable for a moment"
   },
   "filters": {
+    "warning": {
+      "warnings": "Remainder",
+      "warning_1": "Remainder 1",
+      "warning_2": "Remainder 2",
+      "warning_3": "Last Remainder"
+    },
     "sort_by": {
       "date": "Date",
       "latest": "Latest",
@@ -2499,7 +2542,6 @@
     "your": "Your",
     "team": "Team"
   },
-
   "agent": {
     "main_heading": "Submit Appointment Reports",
     "contact_detail_heading": "Contact Details",
@@ -2633,7 +2675,6 @@
       "Intern": "Intern"
     }
   },
-
   "calendar": {
     "ends_text": "ends",
     "more_text": "more",
@@ -2652,7 +2693,6 @@
     "all_day": "All-Day",
     "all_day_event": "All-day event",
     "is_contract_task_des": "Would you like to create a task?",
-
     "tab_headings": {
       "day": "Day",
       "week": "Week",
@@ -2667,6 +2707,46 @@
       "Friday": "Friday",
       "Saturday": "Saturday",
       "Sunday": "Sunday"
+    }
+  },
+  "loading_editor": "Loading Editor...",
+  "Transaction": {
+    "status": {
+      "FAILED": "Failed",
+      "FULFILL": "Fulfill",
+      "DECLINE": "Decline"
+    },
+    "paymentChannel": {
+      "transfer": "Transfer",
+      "online": "Online"
+    }
+  },
+  "Subscription": {
+    "status": {
+      "trial": "Trial",
+      "pending": "Pending",
+      "active": "Active",
+      "paused": "Paused",
+      "suspended": "Suspended",
+      "canceled": "Canceled",
+      "expired": "Expired"
+    },
+    "billingCycle": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    }
+  },
+  "payments": {
+    "heading": "Payments",
+    "payment_failed": "Payment Failed",
+    "something_went_wrong": "Oops! Something Went Wrong",
+    "payment_failed_description": "Your payment could not be completed. Please double-check your payment details or use a different payment method. If you have any questions, please contact our support team at",
+    "payment_successful": "Payment Successful",
+    "payment_successful_description": "Your payment has been processed successfully. A receipt has been sent to your email address. If you have any questions, please contact our support team at",
+    "try_again": "Please try again",
+    "go_to_payments": "Continue",
+    "empty": {
+      "title": "No payment found"
     }
   }
 }

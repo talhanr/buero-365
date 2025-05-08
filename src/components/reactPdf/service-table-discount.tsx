@@ -25,7 +25,6 @@ const styles = StyleSheet.create({
     fontWeight: 500,
     // fontStyle: "medium",
     width: 135,
-    // marginRight: 5,
   },
   descriptionText: {
     color: "#000",
@@ -33,7 +32,6 @@ const styles = StyleSheet.create({
     fontWeight: 500,
     // fontStyle: "medium",
     width: 180,
-    // marginRight: 5,
   },
   priceHeader: {
     flexDirection: "row",
@@ -84,8 +82,6 @@ export const ServiceTableDiscountRow = ({
   description,
   price,
   serviceTitle,
-  serviceType,
-  totalPrice,
   pagebreak,
   unit,
   discount,

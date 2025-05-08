@@ -976,7 +976,8 @@ export type GeneratePlansFormField = (
   loader: boolean,
   isUpdate: boolean,
   handleUpdateCancel: () => void,
-  control?: Control<FieldValues>
+  control?: Control<FieldValues>,
+  isTrailEnabled?: boolean
 ) => FormField[];
 
 // follow-up formfield
@@ -1163,6 +1164,7 @@ export interface FilterType {
   isOfferCreated?: boolean;
   isTaskCreated?: boolean;
   today?: string;
+  remindersCount?: string;
 }
 
 export interface MoreFilterType {
@@ -1246,6 +1248,7 @@ export interface ProductItemFooterProps {
   paidDate?: string;
   isBreakPage?: boolean;
   payments?: PaymentsDataType[];
+  roundingDifference?: number
 }
 
 export interface ContactDetailsProps {

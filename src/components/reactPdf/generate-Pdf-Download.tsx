@@ -24,30 +24,37 @@ Font.register({
   fonts: [
     {
       src: "/assets/fonts/Poppins-Thin.ttf",
+      // fontStyle: "thin",
       fontWeight: 100,
     },
     {
       src: "/assets/fonts/PoppinsRegular.ttf",
+      // fontStyle: "normal",
       fontWeight: 400,
     },
     {
       src: "/assets/fonts/Poppins-Medium.ttf",
+      // fontStyle: "medium",
       fontWeight: 500,
     },
     {
       src: "/assets/fonts/Poppins-Light.ttf",
+      // fontStyle: "light",
       fontWeight: 300,
     },
     {
       src: "/assets/fonts/Poppins-SemiBold.ttf",
+      // fontStyle: "semibold",
       fontWeight: 600,
     },
     {
       src: "/assets/fonts/Poppins-Bold.ttf",
+      // fontStyle: "bold",
       fontWeight: 700,
     },
     {
       src: "/assets/fonts/Poppins-Black.ttf",
+      // fontStyle: "black",
       fontWeight: 800,
     },
   ],
@@ -60,8 +67,6 @@ const PdfDownload = ({
   pdfFile,
   setPdfFile,
   fileName,
-  qrCode: remotePdfFile,
-  systemSetting,
 }: PdfPreviewProps) => {
   const headerDetails = data?.headerDetails;
   const { address, header, workDates } = data?.movingDetails || {};
@@ -116,7 +121,6 @@ const PdfDownload = ({
               />
             </Page>
 
-            {/* Additional details */}
             <Page style={styles.body}>
               <Header {...headerDetails} />
               <View

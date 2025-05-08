@@ -4,7 +4,6 @@ import { StyleSheet } from "@react-pdf/renderer";
 const styles = StyleSheet.create({
   headerContainer: {
     width: 555,
-    // backgroundColor: bgColor ? bgColor : "#40506A",
     paddingVertical: 8,
     borderRadius: 4,
     marginBottom: 12,

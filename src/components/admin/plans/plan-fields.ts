@@ -7,7 +7,8 @@ export const planDetailsFormField: GeneratePlansFormField = (
   loading,
   isUpdate,
   handleUpdateCancel,
-  control
+  control,
+  isTrailEnabled
 ) => {
   const { t: translate } = useTranslation();
 
@@ -38,6 +39,152 @@ export const planDetailsFormField: GeneratePlansFormField = (
               disabled: isUpdate,
             },
           },
+          {
+            containerClass: "mb-0",
+            label: {
+              text: `${translate("admin.plan_details.plans_slug")}`,
+              htmlFor: "slug",
+              className: "mb-[10px]",
+            },
+            field: {
+              type: Field.input,
+              className: "!p-4 !border-[#BFBFBF] focus:!border-primary",
+              inputType: "text",
+              id: "slug",
+              name: "slug",
+              placeholder: "",
+              register,
+            },
+          },
+          {
+            containerClass: "mb-0",
+            label: {
+              text: `${translate("admin.plan_details.currency")}`,
+              htmlFor: "currency",
+              className: "mb-[10px]",
+            },
+            field: {
+              type: Field.select,
+              className: "!p-4 !border-[#BFBFBF] focus:!border-primary",
+              id: "currency",
+              name: "currency",
+              disabled: isUpdate,
+              options: [
+                {
+                  value: "CHF",
+                  label: `CHF`,
+                },
+              ],
+              control,
+
+            },
+          },
+          {
+            containerClass: "mb-0",
+            label: {
+              text: `${translate("admin.plan_details.trail_enabled")}`,
+              htmlFor: "watermark",
+            },
+
+            field: {
+              type: Field.div,
+              id: "check",
+              className:
+                "flex justify-between items-center py-3 !px-4 border rounded-lg !border-[#BFBFBF] focus:!border-primary bg-white",
+              children: [
+                {
+                  field: {
+                    type: Field.span,
+                    id: "test",
+                    name: "isTrialEnabled",
+                    text: `${translate("admin.plan_details.trail_enabled")}`,
+                    containerClassName: "mb-0",
+                  },
+                },
+                {
+                  field: {
+                    type: Field.checkbox,
+                    className: "",
+                    id: "isTrialEnabled",
+                    name: "isTrialEnabled",
+                    register,
+                    description: "",
+                  },
+                },
+              ],
+            },
+          },
+          {
+            containerClass: "mb-0",
+            label: {
+              text: `${translate("admin.plan_details.custom")}`,
+              htmlFor: "isCustom",
+            },
+
+            field: {
+              type: Field.div,
+              id: "check",
+              className:
+                "flex justify-between items-center py-3 !px-4 border rounded-lg !border-[#BFBFBF] focus:!border-primary bg-white",
+              children: [
+                {
+                  field: {
+                    type: Field.span,
+                    id: "test",
+                    name: "isCustom",
+                    text: `${translate("admin.plan_details.custom")}`,
+                    containerClassName: "mb-0",
+                  },
+                },
+                {
+                  field: {
+                    type: Field.checkbox,
+                    className: "",
+                    id: "isCustom",
+                    name: "isCustom",
+                    register,
+                    description: "",
+                  },
+                },
+              ],
+            },
+          },
+          isTrailEnabled && {
+            containerClass: "mb-0",
+            label: {
+              text: `${translate("admin.plan_details.trail_days")}`,
+              htmlFor: "trialDays",
+              className: "mb-[10px]",
+            },
+            field: {
+              type: Field.input,
+              className: "!p-4 !border-[#BFBFBF] focus:!border-primary",
+              inputType: "text",
+              id: "trialDays",
+              name: "trialDays",
+              placeholder: "",
+              register,
+              disabled: isUpdate,
+            },
+          } || {
+            containerClass: "mb-0 hidden",
+            label: {
+              text: `${translate("admin.plan_details.trail_days")}`,
+              htmlFor: "trialDays",
+              className: "mb-[10px]",
+            },
+            field: {
+              type: Field.input,
+              className: "!p-4 !border-[#BFBFBF] focus:!border-primary",
+              inputType: "text",
+              id: "trialDays",
+              name: "trialDays",
+              placeholder: "",
+              register,
+              disabled: isUpdate,
+            },
+          },
+
           {
             containerClass: "mb-0",
             label: {
@@ -84,7 +231,7 @@ export const planDetailsFormField: GeneratePlansFormField = (
             field: {
               type: Field.input,
               className: "!p-4 !border-[#BFBFBF] focus:!border-primary",
-              inputType: "number",
+              inputType: "text",
               id: "numberOfEmployees",
               name: "numberOfEmployees",
               placeholder: "",
@@ -289,6 +436,7 @@ export const planDetailsFormField: GeneratePlansFormField = (
               ],
             },
           },
+
         ],
       },
     },
@@ -297,9 +445,8 @@ export const planDetailsFormField: GeneratePlansFormField = (
       field: {
         type: Field.div,
         id: "div-field",
-        className: `flex items-center justify-end space-x-5 mt-8 pb-6 ${
-          isUpdate && "hidden"
-        }`,
+        className: `flex items-center justify-end space-x-5 mt-8 pb-6 ${isUpdate && "hidden"
+          }`,
         children: [
           {
             containerClass: "mb-0",
@@ -309,9 +456,8 @@ export const planDetailsFormField: GeneratePlansFormField = (
               text: `${translate("admin.plan_details.back_button")}`,
               inputType: "button",
               onClick: handleUpdateCancel,
-              className: `px-4 py-[10px] min-w-[92px] w-fit font-medium border border-[#C7C7C7] hover:bg-none bg-white text-dark ${
-                isUpdate && "hidden"
-              }`,
+              className: `px-4 py-[10px] min-w-[92px] w-fit font-medium border border-[#C7C7C7] hover:bg-none bg-white text-dark ${isUpdate && "hidden"
+                }`,
             },
           },
           {
@@ -321,9 +467,8 @@ export const planDetailsFormField: GeneratePlansFormField = (
               id: "button",
               text: `${translate("admin.plan_details.save_button")}`,
               inputType: "submit",
-              className: `px-4 min-w-[152px] w-fit hover:bg-none ${
-                isUpdate && "hidden"
-              }`,
+              className: `px-4 min-w-[152px] w-fit hover:bg-none ${isUpdate && "hidden"
+                }`,
               loading,
             },
           },

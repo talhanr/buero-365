@@ -59,7 +59,6 @@ const styles = StyleSheet.create({
 });
 
 export const Footer = ({
-  documentDetails,
   emailTemplateSettings,
   templateSettings,
 }: PdfPreviewFooterProps) => {
@@ -230,6 +229,14 @@ export const Footer = ({
           {isC4Row5 && <Text style={styles.footerText}>{c4Row5}</Text>}
         </View>
       )}
+      <Text
+        style={{
+          ...styles.footerText,
+          marginBottom: 4,
+          alignSelf: "flex-end",
+        }}
+        render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`}
+      ></Text>
     </View>
   );
 };
