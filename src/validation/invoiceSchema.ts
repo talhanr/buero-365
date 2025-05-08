@@ -217,8 +217,10 @@ export const generateCreateInvoiceServiceDetailsValidation = (
     [CreateInvoiceServiceOfferDetails.discountDiscription]: yup
       .string()
       .when("isDiscount", {
-        is: (isDiscount: boolean) => isDiscount,
-        then: () => yup.string().notRequired(),
+        is: true,
+        then: (schema) =>
+          schema.required(translate("validationMessages.required")),
+        otherwise: (schema) => schema.notRequired(),
       }),
     [CreateInvoiceServiceOfferDetails.isDiscount]: yup
       .boolean()
@@ -230,15 +232,18 @@ export const generateCreateInvoiceServiceDetailsValidation = (
     [CreateInvoiceServiceOfferDetails.discountType]: yup
       .boolean()
       .when("isDiscount", {
-        is: (isDiscount: boolean) => isDiscount,
-        then: () => yup.boolean().notRequired(),
+        is: true,
+        then: (schema) =>
+          schema.required(translate("validationMessages.required")),
+        otherwise: (schema) => schema.notRequired(),
       }),
     [CreateInvoiceServiceOfferDetails.discountAmount]: yup
       .mixed()
       .when("isDiscount", {
-        is: (isDiscount: boolean) => isDiscount,
-        then: () =>
-          yup.mixed().required(translate("validationMessages.required")),
+        is: true,
+        then: (schema) =>
+          schema.required(translate("validationMessages.required")),
+        otherwise: (schema) => schema.notRequired(),
       }),
     [CreateInvoiceServiceOfferDetails.taxAmount]: yup.number().notRequired(),
     [CreateInvoiceServiceOfferDetails.taxType]: yup.boolean().when("isTax", {

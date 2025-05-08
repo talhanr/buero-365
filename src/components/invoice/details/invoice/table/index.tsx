@@ -14,9 +14,8 @@ export default function InvoiceDetailsTable({
   onPaymentStatusChange,
 }: InvoiceDetailsTableProps) {
   const isRemainder = collectiveInvoice.some(
-    (invoice) => invoice.remindersCount != 0
+    (invoice) => invoice.remindersCount > 0
   );
-  console.log(isRemainder);
   return (
     <TableCardLayout>
       <TableLayout>
