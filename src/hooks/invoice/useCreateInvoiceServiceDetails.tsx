@@ -96,6 +96,8 @@ export const useCreateInvoiceServiceDetails = (
   const discountAmount = watch("discountAmount");
   const taxPercentage = watch("taxAmount");
 
+  console.log(discountType, taxType);
+
   const onServiceSelect = (id: string, index: number) => {
     if (!id) return;
     const selectedService: Service[] = service.filter(
@@ -210,7 +212,8 @@ export const useCreateInvoiceServiceDetails = (
         ],
         isTax: invoiceDetails?.isTax,
         isDiscount: invoiceDetails?.isDiscount,
-        discountType: staticEnums["DiscountType"][invoiceDetails?.discountType],
+        discountType:
+          staticEnums["DiscountType"][invoiceDetails?.discountType] || 0,
         taxType: staticEnums["TaxType"][invoiceDetails?.taxType] || 0,
         discountAmount: invoiceDetails?.discountAmount || "",
         discountDescription: invoiceDetails?.discountDescription,
@@ -218,6 +221,14 @@ export const useCreateInvoiceServiceDetails = (
       });
     }
   }, [invoiceDetails.id]);
+
+  useMemo(() => {
+    isDiscount && discountType == null && setValue("discountType", 0);
+  }, [isDiscount, discountType]);
+
+  useMemo(() => {
+    isTax && taxType == null && setValue("taxType", 0);
+  }, [isTax, taxType]);
 
   const {
     fields: serviceFields,

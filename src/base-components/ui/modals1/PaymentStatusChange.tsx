@@ -24,6 +24,10 @@ export const PaymentStatusChange = ({
 
   const newStatus = status === "Pending" ? "Paid" : "Pending";
 
+  const handlePaid = () => {
+    onPaidDate(id, newStatus);
+  };
+
   return (
     <BaseModal
       onClose={onClose}
@@ -44,7 +48,6 @@ export const PaymentStatusChange = ({
           {translate("common.are_sure_payment_status", {
             paymentStatus: translate(`common.${newStatus}`),
           })}
-          {/* {translate(`common.${newStatus}`)}'? */}
         </p>
 
         <div className="flex gap-[33px] mb-[38px]">
@@ -56,7 +59,7 @@ export const PaymentStatusChange = ({
           </button>
 
           <Button
-            onClick={() => onPaidDate(id, newStatus)}
+            onClick={handlePaid}
             className="!h-[50px] w-[120px] !text-[#fff] bg-[#45C769] rounded-md hover:bg-buttonHover"
             text={translate("common.yes")}
             id="status change"

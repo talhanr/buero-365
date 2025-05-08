@@ -37,7 +37,7 @@ const ComposeMail = () => {
       <CreationCreated
         onClose={onClose}
         heading={translate("common.modals.offer_email_sent")}
-        subHeading={translate("common.modals.invoice_update")}
+        // subHeading={translate("common.modals.invoice_update")}
         route={onSuccess}
       />
     ),

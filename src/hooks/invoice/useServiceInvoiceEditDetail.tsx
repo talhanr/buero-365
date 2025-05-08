@@ -92,6 +92,9 @@ export const useServiceInvoiceEditDetail = ({
   const discountAmount = watch("discountAmount");
   const taxPercentage = watch("taxAmount");
 
+  console.log(taxType, discountType);
+  
+
   const onServiceSelect = (id: string, index: number) => {
     if (!id) return;
     const selectedService: Service[] = service?.filter(
@@ -242,7 +245,7 @@ export const useServiceInvoiceEditDetail = ({
         ],
         isTax: invoiceDetails?.isTax,
         isDiscount: invoiceDetails?.isDiscount,
-        discountType: staticEnums["DiscountType"][invoiceDetails?.discountType],
+        discountType: staticEnums["DiscountType"][invoiceDetails?.discountType] || 0,
         taxType: staticEnums["TaxType"][invoiceDetails?.taxType] || 0,
         discountAmount: invoiceDetails?.discountAmount || "",
         discountDescription: invoiceDetails?.discountDescription,
