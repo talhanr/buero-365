@@ -729,7 +729,7 @@ input[type="date"] {
   width: 20px;
   height: 20px;
   background-color: #000; /*#f3f3f3*/
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  clipPath: polygon(0 0, 100% 50%, 0 100%);
   box-shadow: -4px 0 6px rgba(0, 0, 0, 0.1);
   z-index: -10;
 }

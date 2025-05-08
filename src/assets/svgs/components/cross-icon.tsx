@@ -17,7 +17,7 @@ export const CrossIcon = ({ onClick, className }: CrossIconProps) => {
         viewBox="0 0 18 18"
         fill="none"
       >
-        <g clip-path="url(#clip0_2211_562)">
+        <g clipPath="url(#clip0_2211_562)">
           <path
             d="M9 0C4.0372 0 0 4.0372 0 9C0 13.9628 4.0372 18 9 18C13.9628 18 18 13.9628 18 9C18 4.0372 13.9628 0 9 0Z"
             fill="#616161"

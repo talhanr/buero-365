@@ -1256,7 +1256,9 @@
       "offer_ID": "Angebots-ID eingeben",
       "are_you_delete": "Sind Sie sicher, dass Sie dieses Angebot löschen möchten?",
       "delete_note": "Sind Sie sicher, dass Sie diese Termin löschen wollen?",
-      "offer_created": "Operation erfolgreich",
+      "offer_created": "Erfolg!",
+      "invoice_mark_as_paid_heading": "Zahlung erfolgreich erfasst.",
+      "invoice_mark_as_paid_description": "Die Rechnung wurde als bezahlt gespeichert.",
       "record_update_des": "Danke, dass Sie uns auf dem Laufenden halten, wir sind froh, Sie zu haben.",
       "offer_created_des": "Vielen Dank für die Aktualisierung des Angebot. Wir freuen uns, Sie als Kunden zu haben.",
       "lead_created_des": "Vielen Dank für die Erstellung von Lead, wir freuen uns, dass Sie dabei sind.",
@@ -1282,7 +1284,13 @@
       "task_deleted_successfully": "Aufgabe erfolgreich gelöscht",
       "subs_updated": "Operation erfolgreich",
       "subs_updated_des": "Danke für die Aktualisierung des Abonnements, wir freuen uns, dass Sie dabei sind.",
-      "subs_add_des": "Vielen Dank für die Anmeldung, wir freuen uns, Sie zu haben."
+      "subs_add_des": "Vielen Dank für die Anmeldung, wir freuen uns, Sie zu haben.",
+      "lead_status_changed_heading": "Anfragenstatus geändert",
+      "lead_status_description": "Der Anfragenstatus wurde erfolgreich auf {{leadStatus}} aktualisiert.",
+      "invoice_status_changed_heading": "Zahlung erfolgreich angepasst",
+      "invoice_status_description": "Die Rechnung wurde als {{invoiceStatus}} gespeichert. ",
+      "invoice_payment_status_description": "Die Zahlungsart wurde auf {{paymentType}} umgestellt.",
+      "invoice_created_success": "Rechnung wurde erfolgreich erstellt"
     },
     "no_matched_data": "Keine Daten gefunden",
     "noQueryMsg": "Suchen Sie nach Titeln und Beschreibungen.",
@@ -1294,6 +1302,7 @@
     "add_new_invoice": "Neue Rechnung hinzufügen",
     "no_customer_found": "Kein Kunde gefunden",
     "paid_invoice": "Rechnung wurde erfolgreich als bezahlt markiert",
+    "when_was_invoice_paid": "Wann wurde die Rechnung bezahlt?",
     "paid_invoice_date": "Wählen Sie das Zahlungsdatum der Rechnung",
     "enter_location": "Ort eingeben",
     "pay": "Bezahlen",
@@ -1574,7 +1583,9 @@
       "back_button": "Zurück",
       "send_via_email": "Per E-Mail senden",
       "send_via_post": "Per Post senden"
-    }
+    },
+    "Contract": "Verträg",
+    "Task": "Aufgabe"
   },
   "offers": {
     "customer_type": "Kundentyp",
@@ -2148,12 +2159,12 @@
       "Additional_details": "Zusätzliche Details"
     },
     "view_all_follow_up_filters": {
-      "all": "All",
+      "all": "Alle",
       "today": "Heute",
       "pending": "Anhängig",
       "overdue": "Überfällig",
       "upcoming": "Demnächst",
-      "complete": "Vollständig"
+      "complete": "Abgeschlossen"
     }
   },
   "dashboard_detail": {
@@ -2214,7 +2225,7 @@
       "all": "Alle",
       "lead": "Anfragen",
       "offer": "Angebote",
-      "contract": "Vertrag",
+      "contract": "Verträg",
       "invoice": "Rechnung",
       "receipt": "Quittung",
       "customer": "Kunde"
@@ -2223,7 +2234,7 @@
   "pdf": {
     "no": "Nr",
     "label_nr_offer": "Angebot ",
-    "label_nr_contract": "Vertrag ",
+    "label_nr_contract": "Verträg ",
     "label_nr_invoice": "Rechnung ",
     "label_nr_receipt": "Quittung ",
     "label_create": "Erstell",
@@ -2299,6 +2310,12 @@
     "description": "Hoppla ... diese Informationen sind momentan nicht verfügbar"
   },
   "filters": {
+    "warning": {
+      "warnings": "Mahnung",
+      "warning_1": "Mahnung 1",
+      "warning_2": "Mahnung 2",
+      "warning_3": "Letzte Mahnung"
+    },
     "sort_by": {
       "date": "Datum",
       "latest": "Neueste",
@@ -2401,7 +2418,7 @@
   },
   "payment_method": {
     "Cash": "Bar",
-    "Online": "Online",
+    "Online": "Überweisung",
     "Twint": "Twint"
   },
   "customer_status": {

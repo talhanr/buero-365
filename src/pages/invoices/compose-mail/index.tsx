@@ -3,9 +3,8 @@ import { serverSideTranslations } from "next-i18next/serverSideTranslations";
 import { Locale } from "@/types";
 import InvoiceEmail from "@/components/invoice/compose-mail";
 
-
 const index = () => {
-  return  <InvoiceEmail />;
+  return <InvoiceEmail />;
 };
 
 export default index;

@@ -19,7 +19,7 @@ export const UserIcon = ({ containerClassName }: UserIconProps) => {
       fill="none"
       className={defaultClasses}
     >
-      <g clip-path="url(#clip0_1589_10558)">
+      <g clipPath="url(#clip0_1589_10558)">
         <path
           d="M17.6133 0.370605C12.6701 0.370605 8.64844 4.39223 8.64844 9.33545C8.64844 14.2787 12.6701 18.3003 17.6133 18.3003C22.5565 18.3003 26.5781 14.2787 26.5781 9.33545C26.5781 4.39223 22.5565 0.370605 17.6133 0.370605Z"
           fill="#FE9244"

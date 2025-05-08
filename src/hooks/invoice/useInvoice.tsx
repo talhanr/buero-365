@@ -64,6 +64,7 @@ const useInvoice = () => {
     status: FiltersDefaultValues.None,
     sending: FiltersDefaultValues.None,
     paymentType: "0",
+    remindersCount: FiltersDefaultValues.None,
   });
 
   const totalItems = totalCount;
@@ -89,6 +90,7 @@ const useInvoice = () => {
     const searchNoteType = router.query?.noteType as string;
     const searchDate = router.query?.date as string;
     const searchPayment = router.query?.paymentType;
+    const remindersCount = router.query?.remindersCount as string;
 
     const queryParams =
       queryStatus ||
@@ -96,7 +98,8 @@ const useInvoice = () => {
       sortedValue ||
       searchNoteType ||
       searchDate ||
-      searchPayment;
+      searchPayment ||
+      remindersCount;
 
     if (queryParams !== undefined) {
       const filteredStatus =
@@ -117,6 +120,7 @@ const useInvoice = () => {
           $lte?: string;
         };
         paymentType?: string | string[];
+        remindersCount?: string;
       } = {
         status: filteredStatus,
       };
@@ -126,13 +130,15 @@ const useInvoice = () => {
         sortedValue ||
         searchNoteType ||
         searchDate ||
-        searchPayment
+        searchPayment ||
+        remindersCount
       ) {
         updatedFilter.text = searchQuery;
         updatedFilter.sort = sortedValue;
         updatedFilter.noteType = searchNoteType;
         updatedFilter.date = searchDate && JSON.parse(searchDate);
         updatedFilter.paymentType = searchPayment;
+        updatedFilter.remindersCount = remindersCount;
       }
 
       setFilter(updatedFilter);

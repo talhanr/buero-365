@@ -1258,7 +1258,9 @@
       "offer_ID": "Enter Offer ID",
       "are_you_delete": "Are you sure you want to delete this Offer?",
       "delete_note": "Are you sure you want to delete this Note?",
-      "offer_created": "Operation Successful",
+      "offer_created": "Success!",
+      "invoice_mark_as_paid_heading": "Payment Recorded Successfull.",
+      "invoice_mark_as_paid_description": "The invoice was saved as paid.",
       "offer_created_des": "Thanks for updating offer we are happy to have you.",
       "record_update_des": "Thanks for updating record we are happy to have you.",
       "lead_created_des": "Thanks for creating Lead we are happy to have you.",
@@ -1282,7 +1284,13 @@
       "task_deleted_successfully": "Task deleted successfully",
       "subs_updated": "Operation Successful",
       "subs_updated_des": "Thanks for updating subscription we are happy to have you.",
-      "subs_add_des": "Thanks for subscription we are happy to have you."
+      "subs_add_des": "Thanks for subscription we are happy to have you.",
+      "lead_status_changed_heading": "Request status changed",
+      "lead_status_description": "The request status was successfully updated to {{leadStatus}}.",
+      "invoice_status_changed_heading": "Invoice status changed",
+      "invoice_status_description": "The invoice has been saved as {{invoiceStatus}}.",
+      "invoice_payment_status_description": "The payment type has been changed to {{paymentType}}.",
+      "invoice_created_success": "Invoice was created successfully"
     },
     "no_matched_data": "No data found",
     "noQueryMsg": "Try searching for titles and descriptions.",
@@ -1295,6 +1303,7 @@
     "no_customer_found": "No customer found",
     "paid_invoice": "Invoice was successfully marked as paid",
     "paid_invoice_date": "Select the paid date of invoice",
+    "when_was_invoice_paid": "When was the invoice paid?",
     "enter_location": "Enter location",
     "pay": "Pay",
     "paid": "Paid",
@@ -1574,7 +1583,9 @@
       "back_button": "Back",
       "send_via_email": "Send via Email",
       "send_via_post": "Send via Post"
-    }
+    },
+    "Contract": "Contract",
+    "Task": "Task"
   },
   "offers": {
     "customer_type": "Customer Type",
@@ -2299,6 +2310,12 @@
     "description": "Whoops ... this information is not avilable for a moment"
   },
   "filters": {
+    "warning": {
+      "warnings": "Remainder",
+      "warning_1": "Remainder 1",
+      "warning_2": "Remainder 2",
+      "warning_3": "Last Remainder"
+    },
     "sort_by": {
       "date": "Date",
       "latest": "Latest",

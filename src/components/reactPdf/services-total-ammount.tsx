@@ -177,7 +177,7 @@ export const ServicesTotalAmount = ({
   language,
   isBreakPage,
   payments,
-  roundingDifference
+  roundingDifference,
 }: Partial<ProductItemFooterProps>) => {
   const unPaidAmount = Number(grandTotal) - Number(invoicePaidAmount);
 
@@ -243,7 +243,7 @@ export const ServicesTotalAmount = ({
       roundingDifference: "Rundungsbetrag",
       payment_method_type: {
         Cash: "Bar",
-        Online: "Online",
+        Online: "Überweisung",
         Twint: "Twint",
       },
       terms_des:
@@ -303,15 +303,22 @@ export const ServicesTotalAmount = ({
               </Text>
             )) || <Text style={styles.text}>{0}</Text>}
           </View>
-          {((isMainInvoice || isReceiptPdf || isSubInvoicePdf) && roundingDifference !== 0) && <View style={styles.roudingSection}>
-            <Text style={styles.text}>
-              {langContent[language as keyof typeof langContent]?.roundingDifference}
-              :{" "}
-            </Text>
-            <Text style={styles.text}>
-              {Number(roundingDifference).toFixed(2)} {systemSettings?.currency}
-            </Text>
-          </View>}
+          {(isMainInvoice || isReceiptPdf || isSubInvoicePdf) &&
+            roundingDifference !== 0 && (
+              <View style={styles.roudingSection}>
+                <Text style={styles.text}>
+                  {
+                    langContent[language as keyof typeof langContent]
+                      ?.roundingDifference
+                  }
+                  :{" "}
+                </Text>
+                <Text style={styles.text}>
+                  {Number(roundingDifference).toFixed(2)}{" "}
+                  {systemSettings?.currency}
+                </Text>
+              </View>
+            )}
           {(isOfferPDF || isContractPDF) &&
             (!isShowExtraAmount ? (
               <View
@@ -380,6 +387,15 @@ export const ServicesTotalAmount = ({
                 payments?.map((item, index) => {
                   const isLastItem = index === payments?.length - 1;
 
+                  const type = item.paymentType as unknown as string as
+                    | "Cash"
+                    | "Online"
+                    | "Twint";
+
+                  const paymentType =
+                    langContent[language as keyof typeof langContent]
+                      ?.payment_method_type[type];
+
                   return (
                     <View
                       style={{
@@ -402,7 +418,7 @@ export const ServicesTotalAmount = ({
                               :
                             </Text>
                             <Text style={styles.paidValue}>
-                              {item?.paymentType}
+                              {paymentType}
                             </Text>
                           </View>
                           {item?.paidDate && (
