@@ -78,6 +78,7 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
   const customerID = watch("customerID");
   const selectedContent = watch("content");
   const leadID = watch("leadID");
+  const time = watch("time");
 
   useEffect(() => {
     if (type && customerID)
@@ -231,6 +232,7 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
         type: "New Customer",
         content: offerDetails?.content?.id,
         gender: null,
+        time: "08:00",
       });
     } else if (type === "Existing Customer" && offerDetails?.id) {
       reset({
@@ -252,7 +254,7 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
         date: offerDetails?.date,
         gender:
           staticEnums["Gender"][offerDetails?.leadID?.customerDetail?.gender],
-        time: offerDetails?.time,
+        time: offerDetails?.time || "08:00",
       });
     } else if (type === "Existing Customer" && !offerDetails?.id) {
       dispatch(setLeads([]));
@@ -280,6 +282,8 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
     0,
     {}
   );
+
+  console.log(time);
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     if (offerDetails?.id) {
@@ -320,6 +324,8 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
         stage: ComponentsType?.addressAdded,
         isLeadCreated: data?.leadID ? true : false,
       };
+      console.log(data);
+
       if (!apiData?.isLeadCreated) delete apiData["leadID"];
 
       const res = await dispatch(

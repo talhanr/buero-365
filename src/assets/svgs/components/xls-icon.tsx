@@ -13,15 +13,15 @@ export const XlsIcon = ({ onClick }: { onClick: () => Promise<void> }) => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <path
-          fill-rule="evenodd"
-          clip-rule="evenodd"
+          fillRule="evenodd"
+          clipRule="evenodd"
           d="M13.6478 8.42346H19.472L24.4007 13.5681V23.5588C24.4007 24.8101 23.3909 25.8263 22.1396 25.8263H13.6478C12.4029 25.8263 11.3867 24.8101 11.3867 23.5588V10.6846C11.3867 9.43968 12.4029 8.42346 13.6478 8.42346Z"
           fill="#00733B"
         />
         <path
           opacity="0.302"
-          fill-rule="evenodd"
-          clip-rule="evenodd"
+          fillRule="evenodd"
+          clipRule="evenodd"
           d="M19.4648 8.42249V13.5227H24.3999L19.4648 8.42249Z"
           fill="white"
         />
