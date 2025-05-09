@@ -161,6 +161,9 @@ export default function useInvoiceDetail() {
     dispatch(updateModalType({ type: ModalType.INVOICE_CREATED }));
   };
 
+  const invoiceMarkAsPaid = () =>
+    dispatch(updateModalType({ type: ModalType.INVOICE_MARK_AS_PAID }));
+
   const handleRecurringInvoiceCreation = () => {
     dispatch(updateModalType({ type: ModalType.RECURRING_INVOICE }));
   };
@@ -533,7 +536,7 @@ export default function useInvoiceDetail() {
         onClose={onClose}
         modelHeading={translate("common.when_was_invoice_paid")}
         modelSubHeading={""} //translate("common.paid_invoice")
-        onSuccess={invoiceCreated}
+        onSuccess={invoiceMarkAsPaid}
       />
     ),
     [ModalType.PAYMENT_STATUS_UPDATE]: (
