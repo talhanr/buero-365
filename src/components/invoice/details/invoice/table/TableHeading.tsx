@@ -16,8 +16,8 @@ const TableHeading = ({ isRemainder }: { isRemainder: boolean }) => {
         xMaxLarge:grid-cols-[minmax(80px,_80px)_minmax(100px,_3fr)_minmax(130px,_4fr)_minmax(150px,_150px)_minmax(80px,_80px)_minmax(130px,_130px)_minmax(120px,_120px)_minmax(130px,_130px)]
         ${
           isRemainder
-            ? "maxLargePro:grid-cols-[minmax(80px,_80px)_minmax(100px,3fr)_minmax(130px,4fr)_minmax(50px,_90px)_minmax(150px,_150px)_minmax(80px,_80px)_minmax(130px,_130px)_minmax(120px,_120px)_minmax(130px,_130px)]"
-            : "maxLargePro:grid-cols-[minmax(80px,_80px)_minmax(100px,_3fr)_minmax(130px,_4fr)_minmax(150px,_150px)_minmax(80px,_80px)_minmax(130px,_130px)_minmax(120px,_120px)_minmax(130px,_130px)]"
+            ? "maxLargePro:grid-cols-[minmax(80px,_80px)_minmax(100px,3fr)_minmax(130px,4fr)_minmax(50px,_90px)_minmax(150px,_150px)_minmax(80px,_80px)_minmax(130px,_130px)_minmax(130px,_130px)_minmax(130px,_130px)]"
+            : "maxLargePro:grid-cols-[minmax(80px,_80px)_minmax(100px,_3fr)_minmax(130px,_4fr)_minmax(150px,_150px)_minmax(80px,_80px)_minmax(130px,_130px)_minmax(130px,_130px)_minmax(130px,_130px)]"
         }`}
         >
           <span className="font-semibold text-base text-white">

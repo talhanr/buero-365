@@ -18,11 +18,12 @@ export const useMergedPdfDownload = ({
   const [mergedFile, setMergedFile] = useState<File | null>(null);
   const [mergedPdfUrl, setMergedPdfUrl] = useState<string | null>(null);
   const [isPdfRendering, setIsPdfRendering] = useState(false);
-  const { currentLanguage } = useAppSelector((state) => state.global);
+  const { currentLanguage } = useAppSelector((state) => state.global);  
 
   useEffect(() => {
     (async () => {
       try {
+        
         setIsPdfRendering(true);
         let blobArray: Blob[] = [];
         if (
