@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
   },
   mainHeading: {
     fontSize: 10,
-    fontStyle: "normal",
+    // fontStyle: "semibold",
     fontWeight: 700,
     color: "#4A13E7",
     marginBottom: 5,
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
   },
   remarksHeading: {
     fontSize: 8,
-    fontStyle: "normal",
+    // fontStyle: "medium",
     fontWeight: 500,
     color: "#1C1F35",
   },

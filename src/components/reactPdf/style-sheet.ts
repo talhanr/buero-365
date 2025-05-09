@@ -29,7 +29,7 @@ export const {
     color: "#000",
     fontSize: 8,
     fontWeight: 500,
-    fontStyle: "normal",
+    // fontStyle: "medium",
   },
   textSmall: {
     color: "#000",

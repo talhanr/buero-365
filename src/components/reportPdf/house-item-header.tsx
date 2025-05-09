@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
   },
   textbase: {
     fontSize: 8,
-    fontStyle: "normal",
+    // fontStyle: "medium",
     fontWeight: 500,
     color: "#1C1F35",
   },

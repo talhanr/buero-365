@@ -28,6 +28,7 @@ const styles = StyleSheet.create({
   },
   grandTotalText: {
     fontSize: 8,
+    // fontStyle: "bold",
     fontWeight: 600,
     fontStyle: "normal",
     color: "#404F6A",
@@ -35,25 +36,25 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 8,
     fontWeight: 500,
-    fontStyle: "normal",
+    // fontStyle: "medium",
     color: "#1E1E1E",
   },
   paidText: {
     fontSize: 8,
     fontWeight: 400,
-    fontStyle: "normal",
+    // fontStyle: "normal",
     color: "#565656",
   },
   discountDescriptionText: {
     fontSize: 8,
     fontWeight: 400,
-    fontStyle: "normal",
+    // fontStyle: "normal",
     color: "#565656",
   },
   whiteText: {
     fontSize: 8,
     fontWeight: 600,
-    fontStyle: "normal",
+    // fontStyle: "bold",
     color: "#FFFFFF",
   },
   subSection: {
@@ -109,7 +110,7 @@ const styles = StyleSheet.create({
     color: "#404040",
     fontSize: 8,
     fontWeight: 400,
-    fontStyle: "normal",
+    // fontStyle: "normal",
   },
 });
 
@@ -393,7 +394,7 @@ export const OfferServicesTotalAmount = ({
                 style={{
                   fontSize: 10,
                   fontWeight: 500,
-                  fontStyle: "normal",
+                  // fontStyle: "medium",
                   color: "#000",
                 }}
               >

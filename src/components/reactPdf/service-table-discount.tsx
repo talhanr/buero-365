@@ -23,14 +23,14 @@ const styles = StyleSheet.create({
     color: "#000",
     fontSize: 8,
     fontWeight: 500,
-    fontStyle: "normal",
+    // fontStyle: "medium",
     width: 135,
   },
   descriptionText: {
     color: "#000",
     fontSize: 8,
     fontWeight: 500,
-    fontStyle: "normal",
+    // fontStyle: "medium",
     width: 180,
   },
   priceHeader: {
@@ -41,7 +41,7 @@ const styles = StyleSheet.create({
     color: "#000",
     fontSize: 8,
     fontWeight: 500,
-    fontStyle: "normal",
+    // fontStyle: "medium",
     width: 50,
   },
 
@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
     color: "#000",
     fontSize: 7,
     fontWeight: 500,
-    fontStyle: "normal",
+    // fontStyle: "medium",
     width: 50,
   },
 
@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
     color: "#000",
     fontSize: 6,
     fontWeight: 400,
-    fontStyle: "normal",
+    // fontStyle: "normal",
     width: 50,
   },
 
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
     color: "#000",
     fontSize: 5,
     fontWeight: 400,
-    fontStyle: "normal",
+    // fontStyle: "normal",
     width: 50,
   },
 
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     color: "#000",
     fontSize: 5,
     fontWeight: 400,
-    fontStyle: "normal",
+    // fontStyle: "normal",
   },
 });
 

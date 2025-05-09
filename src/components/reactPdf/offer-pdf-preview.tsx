@@ -25,19 +25,35 @@ Font.register({
       fontWeight: 100,
     },
     {
-      src: "/assets/fonts/PoppinsRegular.ttf",
-      fontWeight: 400,
+      src: "/assets/fonts/Poppins-ThinItalic.ttf",
+      fontWeight: 100,
     },
     {
-      src: "/assets/fonts/Poppins-Medium.ttf",
-      fontWeight: 500,
+      src: "/assets/fonts/PoppinsRegular.ttf",
+      fontWeight: 400,
     },
     {
       src: "/assets/fonts/Poppins-Light.ttf",
       fontWeight: 300,
     },
     {
+      src: "/assets/fonts/Poppins-LightItalic.ttf",
+      fontWeight: 300,
+    },
+    {
+      src: "/assets/fonts/Poppins-Medium.ttf",
+      fontWeight: 500,
+    },
+    {
+      src: "/assets/fonts/Poppins-MediumItalic.ttf",
+      fontWeight: 500,
+    },
+    {
       src: "/assets/fonts/Poppins-SemiBold.ttf",
+      fontWeight: 600,
+    },
+    {
+      src: "/assets/fonts/Poppins-SemiBoldItalic.ttf",
       fontWeight: 600,
     },
     {
@@ -45,7 +61,15 @@ Font.register({
       fontWeight: 700,
     },
     {
+      src: "/assets/fonts/Poppins-BoldItalic.ttf",
+      fontWeight: 700,
+    },
+    {
       src: "/assets/fonts/Poppins-Black.ttf",
+      fontWeight: 800,
+    },
+    {
+      src: "/assets/fonts/Poppins-BlackItalic.ttf",
       fontWeight: 800,
     },
   ],

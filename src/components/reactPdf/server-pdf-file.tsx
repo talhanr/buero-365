@@ -18,37 +18,30 @@ Font.register({
   fonts: [
     {
       src: `${fontPath}/Poppins-Thin.ttf`,
-      // fontStyle: "thin",
       fontWeight: 100,
     },
     {
       src: `${fontPath}/PoppinsRegular.ttf`,
-      // fontStyle: "normal",
       fontWeight: 400,
     },
     {
       src: `${fontPath}/Poppins-Medium.ttf`,
-      // fontStyle: "medium",
       fontWeight: 500,
     },
     {
       src: `${fontPath}/Poppins-Light.ttf"`,
-      // fontStyle: "light",
       fontWeight: 300,
     },
     {
       src: `${fontPath}/Poppins-SemiBold.ttf`,
-      // fontStyle: "semibold",
       fontWeight: 600,
     },
     {
       src: `${fontPath}/Poppins-Bold.ttf`,
-      // fontStyle: "bold",
       fontWeight: 700,
     },
     {
       src: `${fontPath}/Poppins-Black.ttf`,
-      // fontStyle: "black",
       fontWeight: 800,
     },
   ],
