@@ -15,30 +15,30 @@ export const SuccessIcon = () => {
         <path
           d="M25.2812 81.2439H75.1379"
           stroke="white"
-          stroke-width="3.7932"
-          stroke-miterlimit="10"
-          stroke-linecap="round"
+          strokeWidth="3.7932"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
         />
         <path
           d="M33.2656 89.3865H67.1577"
           stroke="white"
-          stroke-width="3.7932"
-          stroke-miterlimit="10"
-          stroke-linecap="round"
+          strokeWidth="3.7932"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
         />
         <path
           d="M50.1602 62.4255C61.1131 62.4255 69.9922 53.2586 69.9922 41.9507C69.9922 30.6427 61.1131 21.4758 50.1602 21.4758C39.2072 21.4758 30.3281 30.6427 30.3281 41.9507C30.3281 53.2586 39.2072 62.4255 50.1602 62.4255Z"
           stroke="white"
-          stroke-width="5.10972"
-          stroke-miterlimit="10"
-          stroke-linecap="round"
+          strokeWidth="5.10972"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
         />
         <path
           d="M41.4531 41.9507L48.1677 48.882L73.3823 21.4758"
           stroke="white"
-          stroke-width="5.10972"
-          stroke-miterlimit="10"
-          stroke-linecap="round"
+          strokeWidth="5.10972"
+          strokeMiterlimit="10"
+          strokeLinecap="round"
         />
       </g>
       <defs>

@@ -25,15 +25,15 @@ export const generateAddRemarksValidation = (translate: Function) => {
 // Validation for add remakrs follow up
 export const generateAddFollowUpValidation = (translate: Function) => {
   return yup.object().shape({
-    [AddFollowUp.selectCustomer]: yup
-      .string()
-      .required(translate("validationMessages.required")),
+    // [AddFollowUp.selectCustomer]: yup
+    //   .string()
+    //   .required(translate("validationMessages.required")),
     [AddFollowUp.title]: yup
       .string()
       .required(translate("validationMessages.required")),
-    [AddFollowUp.selectLead]: yup
-      .string()
-      .required(translate("validationMessages.required")),
+    // [AddFollowUp.selectLead]: yup
+    //   .string()
+    //   .required(translate("validationMessages.required")),
     [AddFollowUp.dateAndTime]: yup
       .string()
       .required(translate("validationMessages.required")),
