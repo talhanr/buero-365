@@ -25,8 +25,8 @@ export const CheckIcon = () => {
           transform="translate(12019 9277)"
           fill="none"
           stroke="#fff"
-          stroke-linecap="round"
-          stroke-width="2"
+          strokeLinecap="round"
+          strokeWidth="2"
         />
       </g>
     </svg>

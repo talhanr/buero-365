@@ -40,6 +40,8 @@ export const useSendLeadEmail = (backRouteHandler: Function) => {
     resolver: yupResolver<FieldValues>(schema),
   });
 
+  console.log(leadDetails);
+
   useEffect(() => {
     if (leadDetails?.id) {
       reset({
@@ -58,6 +60,10 @@ export const useSendLeadEmail = (backRouteHandler: Function) => {
         title: leadDetails?.requiredService?.leadContent?.title,
       });
     }
+  }, [leadDetails?.id]);
+
+  useMemo(() => {
+    setValue("description", leadDetails?.requiredService?.leadContent?.body);
   }, [leadDetails?.id]);
 
   const onContentSelect = (id: string) => {

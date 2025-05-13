@@ -51,58 +51,58 @@ const EmailCard = () => {
           <path
             d="M33.2028 32.2847H34.7186C36.4507 32.2847 37.8546 30.8881 37.8546 29.1651V22.926C37.8546 21.2029 36.4507 19.8064 34.7186 19.8064H15.7981C14.066 19.8064 12.6621 21.2029 12.6621 22.926V29.1651C12.6621 30.8881 14.066 32.2847 15.7981 32.2847H17.3138"
             stroke="#4B4B4B"
-            stroke-width="1.4"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.4"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             d="M34.4593 28.125H16.0615"
             stroke="#4B4B4B"
-            stroke-width="1.4"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.4"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             d="M18.8824 38.1597H31.6355C32.5014 38.1597 33.2035 37.4613 33.2035 36.5999V28.1251H17.3145V36.5999C17.3145 37.4613 18.0165 38.1597 18.8824 38.1597Z"
             stroke="#4B4B4B"
-            stroke-width="1.4"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.4"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             d="M27.3473 31.4526H23.166"
             stroke="#4B4B4B"
-            stroke-width="1.4"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.4"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             d="M27.3473 34.7808H23.166"
             stroke="#4B4B4B"
-            stroke-width="1.4"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.4"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             d="M18.5703 23.1338H16.0615"
             stroke="#4B4B4B"
-            stroke-width="1.4"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.4"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
           <path
             d="M20.4504 13.0991H30.0675C31.7994 13.0991 33.2035 14.4958 33.2035 16.2186V19.8062H17.3145V16.2186C17.3145 14.4958 18.7185 13.0991 20.4504 13.0991Z"
             stroke="#4B4B4B"
-            stroke-width="1.4"
-            stroke-miterlimit="10"
-            stroke-linecap="round"
-            stroke-linejoin="round"
+            strokeWidth="1.4"
+            strokeMiterlimit="10"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
         </svg>
       </div>

@@ -28,7 +28,7 @@ export const SelectBox = ({
   const [filteredOptions, setFilteredOptions] = useState(options);
 
   useEffect(() => {
-    if (defaultValue) {
+    if (defaultValue) {      
       field?.onChange(defaultValue);
     }
   }, [defaultValue]);

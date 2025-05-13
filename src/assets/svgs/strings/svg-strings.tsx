@@ -214,17 +214,17 @@ export const TeacherDeskIconString = `<svg xmlns="http://www.w3.org/2000/svg" wi
       </svg>`;
 
 export const TVTableIconString = `<svg xmlns="http://www.w3.org/2000/svg" width="29" height="14" viewBox="0 0 29 14" fill="none">
-      <path d="M19.2227 9.32222H2.15756C1.56794 9.32222 1.08037 8.87778 1.02367 8.3L0.502089 1.9C0.468073 1.41111 0.853596 1 1.35251 1H3.80172" stroke="#4A13E7" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M5.49121 1H27.6475C28.1464 1 28.5319 1.41111 28.4979 1.9L27.9763 8.3C27.9309 8.87778 27.4434 9.32222 26.8424 9.32222H20.9122" stroke="#4A13E7" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M2.23726 7.85464L1.80638 2.53242C1.79504 2.36576 1.91977 2.23242 2.08985 2.23242H26.9221C27.0922 2.23242 27.2169 2.36576 27.2056 2.53242L26.7747 7.85464C26.7634 7.99909 26.6386 8.1102 26.4912 8.1102H2.53209C2.38468 8.1102 2.25995 7.99909 2.24861 7.85464H2.23726Z" stroke="#4A13E7" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M10.3442 8.1102H18.6443V2.23242H10.3442V8.1102Z" stroke="#4A13E7" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M18.6556 5.16602H10.3555" stroke="#4A13E7" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M3.97189 12.9895H3.7678C3.42763 12.9895 3.16681 12.7007 3.21217 12.3673L3.6544 9.33398H5.6954L4.50482 12.634C4.42545 12.8562 4.21002 13.0006 3.98324 13.0006L3.97189 12.9895Z" stroke="#4A13E7" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M25.0282 12.9895H25.2323C25.5725 12.9895 25.8333 12.7007 25.7879 12.3673L25.3457 9.33398H23.3047L24.4953 12.634C24.5747 12.8562 24.7901 13.0006 25.0169 13.0006L25.0282 12.9895Z" stroke="#4A13E7" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M8.93848 4.54492V5.77826" stroke="#4A13E7" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M20.0732 4.54492V5.77826" stroke="#4A13E7" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M13.2246 2.22266L13.3267 2.85599C13.372 3.12266 13.6101 3.32266 13.8823 3.32266H15.1409C15.4244 3.32266 15.6511 3.12266 15.6965 2.85599L15.7985 2.22266H13.2359H13.2246Z" stroke="#4A13E7" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M13.2246 5.16602L13.3267 5.79935C13.372 6.06602 13.6101 6.26602 13.8823 6.26602H15.1409C15.4244 6.26602 15.6511 6.06602 15.6965 5.79935L15.7985 5.16602H13.2359H13.2246Z" stroke="#4A13E7" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19.2227 9.32222H2.15756C1.56794 9.32222 1.08037 8.87778 1.02367 8.3L0.502089 1.9C0.468073 1.41111 0.853596 1 1.35251 1H3.80172" stroke="#4A13E7" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M5.49121 1H27.6475C28.1464 1 28.5319 1.41111 28.4979 1.9L27.9763 8.3C27.9309 8.87778 27.4434 9.32222 26.8424 9.32222H20.9122" stroke="#4A13E7" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M2.23726 7.85464L1.80638 2.53242C1.79504 2.36576 1.91977 2.23242 2.08985 2.23242H26.9221C27.0922 2.23242 27.2169 2.36576 27.2056 2.53242L26.7747 7.85464C26.7634 7.99909 26.6386 8.1102 26.4912 8.1102H2.53209C2.38468 8.1102 2.25995 7.99909 2.24861 7.85464H2.23726Z" stroke="#4A13E7" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M10.3442 8.1102H18.6443V2.23242H10.3442V8.1102Z" stroke="#4A13E7" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M18.6556 5.16602H10.3555" stroke="#4A13E7" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M3.97189 12.9895H3.7678C3.42763 12.9895 3.16681 12.7007 3.21217 12.3673L3.6544 9.33398H5.6954L4.50482 12.634C4.42545 12.8562 4.21002 13.0006 3.98324 13.0006L3.97189 12.9895Z" stroke="#4A13E7" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M25.0282 12.9895H25.2323C25.5725 12.9895 25.8333 12.7007 25.7879 12.3673L25.3457 9.33398H23.3047L24.4953 12.634C24.5747 12.8562 24.7901 13.0006 25.0169 13.0006L25.0282 12.9895Z" stroke="#4A13E7" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M8.93848 4.54492V5.77826" stroke="#4A13E7" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M20.0732 4.54492V5.77826" stroke="#4A13E7" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M13.2246 2.22266L13.3267 2.85599C13.372 3.12266 13.6101 3.32266 13.8823 3.32266H15.1409C15.4244 3.32266 15.6511 3.12266 15.6965 2.85599L15.7985 2.22266H13.2359H13.2246Z" stroke="#4A13E7" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M13.2246 5.16602L13.3267 5.79935C13.372 6.06602 13.6101 6.26602 13.8823 6.26602H15.1409C15.4244 6.26602 15.6511 6.06602 15.6965 5.79935L15.7985 5.16602H13.2359H13.2246Z" stroke="#4A13E7" strokeWidth="0.6" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>`;
 
 export const DecobigIconString = `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="28" viewBox="0 0 15 28" fill="none">
@@ -239,10 +239,10 @@ export const DecobigIconString = `<svg xmlns="http://www.w3.org/2000/svg" width=
 
 export const freshnerIconString = `<svg xmlns="http://www.w3.org/2000/svg" width="21" height="14" viewBox="0 0 21 14" fill="none">
   <g clipPath="url(#clip0_296_2592)">
-    <path d="M19.3848 11.2454H1.6148C1.3748 11.2454 1.1748 11.0454 1.1748 10.8054V0.965391C1.1748 0.725391 1.3748 0.525391 1.6148 0.525391H19.3848C19.6248 0.525391 19.8248 0.725391 19.8248 0.965391V10.7954C19.8248 11.0454 19.6248 11.2454 19.3848 11.2454Z" stroke="#4A13E7" stroke-miterlimit="13.3333" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M9.02539 13.4683V11.2383" stroke="#4A13E7" stroke-miterlimit="13.3333" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M11.9741 11.2461V13.4761" stroke="#4A13E7" stroke-miterlimit="13.3333" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M6.87695 13.4688H14.1169" stroke="#4A13E7" stroke-miterlimit="13.3333" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M19.3848 11.2454H1.6148C1.3748 11.2454 1.1748 11.0454 1.1748 10.8054V0.965391C1.1748 0.725391 1.3748 0.525391 1.6148 0.525391H19.3848C19.6248 0.525391 19.8248 0.725391 19.8248 0.965391V10.7954C19.8248 11.0454 19.6248 11.2454 19.3848 11.2454Z" stroke="#4A13E7" strokeMiterlimit="13.3333" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M9.02539 13.4683V11.2383" stroke="#4A13E7" strokeMiterlimit="13.3333" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M11.9741 11.2461V13.4761" stroke="#4A13E7" strokeMiterlimit="13.3333" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M6.87695 13.4688H14.1169" stroke="#4A13E7" strokeMiterlimit="13.3333" strokeLinecap="round" strokeLinejoin="round"/>
   </g>
   <defs>
     <clipPath id="clip0_296_2592">
@@ -378,12 +378,12 @@ export const ChairsIconString = `<svg xmlns="http://www.w3.org/2000/svg" width="
 
 export const BedIconString = `<svg xmlns="http://www.w3.org/2000/svg" width="19" height="22" viewBox="0 0 19 22" fill="none">
   <g clipPath="url(#clip0_296_1961)">
-    <path d="M0.664795 15.4258H18.3348V19.3858H0.664795V15.4258Z" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M13.3948 7.75586H16.2348L18.3348 15.4259H0.664795L3.14479 7.75586H5.97479" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M6.07495 5.46484H13.245V9.23484H6.07495V5.46484Z" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M16.1648 7.75562V4.11562C16.1648 2.40562 14.7748 1.01562 13.0648 1.01562H6.25478C4.54478 1.01562 3.15479 2.40562 3.15479 4.11562V7.75562" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M0.664795 19.3848H2.82479V20.9948H0.664795V19.3848Z" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M16.1746 19.3848H18.3346V20.9948H16.1746V19.3848Z" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M0.664795 15.4258H18.3348V19.3858H0.664795V15.4258Z" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M13.3948 7.75586H16.2348L18.3348 15.4259H0.664795L3.14479 7.75586H5.97479" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M6.07495 5.46484H13.245V9.23484H6.07495V5.46484Z" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M16.1648 7.75562V4.11562C16.1648 2.40562 14.7748 1.01562 13.0648 1.01562H6.25478C4.54478 1.01562 3.15479 2.40562 3.15479 4.11562V7.75562" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M0.664795 19.3848H2.82479V20.9948H0.664795V19.3848Z" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M16.1746 19.3848H18.3346V20.9948H16.1746V19.3848Z" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
   </g>
   <defs>
     <clipPath id="clip0_296_1961">
@@ -456,21 +456,21 @@ export const largeWardrobeIconString = `<svg xmlns="http://www.w3.org/2000/svg" 
 
 export const DressingTableIconString = `<svg xmlns="http://www.w3.org/2000/svg" width="21" height="20" viewBox="0 0 21 20" fill="none">
   <g clipPath="url(#clip0_296_2077)">
-    <path d="M3.87499 2.88574H3.86499" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M3.87499 5.49512H3.86499" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M3.87499 8.10645H3.86499" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M5.49487 0.555664H15.5049H18.7449V10.4357H15.5049H5.49487H2.24487V0.555664H5.49487Z" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M1.59493 10.4365H19.3949C19.6949 10.4365 19.9349 10.6765 19.9349 10.9765V11.6565C19.9349 11.9565 19.6949 12.1965 19.3949 12.1965H1.59493C1.29493 12.1965 1.05493 11.9565 1.05493 11.6565V10.9765C1.05493 10.6865 1.29493 10.4365 1.59493 10.4365Z" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M3.87499 2.88574H3.86499" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M3.87499 5.49512H3.86499" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M3.87499 8.10645H3.86499" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M5.49487 0.555664H15.5049H18.7449V10.4357H15.5049H5.49487H2.24487V0.555664H5.49487Z" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M1.59493 10.4365H19.3949C19.6949 10.4365 19.9349 10.6765 19.9349 10.9765V11.6565C19.9349 11.9565 19.6949 12.1965 19.3949 12.1965H1.59493C1.29493 12.1965 1.05493 11.9565 1.05493 11.6565V10.9765C1.05493 10.6865 1.29493 10.4365 1.59493 10.4365Z" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
     <circle cx="17.1249" cy="2.88535" r="0.4" fill="#4A13E7"/>
     <circle cx="17.1249" cy="5.49473" r="0.4" fill="#4A13E7"/>
     <circle cx="17.1249" cy="8.10605" r="0.4" fill="#4A13E7"/>
-    <path d="M3.87497 12.1963V19.4463H1.84497V12.1963" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M19.1552 12.1963V19.4463H17.1252V12.1963" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M14.575 13.8154H6.41504V15.8254H14.575V13.8154Z" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M7.5647 15.8252V19.4452" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M13.425 15.8252V19.4452" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M5.49487 0.555664V10.4357" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M15.5049 0.555664V10.4357" stroke="#4A13E7" stroke-width="0.8" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M3.87497 12.1963V19.4463H1.84497V12.1963" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M19.1552 12.1963V19.4463H17.1252V12.1963" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M14.575 13.8154H6.41504V15.8254H14.575V13.8154Z" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M7.5647 15.8252V19.4452" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M13.425 15.8252V19.4452" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M5.49487 0.555664V10.4357" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M15.5049 0.555664V10.4357" stroke="#4A13E7" strokeWidth="0.8" strokeMiterlimit="10" strokeLinecap="round" strokeLinejoin="round"/>
   </g>
   <defs>
     <clipPath id="clip0_296_2077">
