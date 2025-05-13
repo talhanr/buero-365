@@ -1585,7 +1585,8 @@
       "send_via_post": "Send via Post"
     },
     "Contract": "Contract",
-    "Task": "Task"
+    "Task": "Task",
+    "Appointment": "Appointment"
   },
   "offers": {
     "customer_type": "Customer Type",
