@@ -27,8 +27,8 @@ export const RejectOfferFields: GenerateAddReasonFormField = (
         id: "reason",
         name: "reason",
         options: Object.keys(staticEnums["RejectReason"]).map((item) => ({
-          //   label: translate(`rejected_offer.options.${item}`),
-          label: item,
+          label: translate(`rejected_offer.options.${item}`),
+          // label: item,
           value: item,
         })),
         control,
