@@ -1585,7 +1585,8 @@
       "send_via_post": "Per Post senden"
     },
     "Contract": "Verträg",
-    "Task": "Aufgabe"
+    "Task": "Aufgabe",
+    "Appointment": "Besichtigungen"
   },
   "offers": {
     "customer_type": "Kundentyp",
