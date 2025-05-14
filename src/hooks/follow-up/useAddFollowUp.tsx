@@ -57,11 +57,11 @@ export const useAddFollowUp = (
       }) => {
         if (typeof response.payload !== "boolean") {
           reset({
-            [AddFollowUp.selectCustomer]: response.payload.customer.id,
+            [AddFollowUp.selectCustomer]: response.payload.customer?.id,
             [AddFollowUp.title]: response.payload.title,
-            [AddFollowUp.selectLead]: response.payload.lead.id,
+            [AddFollowUp.selectLead]: response.payload.lead?.id,
             [AddFollowUp.dateAndTime]: formatDateToCustomFormat(response.payload.dateTime, "YYYY-MM-DD HH:mm"),
-            [AddFollowUp.followUpType]: response.payload.type,
+            [AddFollowUp.followUpType]: response.payload?.type,
             [AddFollowUp.addititionalDetails]: response.payload.additionalDetails,
           })
         }
