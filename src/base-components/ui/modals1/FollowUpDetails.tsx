@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useTranslation } from "next-i18next";
 import crossIcon from "@/assets/svgs/cross_icon.svg";
 import { FollowUpDetailsProps } from "@/types/follow-up";
-import { formatAddress, formatDate } from "@/utils/utility";
+import { formatAddress, formatDate, germanDateFormat } from "@/utils/utility";
 import { BaseModal } from "@/base-components/ui/modals/base-modal";
 import { EditIcon } from "@/assets/svgs/components/edit-icon";
 
@@ -262,6 +262,24 @@ const FollowUpDetails = ({
               <h2 className="text-lg font-semibold text-[#393939]">
                 {translate("follow_up.follow_up_detail_heading")}
               </h2>
+              <div className="flex flex-col gap-y-[10px] mb-5">
+                <p className="text-sm font-normal text-[#4D4D4D]">
+                  {translate("follow_up.follow_details.title")}
+                </p>
+                <p className="border border-[#EBEBEB] rounded-lg p-4 handleFollowUpsDetailstext-[#4B4B4B] font-medium text-base min-h-[58px] truncate">
+                  {followUpDetails?.title}
+                </p>
+              </div>
+
+
+              <div className="flex flex-col gap-y-[10px] mb-5">
+                <p className="text-sm font-normal text-[#4D4D4D]">
+                  {translate("follow_up.follow_details.date_and_time")}
+                </p>
+                <p className="border border-[#EBEBEB] rounded-lg p-4 handleFollowUpsDetailstext-[#4B4B4B] font-medium text-base min-h-[58px] truncate">
+                  {germanDateFormat(followUpDetails?.dateTime)}
+                </p>
+              </div>
 
               <div className="flex flex-col gap-y-[10px] mb-5">
                 <p className="text-sm font-normal text-[#4D4D4D]">
