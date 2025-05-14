@@ -81,7 +81,8 @@ import {
   WordCount,
 } from "ckeditor5";
 
-const LICENSE_KEY = "GPL";
+const LICENSE_KEY =
+  "eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3NzI5Mjc5OTksImp0aSI6IjQ2M2EyNjc3LTE2OWYtNGNhMS05ZDViLWNhOTk4YzBjMmQyYyIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiXSwiZmVhdHVyZXMiOlsiRFJVUCJdLCJ2YyI6ImU3ZDcyODJjIn0.SifYrtIKIvw-jJe5E_rLXDO7MU78BJLBqPNHkPmadnaOy4b7N49RkFnX_q8YEBx7gPSpONeDm8t2DTnivrg6Pg";
 
 const CLOUD_SERVICES_TOKEN_URL =
   "https://05t55_322dpc.cke-cs.com/token/dev/705625d301de375eea987e590ec04ce70bfaa027a0ebd9d65fac64b6aa2c?limit=100";
