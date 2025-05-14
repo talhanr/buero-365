@@ -1,85 +1,85 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import { CKEditor } from "@ckeditor/ckeditor5-react";
+import { CKEditor, useCKEditorCloud } from "@ckeditor/ckeditor5-react";
 import { CKEditorBoxProps } from "@/types";
 // import ClassicEditor from "@ckeditor/ckeditor5-build-classic";
-import {
-  ClassicEditor,
-  Alignment,
-  Autoformat,
-  AutoImage,
-  Autosave,
-  BlockQuote,
-  Bold,
-  Bookmark,
-  CloudServices,
-  Code,
-  CodeBlock,
-  Emoji,
-  Essentials,
-  FindAndReplace,
-  FontBackgroundColor,
-  FontColor,
-  FontFamily,
-  FontSize,
-  Fullscreen,
-  GeneralHtmlSupport,
-  Heading,
-  Highlight,
-  HorizontalLine,
-  HtmlComment,
-  HtmlEmbed,
-  ImageBlock,
-  ImageCaption,
-  ImageInline,
-  ImageInsertViaUrl,
-  ImageResize,
-  ImageStyle,
-  ImageTextAlternative,
-  ImageToolbar,
-  ImageUpload,
-  Indent,
-  IndentBlock,
-  Italic,
-  Link,
-  LinkImage,
-  List,
-  ListProperties,
-  Markdown,
-  MediaEmbed,
-  Mention,
-  PageBreak,
-  Paragraph,
-  PasteFromMarkdownExperimental,
-  PasteFromOffice,
-  PlainTableOutput,
-  RemoveFormat,
-  ShowBlocks,
-  SourceEditing,
-  SpecialCharacters,
-  SpecialCharactersArrows,
-  SpecialCharactersCurrency,
-  SpecialCharactersEssentials,
-  SpecialCharactersLatin,
-  SpecialCharactersMathematical,
-  SpecialCharactersText,
-  Strikethrough,
-  Style,
-  Subscript,
-  Superscript,
-  Table,
-  TableCaption,
-  TableCellProperties,
-  TableColumnResize,
-  TableLayout,
-  TableProperties,
-  TableToolbar,
-  TextPartLanguage,
-  TextTransformation,
-  Title,
-  TodoList,
-  Underline,
-  WordCount,
-} from "ckeditor5";
+// import {
+//   ClassicEditor,
+//   Alignment,
+//   Autoformat,
+//   AutoImage,
+//   Autosave,
+//   BlockQuote,
+//   Bold,
+//   Bookmark,
+//   CloudServices,
+//   Code,
+//   CodeBlock,
+//   Emoji,
+//   Essentials,
+//   FindAndReplace,
+//   FontBackgroundColor,
+//   FontColor,
+//   FontFamily,
+//   FontSize,
+//   Fullscreen,
+//   GeneralHtmlSupport,
+//   Heading,
+//   Highlight,
+//   HorizontalLine,
+//   HtmlComment,
+//   HtmlEmbed,
+//   ImageBlock,
+//   ImageCaption,
+//   ImageInline,
+//   ImageInsertViaUrl,
+//   ImageResize,
+//   ImageStyle,
+//   ImageTextAlternative,
+//   ImageToolbar,
+//   ImageUpload,
+//   Indent,
+//   IndentBlock,
+//   Italic,
+//   Link,
+//   LinkImage,
+//   List,
+//   ListProperties,
+//   Markdown,
+//   MediaEmbed,
+//   Mention,
+//   PageBreak,
+//   Paragraph,
+//   PasteFromMarkdownExperimental,
+//   PasteFromOffice,
+//   PlainTableOutput,
+//   RemoveFormat,
+//   ShowBlocks,
+//   SourceEditing,
+//   SpecialCharacters,
+//   SpecialCharactersArrows,
+//   SpecialCharactersCurrency,
+//   SpecialCharactersEssentials,
+//   SpecialCharactersLatin,
+//   SpecialCharactersMathematical,
+//   SpecialCharactersText,
+//   Strikethrough,
+//   Style,
+//   Subscript,
+//   Superscript,
+//   Table,
+//   TableCaption,
+//   TableCellProperties,
+//   TableColumnResize,
+//   TableLayout,
+//   TableProperties,
+//   TableToolbar,
+//   TextPartLanguage,
+//   TextTransformation,
+//   Title,
+//   TodoList,
+//   Underline,
+//   WordCount,
+// } from "ckeditor5";
 
 const LICENSE_KEY =
   "eyJhbGciOiJFUzI1NiJ9.eyJleHAiOjE3NzI5Mjc5OTksImp0aSI6IjQ2M2EyNjc3LTE2OWYtNGNhMS05ZDViLWNhOTk4YzBjMmQyYyIsInVzYWdlRW5kcG9pbnQiOiJodHRwczovL3Byb3h5LWV2ZW50LmNrZWRpdG9yLmNvbSIsImRpc3RyaWJ1dGlvbkNoYW5uZWwiOlsiY2xvdWQiLCJkcnVwYWwiXSwiZmVhdHVyZXMiOlsiRFJVUCJdLCJ2YyI6ImU3ZDcyODJjIn0.SifYrtIKIvw-jJe5E_rLXDO7MU78BJLBqPNHkPmadnaOy4b7N49RkFnX_q8YEBx7gPSpONeDm8t2DTnivrg6Pg";
@@ -104,61 +104,61 @@ export default function CustomeCKEditorCalendar({
     return () => setIsLayoutReady(false);
   }, []);
 
-  // const cloud = useCKEditorCloud({
-  //   version: "45.0.0",
-  // });
+  const cloud = useCKEditorCloud({
+    version: "45.0.0",
+  });
 
-  // if (cloud.status === "loading") {
-  //   return (
-  //     <div className="flex items-center justify-center h-72 bg-gray-100 rounded-md">
-  //       <span className="animate-spin border-4 border-gray-300 border-t-blue-500 rounded-full w-10 h-10"></span>
-  //       <p className="ml-2 text-gray-600">{translate("loading_editor")}</p>
-  //     </div>
-  //   );
-  // }
+  if (cloud.status === "loading") {
+    return (
+      <div className="flex items-center justify-center h-72 bg-gray-100 rounded-md">
+        <span className="animate-spin border-4 border-gray-300 border-t-blue-500 rounded-full w-10 h-10"></span>
+        <p className="ml-2 text-gray-600">{translate("loading_editor")}</p>
+      </div>
+    );
+  }
 
-  // if (cloud.status === "error") {
-  //   console.error(cloud.error);
-  //   return (
-  //     <div className="w-full h-full flex items-center justify-center">
-  //       Error loading editor
-  //     </div>
-  //   );
-  // }
+  if (cloud.status === "error") {
+    console.error(cloud.error);
+    return (
+      <div className="w-full h-full flex items-center justify-center">
+        Error loading editor
+      </div>
+    );
+  }
 
-  // const {
-  //   // ClassicEditor,
-  //   Essentials,
-  //   Mention,
-  //   Bold,
-  //   Paragraph,
-  //   Autoformat,
-  //   Alignment,
-  //   Emoji,
-  //   FontSize,
-  //   Indent,
-  //   IndentBlock,
-  //   Link,
-  //   List,
-  //   ListProperties,
-  //   PasteFromOffice,
-  //   TextTransformation,
-  //   TodoList,
-  //   FontColor,
-  //   FontBackgroundColor,
-  //   Undo,
-  //   Heading,
-  //   Table,
-  //   TableCellProperties,
-  //   TableProperties,
-  //   TableLayout,
-  //   TableToolbar,
-  //   TableCaption,
-  //   TableColumnResize,
-  //   BlockQuote,
-  //   Italic,
-  //   Underline,
-  // } = cloud.CKEditor;
+  const {
+    ClassicEditor,
+    Essentials,
+    Mention,
+    Bold,
+    Paragraph,
+    Autoformat,
+    Alignment,
+    Emoji,
+    FontSize,
+    Indent,
+    IndentBlock,
+    Link,
+    List,
+    ListProperties,
+    PasteFromOffice,
+    TextTransformation,
+    TodoList,
+    FontColor,
+    FontBackgroundColor,
+    Undo,
+    Heading,
+    Table,
+    TableCellProperties,
+    TableProperties,
+    TableLayout,
+    TableToolbar,
+    TableCaption,
+    TableColumnResize,
+    BlockQuote,
+    Italic,
+    Underline,
+  } = cloud.CKEditor;
 
   return (
     <div className="main-container-editor">

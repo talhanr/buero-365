@@ -50,6 +50,7 @@ export default function CustomeCKEditorFree({
   const editorRef = useRef(null);
   const editorWordCountRef = useRef(null);
   const [isLayoutReady, setIsLayoutReady] = useState(false);
+  const [isEditorReady, setIsEditorReady] = useState(false);
 
   useEffect(() => {
     setIsLayoutReady(true);
@@ -80,7 +81,7 @@ export default function CustomeCKEditorFree({
               "fontColor",
               "backgroundColor",
               // '|',
-              allowEmojis && "emoji" || "|",
+              (allowEmojis && "emoji") || "|",
               "bulletedList",
               "numberedList",
               // "table",
@@ -234,75 +235,85 @@ export default function CustomeCKEditorFree({
 
   return (
     <div className="main-container-editor">
-      <div ref={editorContainerRef}>
-        <div className="h-full">
-          <div ref={editorRef}>
-            {editorConfig && (
-              <CKEditor
-                data={field.value || data || ""}
-                onChange={(event, editor) => {
-                  field.onChange(editor.getData());
-                }}
-                onReady={(editor) => {
-                  if (!editor) {
-                    console.error("laoding instance");
-                    return;
-                  }
-                  field.onChange(field.value);
-
-                  const ckContent = editor.ui.getEditableElement();
-
-                  if (isTaskEditor && ckContent) {
-                    // Apply the custom class initially
-                    ckContent.classList.add("custom-task-content");
-
-                    // Ensure the class persists with a MutationObserver
-                    const observer = new MutationObserver(() => {
-                      if (
-                        !ckContent.classList.contains("custom-task-content")
-                      ) {
-                        ckContent.classList.add("custom-task-content");
-                      }
-                    });
-
-                    observer.observe(ckContent, {
-                      attributes: true, // Watch for attribute changes
-                      attributeFilter: ["class"], // Specifically monitor the "class" attribute
-                    });
-
-                    // Reapply class on specific CKEditor events
-                    editor.model.document.on("change:data", () => {
-                      ckContent.classList.add("custom-task-content");
-                    });
-
-                    editor.editing.view.document.on("blur", () => {
-                      ckContent.classList.add("custom-task-content");
-                    });
-
-                    editor.editing.view.document.on("focus", () => {
-                      ckContent.classList.add("custom-task-content");
-                    });
-
-                    // Cleanup the observer when the editor is destroyed
-                    editor.on("destroy", () => {
-                      observer.disconnect();
-                    });
-                  }
-                }}
-                onError={(error, errorDetails) => {
-                  trigger?.(field.name);
-                }}
-                editor={ClassicEditor}
-                config={editorConfig}
-              />
-            )}
-          </div>
+      {!isEditorReady && (
+        <div className="flex items-center justify-center h-40 bg-gray-100 rounded-md">
+          <span className="animate-spin border-4 border-gray-300 border-t-blue-500 rounded-full w-10 h-10"></span>
+          <p className="ml-2 text-gray-600">{translate("loading_editor")}</p>
         </div>
-        <div
-          className="editor_container__word-count"
-          ref={editorWordCountRef}
-        ></div>
-      </div>
+      )}
+      {editorConfig && (
+        <div ref={editorContainerRef}>
+          <div className="h-full">
+            <div ref={editorRef}>
+              {editorConfig && (
+                <CKEditor
+                  data={field.value || data || ""}
+                  onChange={(event, editor) => {
+                    field.onChange(editor.getData());
+                  }}
+                  onReady={(editor) => {
+                    setIsEditorReady(true);
+
+                    if (!editor) {
+                      console.error("laoding instance");
+                      return;
+                    }
+                    field.onChange(field.value);
+
+                    const ckContent = editor.ui.getEditableElement();
+
+                    if (isTaskEditor && ckContent) {
+                      // Apply the custom class initially
+                      ckContent.classList.add("custom-task-content");
+
+                      // Ensure the class persists with a MutationObserver
+                      const observer = new MutationObserver(() => {
+                        if (
+                          !ckContent.classList.contains("custom-task-content")
+                        ) {
+                          ckContent.classList.add("custom-task-content");
+                        }
+                      });
+
+                      observer.observe(ckContent, {
+                        attributes: true, // Watch for attribute changes
+                        attributeFilter: ["class"], // Specifically monitor the "class" attribute
+                      });
+
+                      // Reapply class on specific CKEditor events
+                      editor.model.document.on("change:data", () => {
+                        ckContent.classList.add("custom-task-content");
+                      });
+
+                      editor.editing.view.document.on("blur", () => {
+                        ckContent.classList.add("custom-task-content");
+                      });
+
+                      editor.editing.view.document.on("focus", () => {
+                        ckContent.classList.add("custom-task-content");
+                      });
+
+                      // Cleanup the observer when the editor is destroyed
+                      editor.on("destroy", () => {
+                        observer.disconnect();
+                      });
+                    }
+                  }}
+                  onError={(error, errorDetails) => {
+                    trigger?.(field.name);
+                  }}
+                  editor={ClassicEditor}
+                  config={editorConfig}
+                />
+              )}
+            </div>
+          </div>
+          <div
+            className="editor_container__word-count"
+            ref={editorWordCountRef}
+          ></div>
+        </div>
+      )}
     </div>
   );
 }
