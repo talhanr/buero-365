@@ -55,17 +55,15 @@ export const IsContractTaskCreated = ({
     }
   }, [contractId]);
 
-  const updateContractAndUI = async (isTaskCreated?: boolean) => {
-    const apiData = {
-      data: {
-        id: contractId,
-        contractStatus: staticEnums["ContractStatus"][status],
-        isTaskCreated: isTaskCreated,
-      },
-    }
-    if (!isTaskCreated) delete apiData.data.isTaskCreated
+  const updateContractAndUI = async () => {
     const res = await dispatch(
-      updateContractStatus(apiData)
+      updateContractStatus({
+        data: {
+          id: contractId,
+          contractStatus: staticEnums["ContractStatus"][status],
+          // isTaskCreated: false,
+        },
+      })
     );
 
     if (res?.payload && currentPageRows && setCurrentPageRows) {
@@ -81,8 +79,8 @@ export const IsContractTaskCreated = ({
     return res;
   };
 
-  const handleConfirm = async (isTaskCreated?: boolean) => {
-    await updateContractAndUI(isTaskCreated);
+  const handleConfirm = async () => {
+    await updateContractAndUI();
 
     if (contractId) {
       const updatedDates = contractDetails?.offerID?.date?.map(
@@ -541,7 +539,7 @@ export const IsContractTaskCreated = ({
             {translate("common.no")}
           </button>
           <button
-            onClick={() => handleConfirm(true)}
+            onClick={handleConfirm}
             className="py-[11px] w-[120px] text-[#fff] bg-[#45C769] rounded-md hover:bg-buttonHover"
           >
             {translate("common.yes")}
