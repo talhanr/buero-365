@@ -61,7 +61,7 @@ export const IsContractTaskCreated = ({
         data: {
           id: contractId,
           contractStatus: staticEnums["ContractStatus"][status],
-          isTaskCreated: false,
+          // isTaskCreated: false,
         },
       })
     );
