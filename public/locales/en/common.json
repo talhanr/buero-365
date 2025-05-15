@@ -2693,7 +2693,7 @@
     "current_location": "Current Location",
     "all_day": "All-Day",
     "all_day_event": "All-day event",
-    "is_contract_task_des": "Would you like to create a task?",
+    "is_contract_task_des": "Would you like to update this contract in calendar?",
     "tab_headings": {
       "day": "Day",
       "week": "Week",
