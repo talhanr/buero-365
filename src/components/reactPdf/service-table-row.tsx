@@ -17,24 +17,35 @@ const styles = StyleSheet.create({
     maxWidth: 531,
     width: "100%",
   },
+  titleDescription: {
+    // color: "#000",
+    // fontSize: 8,
+    // fontWeight: 600,
+    // fontStyle: "medium",
+    width: 305,
+    marginRight: 20,
+  },
   descriptionTextTitle: {
     color: "#000",
     fontSize: 8,
-    fontWeight: 500,
+    fontWeight: 600,
     // fontStyle: "medium",
-    width: 135,
-    marginRight: 20,
+    // width: 135,
+    width: "100%",
+    // marginRight: 20,
   },
   descriptionText: {
     color: "#000",
     fontSize: 8,
     fontWeight: 500,
     // fontStyle: "medium",
-    width: 170,
-    marginRight: 20,
+    // width: 170,
+    width: "100%",
+    // marginRight: 20,
   },
   priceHeader: {
     flexDirection: "row",
+    alignItems: 'center',
     width: 216,
     color: "#000",
   },
@@ -61,8 +72,10 @@ export const ServiceTableRow = ({
   return (
     <View style={styles.headerContainer} break={pagebreak} wrap={false}>
       <View style={styles.headerRow}>
-        <Text style={styles.descriptionTextTitle}>{serviceTitle}</Text>
-        <Text style={styles.descriptionText}>{description}</Text>
+        <View style={styles.titleDescription}>
+          <Text style={styles.descriptionTextTitle}>{serviceTitle}</Text>
+          <Text style={styles.descriptionText}>{description}</Text>
+        </View>
         <View style={styles.priceHeader}>
           <Text style={styles.headerText}>{count}</Text>
           <Text style={styles.headerText}>{unit}</Text>
