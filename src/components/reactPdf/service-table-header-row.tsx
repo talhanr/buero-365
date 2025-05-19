@@ -21,7 +21,7 @@ const styles = StyleSheet.create({
     fontSize: 8,
     fontWeight: 500,
     // fontStyle: "medium",
-    width: 135,
+    width: 305,
     marginRight: 20,
   },
   headerDescription: {
@@ -56,7 +56,7 @@ export const ServiceTableHederRow = ({
 }) => {
   const langContent = {
     en: {
-      service: "Service / Product",
+      service: "Service / Product / Description",
       description: "Description",
       count: "Count",
       unit: "Unit",
@@ -65,7 +65,7 @@ export const ServiceTableHederRow = ({
       total: "Total",
     },
     de: {
-      service: "Dienstleistung / Produkt",
+      service: "Dienstleistung / Produkt / Beschreibung",
       description: "Beschreibung",
       count: "Anzahl",
       unit: "Einheit",
@@ -85,12 +85,12 @@ export const ServiceTableHederRow = ({
       <View style={styles.headerRow}>
         <Text style={styles.headerTitle}>
           {langContent[language as keyof typeof langContent]?.service ||
-            "Dienstleistung / Produkt"}
+            "Dienstleistung / Produkt / Beschreibung"}
         </Text>
-        <Text style={styles.headerDescription}>
+        {/* <Text style={styles.headerDescription}>
           {langContent[language as keyof typeof langContent]?.description ||
             "Beschreibung"}
-        </Text>
+        </Text> */}
 
         <View style={styles.priceHeader}>
           <Text style={styles.headerText}>
