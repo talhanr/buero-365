@@ -5,12 +5,14 @@ export const ProcutItemHeader = ({ isDiscount }: { isDiscount?: boolean }) => {
   return (
     <div className="bg-[#40506A] py-[8px] rounded-[4px] mb-3 pl-3">
       <div className="grid grid-cols-3 items-center">
-        <span className="col-span-1 text-white text-sm font-medium">
-          {translate("pdf.service")}
-        </span>
-        <span className="col-span-1 text-white text-sm font-medium">
-          {translate("pdf.description")}
-        </span>
+        <div className="col-span-2">
+          <span className="col-span-1 text-white text-sm font-medium">
+            {translate("pdf.service")}&nbsp;
+          </span>
+          <span className="col-span-1 text-white text-sm font-medium">
+            /&nbsp;{translate("pdf.description")}
+          </span>
+        </div>
         <div className="col-span-1 flex space-x-2 items-center pr-[44px] w-full">
           <span className="text-sm font-medium text-white min-w-[50px]">
             {translate("pdf.count")}

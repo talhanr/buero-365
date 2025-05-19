@@ -45,6 +45,7 @@ const styles = StyleSheet.create({
   },
   priceHeader: {
     flexDirection: "row",
+    alignItems: 'center',
     width: 216,
     color: "#000",
   },
