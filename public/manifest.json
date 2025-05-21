@@ -1,7 +1,7 @@
 {
-    "name": "Buero 365",
-    "short_name": "Buero 365",
-    "description": "Buero 365 is a web appplication that allows you to manage your office tasks and projects efficiently",
+    "name": "Büro 365",
+    "short_name": "Büro 365",
+    "description": "Büro 365 ist ein umfassendes Tool, das Ihre Geschäftsabläufe vereinfacht und rationalisiert. Es hilft Ihnen, wichtige Geschäftsaufgaben zu automatisieren, damit Sie sich auf das Wachstum Ihres Unternehmens konzentrieren können.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#ffffff",
