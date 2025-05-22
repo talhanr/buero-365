@@ -391,8 +391,8 @@ export const AddOfferDetailsFormField: GenerateLeadsCustomerFormField = (
         name: "companyName",
         placeholder: `${translate("offers.placeholders.company_name")}`,
         register,
-        setValue: setValue,
-        value: offerDetails?.leadID?.customerDetail?.companyName || "",
+        // setValue: setValue,
+        // value: offerDetails?.leadID?.customerDetail?.companyName || "",
       },
     };
     const divField = formField[fieldIndex]?.field as DivProps;
