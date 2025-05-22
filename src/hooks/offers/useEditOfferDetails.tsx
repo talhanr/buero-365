@@ -101,9 +101,11 @@ export const useEditOfferDetails = ({
             customerID: res?.payload?.leadID?.customerID,
             gender:
               staticEnums["Gender"][
-                res?.payload?.leadID?.customerDetail?.gender
+              res?.payload?.leadID?.customerDetail?.gender
               ],
             time: res?.payload?.time,
+            companyName: res?.payload?.leadID?.customerDetail?.companyName,
+
           });
         }
       );
@@ -187,6 +189,8 @@ export const useEditOfferDetails = ({
         gender:
           staticEnums["Gender"][offerDetails?.leadID?.customerDetail?.gender],
         time: offerDetails?.id && offerDetails?.time,
+        companyName: offerDetails?.leadID?.customerDetail?.companyName,
+
       });
     }
   }, [type]);
@@ -232,7 +236,7 @@ export const useEditOfferDetails = ({
       setValue("title", filteredContent?.offerContent?.title);
   }, [selectedContent]);
 
-  const handleContentSelect = () => {};
+  const handleContentSelect = () => { };
 
   const offerFields = AddOfferDetailsFormField(
     register,
