@@ -168,6 +168,7 @@ export const useEditOfferDetails = ({
         type: "New Customer",
         content: offerDetails?.content?.id,
         gender: null,
+        companyName: null,
       });
     } else {
       reset({
