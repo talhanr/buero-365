@@ -114,6 +114,8 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
         gender:
           staticEnums["Gender"][offerDetails?.leadID?.customerDetail?.gender],
         time: offerDetails?.time,
+        companyName: offerDetails?.leadID?.customerDetail?.companyName,
+
       });
     } else {
       setValue("type", "New Customer");
@@ -168,7 +170,7 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
     }
   };
 
-  const handleContentSelect = () => {};
+  const handleContentSelect = () => { };
 
   useMemo(() => {
     const filteredContent = content?.find(
@@ -233,6 +235,7 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
         content: offerDetails?.content?.id,
         gender: null,
         time: "08:00",
+        companyName: null,
       });
     } else if (type === "Existing Customer" && offerDetails?.id) {
       reset({
@@ -255,6 +258,8 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
         gender:
           staticEnums["Gender"][offerDetails?.leadID?.customerDetail?.gender],
         time: offerDetails?.time || "08:00",
+        companyName: offerDetails?.leadID?.customerDetail?.companyName,
+
       });
     } else if (type === "Existing Customer" && !offerDetails?.id) {
       dispatch(setLeads([]));
@@ -283,7 +288,7 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
     {}
   );
 
-  console.log(time);
+
 
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     if (offerDetails?.id) {
@@ -324,7 +329,7 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
         stage: ComponentsType?.addressAdded,
         isLeadCreated: data?.leadID ? true : false,
       };
-      console.log(data);
+      
 
       if (!apiData?.isLeadCreated) delete apiData["leadID"];
 
