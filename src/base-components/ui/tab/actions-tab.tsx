@@ -5,6 +5,7 @@ import { combineClasses } from "@/utils/utility";
 export interface ActionTabProps {
   previousClick: () => void;
   nextClick: () => void;
+  todayClick: () => void;
   containerClassName?: string;
   heading?: string;
 }
@@ -13,6 +14,7 @@ export const ActionsTab = ({
   containerClassName,
   nextClick,
   previousClick,
+  todayClick,
   heading,
 }: ActionTabProps) => {
   const defaultClasses = combineClasses(
@@ -21,15 +23,15 @@ export const ActionsTab = ({
   );
 
   const textView = combineClasses(
-    "border border-[#DADADA] rounded-lg px-2 xMini:px-3 xMini:py-[6px]"
+    "border border-[#DADADA] rounded-lg px-2 xMini:px-3 xMini:py-[6px] cursor-pointer"
   );
 
   return (
     <div className={defaultClasses}>
       <PreviousActionIcon onClick={previousClick} />
 
-      <div className={textView}>
-        <span className="text-xs xMini:text-base font-medium">{heading}</span>
+      <div className={textView} onClick={todayClick}>
+        <span className="text-xs xMini:text-base font-medium ">{heading}</span>
       </div>
       <NextActionIcon onClick={nextClick} />
     </div>
