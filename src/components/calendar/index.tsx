@@ -231,7 +231,15 @@ export const Calendar = () => {
     }
   };
   const handleTodayClick = () => {
-    switchView("timeGridDay")
+    if (calendarRef.current) {
+      const calendarApi = calendarRef.current.getApi();
+      calendarApi.today();
+      calendarApi.gotoDate(new Date());
+      setSelectedTab(selectedTab);
+      switchView(selectedTab)
+      updateDateDisplay(calendarApi.getDate(), selectedTab);
+    }
+
   };
 
   const getDayMaxEvents = () => {
