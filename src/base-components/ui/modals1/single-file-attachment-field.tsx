@@ -56,18 +56,12 @@ export const SingleFielAttachmentField = ({
   };
 
   const handleDrop = async (e: React.DragEvent<HTMLLabelElement>) => {
+    e.preventDefault();
     const file = e.dataTransfer.files[0];
+    if(!file) return;
     formdata.append("file", file);
-
-    const response = await dispatch(uploadFileToFirebase(formdata));
-    let newAttachement = attachements || [];
-
-    if (response?.payload) {
-      const name = getFileNameFromUrl(response?.payload);
-      newAttachement = { name, value: response?.payload };
-      setAttachements && setAttachements(newAttachement);
-      setFileUploaded(true);
-    }
+    setAttachements && setAttachements(file);
+    setFileUploaded(true);
   };
 
   return (
@@ -76,9 +70,8 @@ export const SingleFielAttachmentField = ({
         htmlFor={id}
         onDragOver={handleDragOver}
         onDrop={handleDrop}
-        className={`flex flex-col items-center justify-center border border-[#8F8F8F] border-dashed rounded-lg w-full h-auto ${
-          fileUploaded ? "cursor-not-allowed" : "cursor-pointer"
-        } px-[25px] py-10`}
+        className={`flex flex-col items-center justify-center border border-[#8F8F8F] border-dashed rounded-lg w-full h-auto ${fileUploaded ? "cursor-not-allowed" : "cursor-pointer"
+          } px-[25px] py-10`}
       >
         <div className="flex flex-col items-center gap-x-3">
           <svg
@@ -119,10 +112,9 @@ export const SingleFielAttachmentField = ({
 
       {fileUploaded && (
         <div
-          className={`mt-5 relative w-[99%] flex flex-col gap-3 h-fit border border-[#EBEBEB] rounded-md px-3 py-2 break-all ${
-            isOpenedFile ? "cursor-pointer" : "cursor-default"
-          }`}
-          // onClick={() => isOpenedFile && router.push("/content/pdf-preview")}
+          className={`mt-5 relative w-[99%] flex flex-col gap-3 h-fit border border-[#EBEBEB] rounded-md px-3 py-2 break-all ${isOpenedFile ? "cursor-pointer" : "cursor-default"
+            }`}
+        // onClick={() => isOpenedFile && router.push("/content/pdf-preview")}
         >
           <div className="flex items-center gap-3 cursor-pointer">
             <Image
