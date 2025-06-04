@@ -68,7 +68,7 @@ export const Calendar = () => {
   const calendarRef = useRef<FullCalendar>(null);
   const [currentDate, setCurrentDate] = useState<string>("");
   const [moreModalDate, setMoreModalDate] = useState<string>("");
-  const [selectedTab, setSelectedTab] = useState<ViewType>("timeGridDay");
+  const [selectedTab, setSelectedTab] = useState<ViewType>("dayGridMonth");
   const isSmallScreen = useIsSmallScreen(); // 1100px check
   const isSmallWeekScreen = useIsSmallWeekScreen(); // 768px check
   const { currentLanguage } = useAppSelector((state) => state.global);
@@ -230,6 +230,17 @@ export const Calendar = () => {
       updateDateDisplay(calendarApi.getDate(), selectedTab);
     }
   };
+  const handleTodayClick = () => {
+    if (calendarRef.current) {
+      const calendarApi = calendarRef.current.getApi();
+      calendarApi.today();
+      calendarApi.gotoDate(new Date());
+      setSelectedTab(selectedTab);
+      switchView(selectedTab)
+      updateDateDisplay(calendarApi.getDate(), selectedTab);
+    }
+
+  };
 
   const getDayMaxEvents = () => {
     return isSmallScreen ? 2 : true;
@@ -352,6 +363,7 @@ export const Calendar = () => {
           <ActionsTab
             previousClick={handlePrviousClick}
             nextClick={handleNextClick}
+            todayClick={handleTodayClick}
             heading={translate("calendar.today")}
           />
         </div>
