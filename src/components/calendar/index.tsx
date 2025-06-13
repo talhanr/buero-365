@@ -97,12 +97,32 @@ export const Calendar = () => {
 
   const events = prepareEvents(rawEvents);
   const isEditTask = router.query.isUpdateTask;
+  const contractIdRef = useRef<boolean>(false);
+  const [contractId, setContractId] = useState<string | null>(null);
+
+  // useEffect(() => {
+  //   if (isContractId) {
+  //     setIsModal(true);
+  //   }
+  // }, [isContractId]);
 
   useEffect(() => {
-    if (isContractId) {
-      setIsModal(true);
+    const hasReloaded = window.localStorage.getItem("hasReloaded");
+
+    if (hasReloaded) {
+      setContractId(null);
+      window.localStorage.removeItem("hasReloaded");
+    } else {
+      window.localStorage.setItem("hasReloaded", "true");
     }
-  }, [isContractId]);
+
+    if (!contractIdRef.current) {
+      if (router.query.isContractId) {
+        setContractId(router.query.isContractId as string);
+      }
+      contractIdRef.current = true;
+    }
+  }, [router.query.isContractId]);
 
   const handleAddContractTask = () => {
     // if (!isContractId) {
@@ -118,7 +138,6 @@ export const Calendar = () => {
   };
 
   const updateDateDisplay = (date: Date, viewType: ViewType) => {
-
     let formattedDate = "";
     if (viewType === "timeGridDay") {
       const currentDate = calendarDayDateFormat(
@@ -236,10 +255,9 @@ export const Calendar = () => {
       calendarApi.today();
       calendarApi.gotoDate(new Date());
       setSelectedTab(selectedTab);
-      switchView(selectedTab)
+      switchView(selectedTab);
       updateDateDisplay(calendarApi.getDate(), selectedTab);
     }
-
   };
 
   const getDayMaxEvents = () => {
