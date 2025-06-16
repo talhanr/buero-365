@@ -118,6 +118,7 @@ export const Calendar = () => {
   };
 
   const updateDateDisplay = (date: Date, viewType: ViewType) => {
+
     let formattedDate = "";
     if (viewType === "timeGridDay") {
       const currentDate = calendarDayDateFormat(
@@ -235,9 +236,10 @@ export const Calendar = () => {
       calendarApi.today();
       calendarApi.gotoDate(new Date());
       setSelectedTab(selectedTab);
-      switchView(selectedTab);
+      switchView(selectedTab)
       updateDateDisplay(calendarApi.getDate(), selectedTab);
     }
+
   };
 
   const getDayMaxEvents = () => {
