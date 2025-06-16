@@ -97,32 +97,12 @@ export const Calendar = () => {
 
   const events = prepareEvents(rawEvents);
   const isEditTask = router.query.isUpdateTask;
-  const contractIdRef = useRef<boolean>(false);
-  const [contractId, setContractId] = useState<string | null>(null);
-
-  // useEffect(() => {
-  //   if (isContractId) {
-  //     setIsModal(true);
-  //   }
-  // }, [isContractId]);
 
   useEffect(() => {
-    const hasReloaded = window.localStorage.getItem("hasReloaded");
-
-    if (hasReloaded) {
-      setContractId(null);
-      window.localStorage.removeItem("hasReloaded");
-    } else {
-      window.localStorage.setItem("hasReloaded", "true");
+    if (isContractId) {
+      setIsModal(true);
     }
-
-    if (!contractIdRef.current) {
-      if (router.query.isContractId) {
-        setContractId(router.query.isContractId as string);
-      }
-      contractIdRef.current = true;
-    }
-  }, [router.query.isContractId]);
+  }, [isContractId]);
 
   const handleAddContractTask = () => {
     // if (!isContractId) {
