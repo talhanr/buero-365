@@ -210,16 +210,16 @@ export default function useAddTask({
           const noteDetail = `
                               <span style="font-size: 16px; font-weight: 600; color: #4A13E7;">
                                   ${translate(
-                                    "contracts.card_content.heading"
-                                  )}.
+            "contracts.card_content.heading"
+          )}.
                               </span>
                               
                               <div style="display: flex; flex-direction: column;">
                                   <div style="display: flex; align-items: center; gap: 4px;">
                                       <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
                                           ${translate(
-                                            "pdf.label_nr_contract"
-                                          )} ${translate("pdf.no")}:
+            "pdf.label_nr_contract"
+          )} ${translate("pdf.no")}:
                                       </span>
                                       <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
                                           ${contractDetails?.contractNumber}
@@ -231,9 +231,9 @@ export default function useAddTask({
                                       </span>
                                       <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
                                           ${pdfDateFormat(
-                                            contractDetails?.createdAt || "",
-                                            currentLanguage || "de"
-                                          )}
+            contractDetails?.createdAt || "",
+            currentLanguage || "de"
+          )}
                                       </span>
                                   </div>
                                   <div style="display: flex; align-items: center; gap: 4px;">
@@ -241,12 +241,11 @@ export default function useAddTask({
                                           ${translate("pdf.created_by")}:
                                       </span>
                                       <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
-                                          ${
-                                            contractDetails?.createdBy
-                                              ?.fullName ||
-                                            contractDetails?.offerID?.createdBy
-                                              ?.fullName
-                                          }
+                                          ${contractDetails?.createdBy
+              ?.fullName ||
+            contractDetails?.offerID?.createdBy
+              ?.fullName
+            }
                                       </span>
                                   </div>
                               </div>
@@ -258,9 +257,8 @@ export default function useAddTask({
                               </span>
                               
                               <div style="display: flex; flex-direction: column;">
-                              ${
-                                customerName && customerName.trim() !== ""
-                                  ? `<div style="display: flex; align-items: center; gap: 4px;">
+                              ${customerName && customerName.trim() !== ""
+              ? `<div style="display: flex; align-items: center; gap: 4px;">
                                     <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
                                         ${translate("pdf.name")}:
                                     </span>
@@ -268,12 +266,11 @@ export default function useAddTask({
                                         ${customerName}
                                     </span>
                                 </div>`
-                                  : ""
-                              }
+              : ""
+            }
                               
-                                  ${
-                                    customerEmail && customerEmail.trim() !== ""
-                                      ? `<div style="display: flex; align-items: center; gap: 4px;">
+                                  ${customerEmail && customerEmail.trim() !== ""
+              ? `<div style="display: flex; align-items: center; gap: 4px;">
                                       <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
                                           ${translate("pdf.email")}:
                                       </span>
@@ -281,12 +278,11 @@ export default function useAddTask({
                                           ${customerEmail}
                                       </span>
                                   </div>`
-                                      : ""
-                                  }
-                                  ${
-                                    customerPhoneNumber &&
-                                    customerPhoneNumber.trim() !== ""
-                                      ? `<div style="display: flex; align-items: center; gap: 4px;">
+              : ""
+            }
+                                  ${customerPhoneNumber &&
+              customerPhoneNumber.trim() !== ""
+              ? `<div style="display: flex; align-items: center; gap: 4px;">
                                       <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
                                           ${translate("pdf.phone")}:
                                       </span>
@@ -294,16 +290,16 @@ export default function useAddTask({
                                           ${customerPhoneNumber}
                                       </span>
                                   </div>`
-                                      : ""
-                                  }
+              : ""
+            }
                               </div>
                               
                               <br />
                               
                               <span style="font-size: 16px; font-weight: 600; color: #4A13E7;">
                                   ${translate(
-                                    "contracts.table_headings.title"
-                                  )}.
+              "contracts.table_headings.title"
+            )}.
                               </span>
                               <p style="font-size: 16px; font-weight: 500; color: #2A2E3A;">
                                   ${contractDetails?.title}
@@ -311,298 +307,269 @@ export default function useAddTask({
                               
                               <br />
                               
-                              ${
-                                contractDetails?.offerID?.addressID?.address
-                                  ?.length > 0
-                                  ? `
+                              ${contractDetails?.offerID?.addressID?.address
+              ?.length > 0
+              ? `
                                     <span style="font-size: 16px; font-weight: 600; color: #FE9244;">
                                       ${translate(
-                                        "customers.details.address_details"
-                                      )}.
+                "customers.details.address_details"
+              )}.
                                     </span>
                                     <div style="display: flex; flex-direction: column; gap: 8px;">
                                       ${contractDetails?.offerID?.addressID?.address
-                                        ?.map(
-                                          (address: any, index: number) => `
+                ?.map(
+                  (address: any, index: number) => `
                                           <div key=${index} style="display: flex; flex-direction: column; gap: 2px;">
                                             <p style="font-size: 14px; font-weight: 500; color: #2A2E3A;">
                                               ${address.label}:
                                             </p>
                                             <p style="font-size: 14px; font-weight: 500; color: #2A2E3A;">
-                                              ${address.streetNumber}, ${
-                                            address.postalCode
-                                          }, ${
-                                            (address.country,
-                                            address.description || "")
-                                          }
+                                              ${address.streetNumber}, ${address.postalCode
+                    }, ${(address.country,
+                      address.description || "")
+                    }
                                             </p>
                                           </div>
                                         `
-                                        )
-                                        .join("")}
+                )
+                .join("")}
                                     </div>
                                   `
-                                  : ""
-                              }<br />
+              : ""
+            }<br />
                               <div style="display: flex; flex-direction: column; gap: 2px;">
                                   <span style="font-size: 14px; font-weight: 600; color: #45C769;">
-                                      ${
-                                        workDates?.length === 1
-                                          ? translate("pdf.work_date")
-                                          : translate("pdf.work_dates")
-                                      }
+                                      ${workDates?.length === 1
+              ? translate("pdf.work_date")
+              : translate("pdf.work_dates")
+            }
                                       :
                                   </span>
                                  <span style="font-size: 14px; font-weight: 400; color: #4A13E7;">
                       ${workDates
-                        ?.map(
-                          (date: any, index: number) =>
-                            `${formatDateTimeToDate(date.startDate)}${
-                              date.endDate
-                                ? " bis " +
-                                  formatDateTimeToDate(date.endDate) +
-                                  (workDates?.length - 1 != index ? ", " : ".")
-                                : workDates?.length - 1 != index
-                                ? ", "
-                                : "."
-                            }`
-                        )
-                        .join("")}
+              ?.map(
+                (date: any, index: number) =>
+                  `${formatDateTimeToDate(date.startDate)}${date.endDate
+                    ? " bis " +
+                    formatDateTimeToDate(date.endDate) +
+                    (workDates?.length - 1 != index ? ", " : ".")
+                    : workDates?.length - 1 != index
+                      ? ", "
+                      : "."
+                  }`
+              )
+              .join("")}
                       ${time ? ` Um ${time} Uhr` : ""}
                     </span>
                     
                               </div>
                               
                               <br />
-                              ${
-                                serviceItem?.length > 0
-                                  ? `<span style="font-size: 16px; font-weight: 600; color: #4A13E7;">
+                              ${serviceItem?.length > 0
+              ? `<span style="font-size: 16px; font-weight: 600; color: #4A13E7;">
                                         ${translate(
-                                          "services.service_detail_tab"
-                                        )}
+                "services.service_detail_tab"
+              )}
                                      </span>
                                       
                                      <figure class="table" style="width: 100%; margin: 0; padding: 0;">
                                      <table style="width: 100%; border-collapse: separate; border-spacing: 0; border: 0px solid black; margin-top: 8px;">
                                        <tbody>
                                          ${serviceItem
-                                           ?.map(
-                                             (
-                                               item: any,
-                                               index: number,
-                                               arr: any
-                                             ) => `
+                ?.map(
+                  (
+                    item: any,
+                    index: number,
+                    arr: any
+                  ) => `
                                              <tr>
                                                <td style="padding: 8px; background-color: #F6F7F8; border: 0px solid black;">
                                                  <div key=${index} style="padding:8px; border-radius: 4px;">
                                                    <div style="display: flex; gap: 8px;">
                                                      <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
                                                        ${translate(
-                                                         "common.title"
-                                                       )}:&nbsp;&nbsp;
+                    "common.title"
+                  )}:&nbsp;&nbsp;
                                                      </span>
                                                      <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
                                                        ${item?.serviceTitle}
                                                      </span>
                                                    </div>
                               
-                                                   ${
-                                                     item?.description
-                                                       ? `<div style="">
+                                                   ${item?.description
+                      ? `<div style="">
                                                             <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
                                                               ${translate(
-                                                                "pdf.description"
-                                                              )}:&nbsp;&nbsp;
+                        "pdf.description"
+                      )}:&nbsp;&nbsp;
                                                             </span>
                                                             <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                                              ${
-                                                                item?.description
-                                                              }
+                                                              ${item?.description
+                      }
                                                             </span>
                                                           </div>`
-                                                       : ""
-                                                   }
+                      : ""
+                    }
                               
                                                    <div style="">
-                                                      ${
-                                                        item?.count
-                                                          ? `<span style="">
+                                                      ${item?.count
+                      ? `<span style="">
                                                               <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
                                                                 ${translate(
-                                                                  "contracts.service_details.count"
-                                                                )}:&nbsp;&nbsp;
+                        "contracts.service_details.count"
+                      )}:&nbsp;&nbsp;
                                                               </span>
                                                               <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                                                ${
-                                                                  item?.count
-                                                                }&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                ${item?.count
+                      }&nbsp;&nbsp;&nbsp;&nbsp;
                                                               </span>
                                                             </span>`
-                                                          : ""
-                                                      }
-                                                      ${
-                                                        item?.unit
-                                                          ? `<span>
+                      : ""
+                    }
+                                                      ${item?.unit
+                      ? `<span>
                                                               <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
                                                                 ${translate(
-                                                                  "contracts.service_details.unit"
-                                                                )}:&nbsp;&nbsp;
+                        "contracts.service_details.unit"
+                      )}:&nbsp;&nbsp;
                                                               </span>
                                                               <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                                                ${
-                                                                  item?.unit
-                                                                }&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                ${item?.unit
+                      }&nbsp;&nbsp;&nbsp;&nbsp;
                                                               </span>
                                                             </span>`
-                                                          : ""
-                                                      }
-                                                      ${
-                                                        item?.price
-                                                          ? `<span>
+                      : ""
+                    }
+                                                      ${item?.price
+                      ? `<span>
                                                               <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
                                                                 ${translate(
-                                                                  "contracts.service_details.price"
-                                                                )}:&nbsp;&nbsp;
+                        "contracts.service_details.price"
+                      )}:&nbsp;&nbsp;
                                                               </span>
                                                               <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                                                ${
-                                                                  item?.price
-                                                                }&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                ${item?.price
+                      }&nbsp;&nbsp;&nbsp;&nbsp;
                                                               </span>
                                                             </span>`
-                                                          : ""
-                                                      }
-                                                      ${
-                                                        item?.discount
-                                                          ? `<span>
+                      : ""
+                    }
+                                                      ${item?.discount
+                      ? `<span>
                                                               <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
                                                                 ${translate(
-                                                                  "common.discount"
-                                                                )}:&nbsp;&nbsp;
+                        "common.discount"
+                      )}:&nbsp;&nbsp;
                                                               </span>
                                                               <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                                                ${
-                                                                  item?.discount
-                                                                }&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                ${item?.discount
+                      }&nbsp;&nbsp;&nbsp;&nbsp;
                                                               </span>
                                                             </span>`
-                                                          : ""
-                                                      }
-                                                      ${
-                                                        item?.totalPrice
-                                                          ? `<span>
+                      : ""
+                    }
+                                                      ${item?.totalPrice
+                      ? `<span>
                                                               <span style="font-size: 14px; font-weight: 500; color: #4A13E7;">
                                                                 ${translate(
-                                                                  "pdf.total"
-                                                                )}:&nbsp;&nbsp;
+                        "pdf.total"
+                      )}:&nbsp;&nbsp;
                                                               </span>
                                                               <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                                                ${
-                                                                  item?.totalPrice
-                                                                }&nbsp;&nbsp;&nbsp;&nbsp;
+                                                                ${item?.totalPrice
+                      }&nbsp;&nbsp;&nbsp;&nbsp;
                                                               </span>
                                                             </span>`
-                                                          : ""
-                                                      }
+                      : ""
+                    }
                                                     </div>
                                                  </div>
                                                </td>
                                              </tr>
                                              
-                                             ${
-                                               index != arr.length - 1 &&
-                                               `<tr><td style="height: 12px; border: 0px solid black;"></td></tr>` || ""
-                                             }`
-                                           )
-                                           .join("")}
+                                             ${index != arr.length - 1 &&
+                    `<tr><td style="height: 12px; border: 0px solid black;"></td></tr>` || ""
+                    }`
+                )
+                .join("")}
                                        </tbody>
                                      </table></figure>`
-                                  : ""
-                              }     
+              : ""
+            }     
                               </div>
                               <p></p>
-                              ${
-                                subTotal
-                                  ? `<p>
+                              ${subTotal
+              ? `<p>
                                       <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
                                         ${translate("pdf.sub_total")}:
                                       </span>
                                       <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                        ${Number(subTotal).toFixed(2)} ${
-                                      systemSettings?.currency
-                                    }
+                                        ${Number(subTotal).toFixed(2)} ${systemSettings?.currency
+              }
                                       </span>
                                     </p>`
-                                  : ""
-                              }
-                              ${
-                                discount && discount !== 0 && discountValue
-                                  ? `<p>
+              : ""
+            }
+                              ${discount && discount !== 0 && discountValue
+              ? `<p>
                                       <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
                                         ${translate("pdf.discount")}:
                                       </span>
                                       <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                        - ${Number(discountValue).toFixed(2)} ${
-                                      systemSettings?.currency
-                                    }
-                                        ${
-                                          discountType &&
-                                          discountType === "Percent"
-                                            ? `(${discount}%)`
-                                            : ""
-                                        }
+                                        - ${Number(discountValue).toFixed(2)} ${systemSettings?.currency
+              }
+                                        ${discountType &&
+                discountType === "Percent"
+                ? `(${discount}%)`
+                : ""
+              }
                                       </span>
                                     </p>`
-                                  : ""
-                              }
-                              ${
-                                totalAfterDiscount
-                                  ? `<p>
+              : ""
+            }
+                              ${totalAfterDiscount
+              ? `<p>
                                       <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
                                         ${translate(
-                                          "pdf.total_after_discount"
-                                        )}:
+                "pdf.total_after_discount"
+              )}:
                                       </span>
                                       <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
                                         ${Number(totalAfterDiscount).toFixed(
-                                          2
-                                        )} ${systemSettings?.currency}
+                2
+              )} ${systemSettings?.currency}
                                       </span>
                                     </p>`
-                                  : ""
-                              }
-                              ${
-                                tax && calculatedTax
-                                  ? `<p>
+              : ""
+            }
+                              ${tax && calculatedTax
+              ? `<p>
                                       <span style="font-size: 14px; font-weight: 600; color: #2A2E3A;">
                                         Mwst (${tax}%):
                                       </span>
                                       <span style="font-size: 14px; font-weight: 400; color: #2A2E3A;">
-                                        ${Number(calculatedTax).toFixed(2)} ${
-                                      systemSettings?.currency
-                                    }
+                                        ${Number(calculatedTax).toFixed(2)} ${systemSettings?.currency
+              }
                                       </span>
                                     </p>`
-                                  : ""
-                              }
-                              ${
-                                grandTotal
-                                  ? `<span style="background-color: #404F6A;">
+              : ""
+            }
+                              ${grandTotal
+              ? `<span style="background-color: #404F6A;">
                                       <span style="background-color: #404F6A; font-weight: 600;">
                                         <span style="color: #fff">${translate(
-                                          "pdf.grand_total"
-                                        )}</span>: 
+                "pdf.grand_total"
+              )}</span>: 
                                       </span>
                                       <span style="font-weight: 600; background-color: #404F6A;">
                                         <span style="color: #fff">${Number(
-                                          grandTotal
-                                        ).toFixed(2)} ${
-                                      systemSettings?.currency
-                                    }</span>
+                grandTotal
+              ).toFixed(2)} ${systemSettings?.currency
+              }</span>
                                       </span>
                                     </span>`
-                                  : ""
-                              }
+              : ""
+            }
                               `;
           const title =
             (contractDetails?.title || "") +
@@ -718,26 +685,26 @@ export default function useAddTask({
       title: data.title,
       date: isUpdate
         ? taskDetail?.date?.map((item) => {
-            if (moment(item.startDate).isSame(taskDetail?.clickedStartDate)) {
-              return {
-                startDate: data.isAllDay
-                  ? moment(data.date[0].startDate).format("YYYY-MM-DD")
-                  : moment(data.date[0].startDate).toISOString(),
-                endDate: data.isAllDay
-                  ? moment(data.date[0].endDate).format("YYYY-MM-DD")
-                  : moment(data.date[0].endDate).toISOString(),
-              };
-            }
-            return item;
-          })
+          if (moment(item.startDate).isSame(taskDetail?.clickedStartDate)) {
+            return {
+              startDate: data.isAllDay
+                ? moment(data.date[0].startDate).format("YYYY-MM-DD")
+                : moment(data.date[0].startDate).toISOString(),
+              endDate: data.isAllDay
+                ? moment(data.date[0].endDate).format("YYYY-MM-DD")
+                : moment(data.date[0].endDate).toISOString(),
+            };
+          }
+          return item;
+        })
         : data.date?.map((dateItem: any) => ({
-            startDate: data.isAllDay
-              ? moment(dateItem.startDate).format("YYYY-MM-DD")
-              : moment(dateItem.startDate).toISOString(),
-            endDate: data.isAllDay
-              ? moment(dateItem.endDate).format("YYYY-MM-DD")
-              : moment(dateItem.endDate).toISOString(),
-          })),
+          startDate: data.isAllDay
+            ? moment(dateItem.startDate).format("YYYY-MM-DD")
+            : moment(dateItem.startDate).toISOString(),
+          endDate: data.isAllDay
+            ? moment(dateItem.endDate).format("YYYY-MM-DD")
+            : moment(dateItem.endDate).toISOString(),
+        })),
       isAllDay: data.isAllDay,
       // colour:
       //   data.colour === "#38AD38"
@@ -754,17 +721,16 @@ export default function useAddTask({
       },
       type:
         staticEnums["TaskType"][taskDetail?.type] ||
-        staticEnums["TaskType"]["Task"],
+          isContractId ? staticEnums["TaskType"]["Contract"] : staticEnums["TaskType"]["Task"],
     };
 
-    if (taskDetail?.contractID) {
-      formattedData.contractID = taskDetail?.contractID;
+    if (taskDetail?.contractID || isContractId) {
+      formattedData.contractID = taskDetail?.contractID || isContractId;
     }
 
     if (isRemainder) {
       formattedData.alertTime = data.alertTime;
     }
-
     const res = isUpdate
       ? await dispatch(
           updateContractTask({
