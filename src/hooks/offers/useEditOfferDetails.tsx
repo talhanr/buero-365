@@ -74,7 +74,6 @@ export const useEditOfferDetails = ({
   } = useForm<FieldValues>({
     resolver: yupResolver<FieldValues>(schema),
   });
-
   useEffect(() => {
     if (offer) {
       dispatch(readOfferDetails({ params: { filter: offer } })).then(
@@ -168,7 +167,7 @@ export const useEditOfferDetails = ({
         type: "New Customer",
         content: offerDetails?.content?.id,
         gender: null,
-        companyName: null,
+        // companyName: null,
       });
     } else {
       reset({
