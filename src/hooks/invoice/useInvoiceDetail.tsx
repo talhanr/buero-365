@@ -299,19 +299,21 @@ export default function useInvoiceDetail() {
     dispatch(updateModalType({ type: ModalType.EXISTING_NOTES }));
   };
 
-  const handlePaymentStatusChange = async (id: string, status: string) => {
+  const handlePaymentStatusChange = async (id: string, status: string, paidDate?: string) => {
     dispatch(
       updateModalType({
         type: ModalType.INVOICE_PAYMENT_STATUS,
         data: {
           id: id,
           status: status,
+          paidDate: paidDate
         },
       })
     );
   };
 
-  const handlePaidInvoice = async (id: string, status: string) => {
+  const handlePaidInvoice = async (id: string, status: string, paidDate?: string) => {
+    
     if (status === "Pending") {
       const res = await dispatch(
         updateInvoiceStatus({
@@ -335,6 +337,7 @@ export default function useInvoiceDetail() {
           data: {
             id: id,
             status: status,
+            paidDate: paidDate
           },
         })
       );
@@ -347,10 +350,11 @@ export default function useInvoiceDetail() {
   const handleInvoiceStatusUpdate = async (
     id: string,
     status: string,
-    type: string
+    type: string,
+    paidDate?: string
   ) => {
     if (status === "Paid") {
-      handlePaidInvoice(id, status);
+      handlePaidInvoice(id, status, paidDate);
     } else {
       if (type === "invoice") {
         const res = await dispatch(

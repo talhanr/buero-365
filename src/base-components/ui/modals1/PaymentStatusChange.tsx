@@ -8,7 +8,7 @@ import { useTranslation } from "next-i18next";
 export interface PaymentStatusModalProps {
   onClose: () => void;
   onSuccess: () => void;
-  onPaidDate: (id: string, status: string) => void;
+  onPaidDate: (id: string, status: string,paidDate?:string) => void;
   heading: string;
 }
 
@@ -19,13 +19,14 @@ export const PaymentStatusChange = ({
   onPaidDate,
 }: PaymentStatusModalProps) => {
   const { t: translate } = useTranslation();
-  const { id, status } = useAppSelector((state) => state.global.modal.data);
+  const { id, status,paidDate } = useAppSelector((state) => state.global.modal.data);
+  
   const { loading } = useAppSelector((state) => state.invoice);
 
   const newStatus = status === "Pending" ? "Paid" : "Pending";
 
   const handlePaid = () => {
-    onPaidDate(id, newStatus);
+    onPaidDate(id, newStatus,paidDate);
   };
 
   return (

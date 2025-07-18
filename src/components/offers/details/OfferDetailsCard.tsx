@@ -265,7 +265,9 @@ const OfferDetailsCard = ({
                   color: `${getEmailColor(offerDetails?.emailStatus)}`,
                 }}
               >
-                {translate(`email_status.${offerDetails?.emailStatus}`)}
+                {translate(
+                  `updated_email_status.email_status.${offerDetails?.emailStatus}`
+                )}
               </span>
             )}
           </div>

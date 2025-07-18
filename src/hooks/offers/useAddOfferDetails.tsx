@@ -235,7 +235,7 @@ export const useAddOfferDetails = (onHandleNext: Function) => {
         content: offerDetails?.content?.id,
         gender: null,
         time: "08:00",
-        companyName: null,
+        // companyName: null,
       });
     } else if (type === "Existing Customer" && offerDetails?.id) {
       reset({

@@ -234,7 +234,7 @@ const ContractDetailsCard = ({
                   color: `${getEmailColor(contractDetails?.emailStatus)}`,
                 }}
               >
-                {translate(`email_status.${contractDetails?.emailStatus}`)}
+                {translate(`updated_email_status.email_status.${contractDetails?.emailStatus}`)}
               </div>
             )}
           </div>

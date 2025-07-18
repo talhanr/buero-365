@@ -34,6 +34,8 @@ const AddNewLeadsData = () => {
   const [tabType, setTabType] = useState<ComponentsType>(
     (leadDetails?.id && leadDetails?.stage) || ComponentsType.customerAdd
   );
+  const tab = +(router.query?.tab ?? "0");
+  const leadId = router?.query?.leadId;
 
   const tabSection: tabArrayTypes[] = [
     {
@@ -207,12 +209,13 @@ const AddNewLeadsData = () => {
   const renderModal = () => {
     return MODAL_CONFIG[modal.type] || null;
   };
-
   useEffect(() => {
     setTabType(
-      (leadDetails?.id && leadDetails?.stage) || ComponentsType.customerAdd
+      (leadDetails?.id && leadDetails?.stage) ||
+        tab ||
+        ComponentsType.customerAdd
     );
-  }, [leadDetails?.id]);
+  }, [leadDetails?.id, tab]);
 
   useEffect(() => {
     if (tabType !== null) {
@@ -226,10 +229,16 @@ const AddNewLeadsData = () => {
   return (
     <>
       <div className="xLarge:fixed mb-5">
-        <p className="mb-5 text-2xl text-[#222B45] font-semibold">
-          {translate("leads.add_new_lead")}
-        </p>
-        <div className="flex flex-wrap xLarge:flex-col gap-[14px]">
+        {tab != null && !leadId && (
+          <p className="mb-5 text-2xl text-[#222B45] font-semibold">
+            {translate("leads.add_new_lead")}
+          </p>
+        )}
+        <div
+          className={`flex flex-wrap xLarge:flex-col gap-[14px] ${
+            tab != null && leadId && "mt-[52px]"
+          }`}
+        >
           {tabSection?.map((item, index) => (
             <OfferTabs
               isSelected={tabType === index}

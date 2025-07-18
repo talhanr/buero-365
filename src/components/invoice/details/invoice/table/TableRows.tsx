@@ -12,7 +12,7 @@ export interface SubInvoiceTableProps {
   handlePaymentStatusUpdate: (id: string, status: string, type: string) => void;
   handleInvoiceEdit: (item: any) => void;
   handleRecurringInvoiceEdit: (item: any) => void;
-  onPaymentStatusChange: (id: string, status: string) => void;
+  onPaymentStatusChange: (id: string, status: string,paidDate?:string) => void;
 }
 const TableRows = ({
   dataToAdd,
@@ -124,7 +124,7 @@ const TableRows = ({
                     className="text-white px-2 flex justify-center items-center py-2 text-center rounded-md text-sm min-w-[70px] w-full"
                   >
                     {" "}
-                    {translate(`email_status.${item?.emailStatus}`)}{" "}
+                    {translate(`updated_email_status.email_status.${item?.emailStatus}`)}{" "}
                   </span>{" "}
                 </div>{" "}
                 <span className="py-4" onClick={(e) => e.stopPropagation()}>
@@ -219,7 +219,7 @@ const TableRows = ({
                 {" "}
                 <span
                   onClick={() =>
-                    onPaymentStatusChange(item?.id, item?.invoiceStatus)
+                    onPaymentStatusChange(item?.id, item?.invoiceStatus,item?.paidDate)
                   }
                   className={`${
                     item?.invoiceStatus === "Pending"
