@@ -122,7 +122,7 @@ const TableRows = ({
                     {item.sentEmail +
                       "/" +
                       item.totalEmail +
-                      ` ${translate("updated_email_status.email_status.Sent")}`}
+                      ` ${translate("email_status.Sent")}`}
                   </div>
                 </span>
 

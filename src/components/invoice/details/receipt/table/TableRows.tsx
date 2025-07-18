@@ -107,7 +107,7 @@ const TableRows = ({
                     }}
                     className="text-white px-2 py-2 text-center rounded-md text-sm flex justify-center items-center min-w-[70px] w-full"
                   >
-                    {translate(`email_status.${item?.emailStatus}`)}
+                    {translate(`updated_email_status.email_status.${item?.emailStatus}`)}
                   </div>
                 </span>
 

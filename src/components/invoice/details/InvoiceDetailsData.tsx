@@ -228,7 +228,7 @@ const InvoiceDetailsData = ({
                   "/" +
                   invoiceDetails?.totalEmail +
                   " " +
-                  translate(`updated_email_status.email_status.Sent`)}
+                  translate(`email_status.Sent`)}
               </span>
             </div>
           </div>

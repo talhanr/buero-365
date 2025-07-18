@@ -151,7 +151,7 @@ const EmailCard = ({
                 color: `${getEmailColor(emailStatus)}`,
               }}
             >
-              {translate(`email_status.${emailStatus}`)}
+              {translate(`updated_email_status.email_status.${emailStatus}`)}
             </span>
           )}
         </div>
