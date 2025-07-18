@@ -34,6 +34,8 @@ const AddNewLeadsData = () => {
   const [tabType, setTabType] = useState<ComponentsType>(
     (leadDetails?.id && leadDetails?.stage) || ComponentsType.customerAdd
   );
+  const tab = +(router.query?.tab ?? "0");
+  const leadId = router?.query?.leadId;
 
   const tabSection: tabArrayTypes[] = [
     {
@@ -207,12 +209,13 @@ const AddNewLeadsData = () => {
   const renderModal = () => {
     return MODAL_CONFIG[modal.type] || null;
   };
-
   useEffect(() => {
     setTabType(
-      (leadDetails?.id && leadDetails?.stage) || ComponentsType.customerAdd
+      (leadDetails?.id && leadDetails?.stage) ||
+        tab ||
+        ComponentsType.customerAdd
     );
-  }, [leadDetails?.id]);
+  }, [leadDetails?.id, tab]);
 
   useEffect(() => {
     if (tabType !== null) {

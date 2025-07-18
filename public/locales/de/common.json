@@ -772,6 +772,7 @@
       "price": "Gesamtpreis",
       "email_status": "E-Mail Status",
       "paid": "Bezahlt",
+      "unpaid": "Unbezahlt",
       "status": "Status",
       "notes": "Notizen",
       "edit": "Bearbeiten"
