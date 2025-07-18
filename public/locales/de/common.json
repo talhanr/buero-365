@@ -772,6 +772,7 @@
       "price": "Gesamtpreis",
       "email_status": "E-Mail Status",
       "paid": "Bezahlt",
+      "unpaid": "Unbezahlt",
       "status": "Status",
       "notes": "Notizen",
       "edit": "Bearbeiten"
@@ -1759,6 +1760,13 @@
       "company_placeholder": "Bitte geben Sie Ihren Firmennamen ein",
       "web_placeholder": "Geben Sie Ihre Website ein",
       "mwst_placeholder": "Bitte geben Sie Ihre Mwst-Nummer ein"
+    },
+    "email_status": {
+      "Post": "Post",
+      "Pending": "Ausstehend",
+      "Sent": "Erneut senden",
+      "Failed": "Gescheitert",
+      "opend": "Geöffnet"
     }
   },
   "pdf_preview": {
@@ -2748,6 +2756,15 @@
     "go_to_payments": "Weiter",
     "empty": {
       "title": "Keine Zahlung gefunden"
+    }
+  },
+  "updated_email_status": {
+    "email_status": {
+      "Post": "Post",
+      "Pending": "Ausstehend",
+      "Sent": "Erneut senden",
+      "Failed": "Gescheitert",
+      "opend": "Geöffnet"
     }
   }
 }

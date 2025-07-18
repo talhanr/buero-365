@@ -25,6 +25,8 @@ export const useAddNewLeadCustomer = (onHandleNext: Function) => {
   const { customer, customerDetails } = useAppSelector(
     (state) => state.customer
   );
+  const tab = router.query?.tab ?? "0";
+  const leadId = router.query?.leadId;
 
   useEffect(() => {
     dispatch(
@@ -33,8 +35,17 @@ export const useAddNewLeadCustomer = (onHandleNext: Function) => {
   }, []);
 
   const onCancel = () => {
-    router.pathname = "/leads";
-    router.query = { status: "None" };
+    if (tab != null && leadId) {
+      router.pathname = "/leads/details";
+      router.query = {
+        status: "None",
+        lead: leadId,
+        today: new Date().toISOString(),
+      };
+    } else {
+      router.pathname = "/leads";
+      router.query = { status: "None" };
+    }
     updateQuery(router, router.locale as string);
   };
 

@@ -191,7 +191,7 @@ export const LeadsTableRows = ({
                             item.emailStatus
                           )}] text-white px-2 py-2 text-center rounded-md min-w-[70px] w-full text-sm`}
                         >
-                          {translate(`email_status.${item?.emailStatus}`)}
+                          {translate(`updated_email_status.email_status.${item?.emailStatus}`)}
                         </span>
                       </div>
                     )}

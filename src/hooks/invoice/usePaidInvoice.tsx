@@ -10,6 +10,8 @@ import { staticEnums } from "@/utils/static";
 import { PaidDateInvoiceFormField } from "@/components/invoice/details/invoice/paid-invoice-date-field";
 import { generatePaidDateInvoiceValidation } from "@/validation/invoiceSchema";
 import { useRouter } from "next/router";
+import { useEffect } from "react";
+import { fieldDateFormat } from "@/utils/utility";
 
 export interface PaidInvoiceProps {
   onSuccess: () => void;
@@ -20,7 +22,7 @@ export default function usePaidInvoice({ onSuccess }: PaidInvoiceProps) {
   const dispatch = useAppDispatch();
   const { t: translate } = useTranslation();
 
-  const { id, status } = useAppSelector(
+  const { id, status, paidDate } = useAppSelector(
     (state) => state.global.modal.data ?? {}
   );
 
@@ -31,12 +33,20 @@ export default function usePaidInvoice({ onSuccess }: PaidInvoiceProps) {
     register,
     handleSubmit,
     formState: { errors },
+    reset
   } = useForm<FieldValues>({
     resolver: yupResolver<FieldValues>(schema),
   });
 
   const fields = PaidDateInvoiceFormField(register);
-
+  
+  useEffect(() => {
+    if (paidDate) {
+      reset({
+        paidDate: fieldDateFormat(paidDate)
+      })
+    }
+  }, [paidDate])
   const onSubmit: SubmitHandler<FieldValues> = async (data) => {
     const apiData = {
       ...data,

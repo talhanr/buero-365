@@ -1923,7 +1923,7 @@ export function getEmailColor(status: string) {
   else if (
     staticEnums["EmailStatus"][status] == staticEnums["EmailStatus"]["Sent"]
   )
-    return "#45C769";
+    return "#FE9244";
   else if (
     staticEnums["EmailStatus"][status] == staticEnums["EmailStatus"]["Post"]
   )
