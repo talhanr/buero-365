@@ -229,10 +229,16 @@ const AddNewLeadsData = () => {
   return (
     <>
       <div className="xLarge:fixed mb-5">
-        <p className="mb-5 text-2xl text-[#222B45] font-semibold">
-          {translate("leads.add_new_lead")}
-        </p>
-        <div className="flex flex-wrap xLarge:flex-col gap-[14px]">
+        {tab != null && !leadId && (
+          <p className="mb-5 text-2xl text-[#222B45] font-semibold">
+            {translate("leads.add_new_lead")}
+          </p>
+        )}
+        <div
+          className={`flex flex-wrap xLarge:flex-col gap-[14px] ${
+            tab != null && leadId && "mt-[52px]"
+          }`}
+        >
           {tabSection?.map((item, index) => (
             <OfferTabs
               isSelected={tabType === index}
