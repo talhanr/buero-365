@@ -14,6 +14,8 @@ import { LeadsAddressDetailsData } from "./leads-address-details";
 import { LeadServiceDetailsData } from "./leads-service-details";
 import { LeadsAdditionalDetails } from "./leads-additional-details";
 import OfferTabs from "@/base-components/ui/tab/OfferTabs";
+import { useRouter } from "next/router";
+import { updateQuery } from "@/utils/update-query";
 
 export enum ComponentsType {
   customer,
@@ -54,6 +56,7 @@ const LeadsDetailsData = ({
 }: LeadDetailsProps) => {
   const [tabType, setTabType] = useState<number>(0);
   const { t: translate } = useTranslation();
+  const router = useRouter();
 
   const [data, setData] = useState<{
     index: number;
@@ -61,6 +64,31 @@ const LeadsDetailsData = ({
   } | null>(null);
 
   const handleEdit = (index: number, component: ComponentsType) => {
+    if (
+      [
+        ComponentsType.customerEdit,
+        ComponentsType.addressEdit,
+        ComponentsType.serviceEdit,
+        ComponentsType.additionalEdit,
+      ].includes(component)
+    ) {
+      router.pathname = "/leads/add";
+      router.query = {
+        leadId: leadDetails?.id,
+        tab:
+          component === 1
+            ? "0"
+            : component === 3
+            ? "1"
+            : component === 5
+            ? "2"
+            : component === 7
+            ? "3"
+            : "0",
+      };
+      updateQuery(router, locale);
+      return;
+    }
     setData({ index, component });
   };
 

@@ -11,10 +11,21 @@ export interface AddLeadProps {
 const AddLeadsCustomerDetails = ({ onHandleNext }: AddLeadProps) => {
   const { fields, onSubmit, handleSubmit, errors, translate, router } =
     useAddNewLeadCustomer(onHandleNext);
+  const tab = router.query?.tab ?? "0";
+  const leadId = router.query?.leadId;
 
   const handleCancel = () => {
-    router.pathname = "/leads";
-    router.query = { status: "None" };
+    if (tab != null && leadId) {
+      router.pathname = "/leads/details";
+      router.query = {
+        status: "None",
+        lead: leadId,
+        today: new Date().toISOString(),
+      };
+    } else {
+      router.pathname = "/leads";
+      router.query = { status: "None" };
+    }
     updateQuery(router, router.locale as string);
   };
 

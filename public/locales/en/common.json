@@ -772,6 +772,7 @@
       "price": "Total Price",
       "email_status": "Email Status",
       "paid": "Paid",
+      "unpaid": "Unpaid",
       "status": "Status",
       "notes": "Notes",
       "edit": "Edit"
@@ -2748,6 +2749,15 @@
     "go_to_payments": "Continue",
     "empty": {
       "title": "No payment found"
+    }
+  },
+  "updated_email_status": {
+    "email_status": {
+      "Post": "Post",
+      "Pending": "Pending",
+      "Sent": "Resend",
+      "Failed": "Failed",
+      "opend": "Opened"
     }
   }
 }
