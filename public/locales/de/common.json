@@ -2762,7 +2762,7 @@
     "email_status": {
       "Post": "Post",
       "Pending": "Ausstehend",
-      "Sent": "Erneut senden",
+      "Sent": "Gesendet",
       "Failed": "Gescheitert",
       "opend": "Geöffnet"
     }

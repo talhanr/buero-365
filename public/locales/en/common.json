@@ -2755,7 +2755,7 @@
     "email_status": {
       "Post": "Post",
       "Pending": "Pending",
-      "Sent": "Resend",
+      "Sent": "Sent",
       "Failed": "Failed",
       "opend": "Opened"
     }
