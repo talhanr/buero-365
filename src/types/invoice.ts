@@ -13,7 +13,7 @@ export interface InvoiceTableRowTypes {
   id: string;
   date: DateRangeProps[];
   invoiceNumber: string;
-  paidAmount: string;
+  paidAmount: number;
   remainingAmount: string;
   totalEmail: string;
   sentEmail: string;
@@ -183,7 +183,7 @@ export interface InvoiceDetailTableRowTypes {
   amount: number;
   id: string;
   invoiceNumber: string;
-  paidAmount: string;
+  paidAmount: number;
   paymentType: "Cash" | "Online" | "Twint";
   remainingAmount: string;
   totalEmail: string;
