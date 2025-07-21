@@ -94,7 +94,9 @@ const TableRows = ({
                   <span
                     className={`text-[#393939] px-2 py-2 rounded-tl-md rounded-bl-md text-center text-sm overflow-hidden max-w-[100px]`}
                   >
-                    {item?.paidAmount?.toFixed(2)}
+                    {!Number.isInteger(item?.paidAmount)
+                      ? Number(item?.paidAmount)?.toFixed(2)
+                      : item?.paidAmount}
                   </span>
                 </div>
 
@@ -102,15 +104,17 @@ const TableRows = ({
                   <span
                     className={`text-[#393939] px-2 py-2 rounded-tr-md rounded-br-md text-center text-sm overflow-hidden max-w-[100px]`}
                   >
-                    {remainingAmount}
+                    {!Number.isInteger(remainingAmount) ?
+                      Number(remainingAmount)
+                      : remainingAmount}
                   </span>
                 </div>
 
                 <span className="py-4 flex justify-center items-center">
                   <div
                     className={`${item.sentEmail === item.totalEmail
-                      ? "bg-[#FE9244]"
-                      : "bg-[#4A13E7]"
+                        ? "bg-[#FE9244]"
+                        : "bg-[#4A13E7]"
                       } text-white px-2 py-2 text-center rounded-md min-w-[150px] w-full text-sm`}
                   >
                     {item.sentEmail +
